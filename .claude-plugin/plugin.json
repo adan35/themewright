@@ -1,0 +1,19 @@
+{
+  "name": "themewright",
+  "version": "0.1.0",
+  "description": "ThemeWright \u2014 Crafted themes. Exceptional experiences. Create, apply, improve, audit and extend premium app themes (Glass, Soft UI, Aurora, Liquid Metal, Neubrutalism, or your own) with real visual verification.",
+  "author": {
+    "name": "ThemeWright contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "themes",
+    "design-system",
+    "accessibility",
+    "ui"
+  ],
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "icon": "./.claude-plugin/icon.png"
+}

@@ -1,0 +1,428 @@
+{
+  "description": "Request -> expected plan. Run by test/scope.test.mjs against the real resolver. 'installed' simulates themes already in the project.",
+  "cases": [
+    {
+      "request": "ThemeWright: apply all themes",
+      "action": "apply",
+      "themes": [
+        "aurora",
+        "glass",
+        "liquid-metal",
+        "neubrutalism",
+        "soft-ui"
+      ]
+    },
+    {
+      "request": "Apply ThemeWright to this app",
+      "action": "apply",
+      "themes": [
+        "aurora",
+        "glass",
+        "liquid-metal",
+        "neubrutalism",
+        "soft-ui"
+      ]
+    },
+    {
+      "request": "Make my dashboard look premium with ThemeWright",
+      "action": "apply",
+      "themes": [
+        "aurora",
+        "glass",
+        "liquid-metal",
+        "neubrutalism",
+        "soft-ui"
+      ]
+    },
+    {
+      "request": "ThemeWright: create one premium theme",
+      "action": "apply",
+      "themes": [
+        "neubrutalism"
+      ]
+    },
+    {
+      "request": "Give the app a single nice theme",
+      "action": "apply",
+      "themes": [
+        "neubrutalism"
+      ]
+    },
+    {
+      "request": "Create one theme like Glass but bolder",
+      "action": "apply",
+      "themes": [
+        "neubrutalism"
+      ],
+      "comparedOnly": [
+        "glass"
+      ]
+    },
+    {
+      "request": "Create one theme, but not Neubrutalism",
+      "action": "apply",
+      "themes": [
+        "aurora"
+      ],
+      "excluded": [
+        "neubrutalism"
+      ]
+    },
+    {
+      "request": "Create a glassmorphism theme",
+      "action": "apply",
+      "themes": [
+        "glass"
+      ]
+    },
+    {
+      "request": "I want a neumorphic look",
+      "action": "apply",
+      "themes": [
+        "soft-ui"
+      ]
+    },
+    {
+      "request": "Add a mesh gradient theme",
+      "action": "apply",
+      "themes": [
+        "aurora"
+      ]
+    },
+    {
+      "request": "Build the liquid chrome theme please",
+      "action": "apply",
+      "themes": [
+        "liquid-metal"
+      ]
+    },
+    {
+      "request": "ThemeWright: apply Glass and Aurora only",
+      "action": "apply",
+      "themes": [
+        "glass",
+        "aurora"
+      ]
+    },
+    {
+      "request": "Just Soft UI and Liquid Metal",
+      "action": "apply",
+      "themes": [
+        "soft-ui",
+        "liquid-metal"
+      ]
+    },
+    {
+      "request": "Apply all themes except Glass",
+      "action": "apply",
+      "themes": [
+        "aurora",
+        "liquid-metal",
+        "neubrutalism",
+        "soft-ui"
+      ],
+      "excluded": [
+        "glass"
+      ]
+    },
+    {
+      "request": "Apply everything except Glass and Soft UI",
+      "action": "apply",
+      "themes": [
+        "aurora",
+        "liquid-metal",
+        "neubrutalism"
+      ],
+      "excluded": [
+        "glass",
+        "soft-ui"
+      ]
+    },
+    {
+      "request": "Apply ThemeWright without the Liquid Metal theme",
+      "action": "apply",
+      "themes": [
+        "aurora",
+        "glass",
+        "neubrutalism",
+        "soft-ui"
+      ],
+      "excluded": [
+        "liquid-metal"
+      ]
+    },
+    {
+      "request": "I don't want Aurora, do the rest",
+      "action": "apply",
+      "themes": [
+        "glass",
+        "liquid-metal",
+        "neubrutalism",
+        "soft-ui"
+      ],
+      "excluded": [
+        "aurora"
+      ]
+    },
+    {
+      "request": "Use Aurora instead of Glass",
+      "action": "apply",
+      "themes": [
+        "aurora"
+      ],
+      "comparedOnly": [
+        "glass"
+      ]
+    },
+    {
+      "request": "Make it Neubrutalism rather than Soft UI",
+      "action": "apply",
+      "themes": [
+        "neubrutalism"
+      ],
+      "comparedOnly": [
+        "soft-ui"
+      ]
+    },
+    {
+      "request": "Give me a neumorphic theme, not like the brutalist one",
+      "action": "apply",
+      "themes": [
+        "soft-ui"
+      ],
+      "comparedOnly": [
+        "neubrutalism"
+      ]
+    },
+    {
+      "request": "Apply Glass and Aurora but not Soft UI",
+      "action": "apply",
+      "themes": [
+        "glass",
+        "aurora"
+      ],
+      "excluded": [
+        "soft-ui"
+      ]
+    },
+    {
+      "request": "ThemeWright: improve Neubrutalism without changing layout",
+      "action": "improve",
+      "themes": [
+        "neubrutalism"
+      ],
+      "preserve": [
+        "layout"
+      ],
+      "readOnly": false
+    },
+    {
+      "request": "Refine the Glass theme's tables, keep the colors",
+      "action": "improve",
+      "themes": [
+        "glass"
+      ],
+      "components": [
+        "tables"
+      ],
+      "preserve": [
+        "color"
+      ]
+    },
+    {
+      "request": "ThemeWright: polish forms and tables across existing themes",
+      "installed": [
+        "glass",
+        "neubrutalism"
+      ],
+      "action": "improve",
+      "themes": [
+        "glass",
+        "neubrutalism"
+      ],
+      "components": [
+        "forms",
+        "tables"
+      ]
+    },
+    {
+      "request": "ThemeWright: polish forms and tables across existing themes",
+      "installed": [],
+      "error": "no ThemeWright themes are installed"
+    },
+    {
+      "request": "ThemeWright: audit all themes",
+      "action": "audit",
+      "themes": [
+        "aurora",
+        "glass",
+        "liquid-metal",
+        "neubrutalism",
+        "soft-ui"
+      ],
+      "readOnly": true
+    },
+    {
+      "request": "Audit the themes we have",
+      "installed": [
+        "aurora"
+      ],
+      "action": "audit",
+      "themes": [
+        "aurora"
+      ],
+      "readOnly": true
+    },
+    {
+      "request": "Plan how Glass would work here",
+      "action": "audit",
+      "themes": [
+        "glass"
+      ],
+      "readOnly": true
+    },
+    {
+      "request": "Review Neubrutalism's dark mode",
+      "action": "audit",
+      "themes": [
+        "neubrutalism"
+      ],
+      "readOnly": true
+    },
+    {
+      "request": "Audit and fix the Aurora contrast issues",
+      "action": "improve",
+      "themes": [
+        "aurora"
+      ],
+      "readOnly": false
+    },
+    {
+      "request": "ThemeWright: add a theme called Editorial",
+      "action": "add",
+      "themes": [
+        "editorial"
+      ],
+      "newTheme": "editorial"
+    },
+    {
+      "request": "Add a new theme named Paper Ledger with serif headings",
+      "action": "add",
+      "themes": [
+        "paper-ledger"
+      ],
+      "newTheme": "paper-ledger"
+    },
+    {
+      "request": "Add a theme called Glass",
+      "action": "apply",
+      "themes": [
+        "glass"
+      ]
+    },
+    {
+      "request": "ThemeWright: remember smaller corner radii for this project",
+      "action": "remember",
+      "preferenceKey": "geometry.radius",
+      "preferenceLevel": "project",
+      "readOnly": true
+    },
+    {
+      "request": "Remember I prefer compact density across all my projects",
+      "action": "remember",
+      "preferenceKey": "density",
+      "preferenceLevel": "personal",
+      "readOnly": true
+    },
+    {
+      "request": "Forget my radius preference",
+      "action": "forget",
+      "preferenceKey": "geometry.radius",
+      "readOnly": true
+    },
+    {
+      "request": "ThemeWright: resume the previous implementation",
+      "action": "resume",
+      "themes": []
+    },
+    {
+      "request": "Remove the Aurora theme",
+      "installed": [
+        "aurora",
+        "glass"
+      ],
+      "action": "remove",
+      "themes": [
+        "aurora"
+      ],
+      "preserveThemes": [
+        "glass"
+      ]
+    },
+    {
+      "request": "Apply two themes",
+      "error": "number of unnamed themes"
+    },
+    {
+      "request": "Apply Glass but not Glass",
+      "error": "both requested and excluded"
+    },
+    {
+      "request": "everything but neumorphism please",
+      "action": "apply",
+      "themes": [
+        "aurora",
+        "glass",
+        "liquid-metal",
+        "neubrutalism"
+      ],
+      "excluded": [
+        "soft-ui"
+      ],
+      "source": "held-out eval 2026-11-02"
+    },
+    {
+      "request": "I liked how the old frosted glass looked, but this time build the brutalist one",
+      "action": "apply",
+      "themes": [
+        "neubrutalism"
+      ],
+      "comparedOnly": [
+        "glass"
+      ],
+      "source": "held-out eval 2026-11-02"
+    },
+    {
+      "request": "make it feel like Aurora but don't actually add Aurora \u2014 just one theme",
+      "action": "apply",
+      "themes": [
+        "neubrutalism"
+      ],
+      "excluded": [
+        "aurora"
+      ],
+      "comparedOnly": [
+        "aurora"
+      ],
+      "source": "held-out eval 2026-11-02"
+    },
+    {
+      "request": "remember: I prefer bigger touch targets everywhere I use ThemeWright",
+      "action": "remember",
+      "preferenceKey": "geometry.targets",
+      "preferenceLevel": "personal",
+      "source": "held-out eval 2026-11-02"
+    },
+    {
+      "request": "apply Soft UI. Not Glass. Not Aurora.",
+      "action": "apply",
+      "themes": [
+        "soft-ui"
+      ],
+      "excluded": [
+        "glass",
+        "aurora"
+      ]
+    }
+  ]
+}

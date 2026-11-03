@@ -1,0 +1,12 @@
+{
+  "id": "creator",
+  "description": "Documented design preferences stated by ThemeWright's creator. Opt-in: import with `themewright prefs import creator --level personal`. Contains no conversation history.",
+  "preferences": [
+    { "key": "selection.defaultSingle", "value": "neubrutalism", "note": "Neubrutalism is the favourite theme" },
+    { "key": "style", "value": "expensive-looking, modern, clean" },
+    { "key": "geometry", "value": "every button, input, field, table, chart and layout intentionally measured; balanced control proportions" },
+    { "key": "interaction", "value": "satisfying, restrained interactions" },
+    { "key": "responsive", "value": "works beautifully from 360px phones to 1920px desktops" },
+    { "key": "ux", "value": "design must improve the user experience, not just decorate" }
+  ]
+}

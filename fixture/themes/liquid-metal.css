@@ -1,0 +1,114 @@
+/* Liquid Metal (ThemeWright spec v1.0.0). Pearl / Graphite matte satin; chrome only on the primary action,
+   active indicators and one focal figure; a static sculptural form at the page edge (CSS, no WebGL). */
+:root[data-tw-theme='liquid-metal'] {
+  --th-bg: 220 14% 95%;
+  --th-surface: 220 16% 98.5%;
+  --th-surface-2: 220 12% 92%;
+  --th-text: 220 20% 12%;
+  --th-muted: 220 9% 36%;
+  --th-border: 220 9% 60%;
+  --th-rule: 220 10% 86%;
+  --th-accent: 214 32% 36%;
+  --th-accent-text: 0 0% 100%;
+  --th-ring: 214 60% 44%;
+  --th-select-bg: 214 30% 90%;
+  --th-chart-1: 214 32% 38%;
+  --th-chart-2: 220 8% 72%;
+  --th-warning: 28 95% 28%;
+  --mt-chrome: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(215 14% 90%) 44%, hsl(218 10% 74%) 50%, hsl(215 12% 86%) 76%, hsl(0 0% 98%) 100%);
+  --mt-chrome-pressed: linear-gradient(0deg, hsl(0 0% 98%) 0%, hsl(215 14% 86%) 44%, hsl(218 10% 70%) 50%, hsl(215 12% 84%) 76%, hsl(0 0% 96%) 100%);
+  --mt-label: 220 25% 9%;
+  --mt-bevel: inset 0 1px 0 hsl(0 0% 100% / .8), inset 0 -1px 0 hsl(220 10% 40% / .22);
+  --th-backdrop: linear-gradient(180deg, hsl(220 14% 96%), hsl(220 12% 93%));
+  --th-pane-chrome: hsl(220 16% 97%);
+  --th-pane-card: hsl(var(--th-surface));
+  --th-card-border: 1px solid hsl(220 10% 84%);
+  --th-float-border: 1px solid hsl(220 10% 80%);
+  --th-field-shadow: inset 0 1px 2px hsl(220 20% 20% / .07);
+  --th-btn-primary-bg: var(--mt-chrome);
+  --th-btn-primary-text: hsl(var(--mt-label));
+  --th-btn-border: 1px solid hsl(220 12% 46%);
+  --th-btn-secondary-border: 1px solid hsl(220 9% 74%);
+  --th-btn-shadow: var(--mt-bevel), 0 1px 1px hsl(220 20% 20% / .1), 0 3px 8px hsl(220 20% 20% / .08);
+  --th-btn-shadow-hover: var(--mt-bevel), 0 2px 3px hsl(220 20% 20% / .12), 0 6px 14px hsl(220 20% 20% / .1);
+  --th-btn-shadow-pressed: inset 0 1px 3px hsl(220 20% 20% / .25);
+  --th-press: none;
+  --th-shadow: var(--mt-bevel), 0 1px 1px hsl(220 20% 20% / .06), 0 4px 12px hsl(220 20% 20% / .06);
+  --th-shadow-lg: var(--mt-bevel), 0 24px 56px hsl(220 25% 15% / .22);
+  --th-nav-active-bg: hsl(220 14% 92%);
+  --th-nav-active-text: hsl(220 20% 12%);
+  --th-seg-active-bg: hsl(var(--th-surface));
+  --th-seg-active-shadow: var(--mt-bevel), 0 1px 2px hsl(220 20% 20% / .14);
+  --th-row-selected: hsl(214 32% 40% / .1);
+  --th-radius-sm: 6px;
+  --th-radius: 8px;
+  --th-radius-lg: 14px;
+  --th-radius-xl: 18px;
+  --th-font-display: 'Inter Display', Inter, ui-sans-serif, system-ui, sans-serif;
+  --th-display-weight: 600;
+  --th-display-tracking: -0.025em;
+  --th-dur: 200ms;
+}
+:root[data-tw-theme='liquid-metal'].dark {
+  --th-bg: 220 10% 8%;
+  --th-surface: 220 9% 12.5%;
+  --th-surface-2: 220 8% 17%;
+  --th-text: 220 15% 93%;
+  --th-muted: 220 8% 70%;
+  --th-border: 220 6% 46%;
+  --th-rule: 220 8% 21%;
+  --th-accent: 210 40% 74%;
+  --th-accent-text: 220 25% 9%;
+  --th-ring: 210 70% 70%;
+  --th-select-bg: 210 20% 22%;
+  --th-chart-1: 210 40% 74%;
+  --th-chart-2: 220 6% 38%;
+  --th-danger: 0 85% 70%;
+  --th-success: 150 55% 55%;
+  --th-warning: 38 95% 62%;
+  --mt-chrome: linear-gradient(180deg, hsl(220 8% 92%) 0%, hsl(220 6% 74%) 40%, hsl(220 6% 58%) 52%, hsl(220 8% 80%) 80%, hsl(220 8% 90%) 100%);
+  --mt-chrome-pressed: linear-gradient(0deg, hsl(220 8% 90%) 0%, hsl(220 6% 72%) 40%, hsl(220 6% 56%) 52%, hsl(220 8% 78%) 80%, hsl(220 8% 88%) 100%);
+  --mt-bevel: inset 0 1px 0 hsl(0 0% 100% / .08), inset 0 -1px 0 hsl(0 0% 0% / .5);
+  --th-backdrop: linear-gradient(180deg, hsl(220 10% 9%), hsl(220 10% 6%));
+  --th-pane-chrome: hsl(220 9% 10%);
+  --th-card-border: 1px solid hsl(220 8% 20%);
+  --th-float-border: 1px solid hsl(220 8% 26%);
+  --th-btn-border: 1px solid hsl(220 6% 50%);
+  --th-btn-secondary-border: 1px solid hsl(220 8% 28%);
+  --th-btn-shadow: inset 0 1px 0 hsl(0 0% 100% / .5), 0 1px 1px hsl(0 0% 0% / .5), 0 4px 12px hsl(0 0% 0% / .4);
+  --th-btn-shadow-hover: inset 0 1px 0 hsl(0 0% 100% / .6), 0 6px 16px hsl(0 0% 0% / .5);
+  --th-shadow: var(--mt-bevel), 0 6px 18px hsl(0 0% 0% / .45);
+  --th-shadow-lg: var(--mt-bevel), 0 28px 64px hsl(0 0% 0% / .6);
+  --th-nav-active-bg: hsl(220 8% 16%);
+  --th-nav-active-text: hsl(220 15% 96%);
+  --th-row-selected: hsl(210 40% 74% / .1);
+}
+:root[data-tw-theme='liquid-metal'] .btn-primary:hover { filter: brightness(1.04); background: var(--mt-chrome); background-size: 100% 130%; background-position: 0 30%; }
+:root[data-tw-theme='liquid-metal'] .btn-primary:active:not(:disabled) { background: var(--mt-chrome-pressed); }
+:root[data-tw-theme='liquid-metal'] .nav a[aria-current='page'] { box-shadow: var(--mt-bevel); position: relative; }
+:root[data-tw-theme='liquid-metal'] .nav a[aria-current='page']::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--mt-chrome); }
+:root[data-tw-theme='liquid-metal'] .pager-buttons .btn[aria-current='page'] { box-shadow: var(--mt-bevel); }
+:root[data-tw-theme='liquid-metal'] .kpi h2 { text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; font-weight: 600; }
+:root[data-tw-theme='liquid-metal'] .switch input:checked + .switch-track { background: hsl(var(--th-accent)); }
+:root[data-tw-theme='liquid-metal'] .tab[aria-selected='true'] { border-bottom-color: hsl(var(--th-text)); }
+/* The sculpture: static liquid-chrome droplet, bottom-right, behind the app, clear of the content column. */
+:root[data-tw-theme='liquid-metal'] body::after {
+  content: ''; position: fixed; z-index: -1; pointer-events: none; right: -150px; top: 30vh; width: 340px; height: 420px; border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+  background:
+    radial-gradient(30% 22% at 34% 28%, hsl(0 0% 100% / .95), transparent 70%),
+    conic-gradient(from 210deg at 55% 55%, hsl(220 8% 90%), hsl(215 10% 70%), hsl(220 10% 96%), hsl(220 8% 78%), hsl(210 12% 88%), hsl(220 8% 90%));
+  opacity: .9;
+}
+:root[data-tw-theme='liquid-metal'].dark body::after {
+  background:
+    radial-gradient(28% 20% at 34% 28%, hsl(0 0% 100% / .35), transparent 70%),
+    conic-gradient(from 210deg at 55% 55%, hsl(220 8% 22%), hsl(215 10% 12%), hsl(220 8% 30%), hsl(220 8% 14%), hsl(210 10% 24%), hsl(220 8% 22%));
+  opacity: .55;
+}
+/* Only where the page has a real gutter beside the 1440px content column; never behind data. */
+@media (max-width: 1799px) { :root[data-tw-theme='liquid-metal'] body::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { :root[data-tw-theme='liquid-metal'] .btn-primary:hover { background-position: 0 0; } }
+@media (forced-colors: active) {
+  :root[data-tw-theme='liquid-metal'] body::after { display: none; }
+  :root[data-tw-theme='liquid-metal'] .btn-primary { background: ButtonFace; color: ButtonText; }
+}

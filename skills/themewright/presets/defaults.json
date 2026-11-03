@@ -1,0 +1,12 @@
+{
+  "id": "toolkit-defaults",
+  "description": "Public ThemeWright defaults. Every project and person starts here; explicit preferences override them.",
+  "preferences": [
+    { "key": "selection.defaultSingle", "value": "neubrutalism" },
+    { "key": "selection.initialForNewApps", "value": "neubrutalism" },
+    { "key": "selection.initialForExistingApps", "value": "none" },
+    { "key": "density", "value": "comfortable on touch, compact variant on desktop data screens" },
+    { "key": "quality.widths", "value": [360, 390, 768, 1024, 1440, 1920] },
+    { "key": "quality.contrast", "value": "WCAG 2.2 AA" }
+  ]
+}

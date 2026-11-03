@@ -1,0 +1,25 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy: { matrix: { node: [20, 22] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}' }
+      - run: npm test
+      - run: npm run validate
+      - run: node skills/themewright/bin/themewright.mjs install --project "$RUNNER_TEMP/app" && node skills/themewright/bin/themewright.mjs uninstall --project "$RUNNER_TEMP/app"
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci || npm i
+      - run: npx playwright install --with-deps chromium
+      - run: node e2e/run.mjs --out=e2e/evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: evidence, path: e2e/evidence }

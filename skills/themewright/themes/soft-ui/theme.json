@@ -1,0 +1,84 @@
+{
+  "contract": 1,
+  "id": "soft-ui",
+  "name": "Soft UI",
+  "version": "1.0.0",
+  "aliases": ["neumorphism", "neumorphic", "soft ui", "soft-ui-evolution", "skeuo-soft"],
+  "intent": "A single matte material where controls are gently raised from or pressed into the surface, lit from one direction, with clear boundaries so nothing depends on shadow alone.",
+  "characteristics": [
+    "One matte base colour shared by canvas and components",
+    "Paired light (top-left) and dark (bottom-right) shadows from one light source",
+    "Raised for actions and containers, inset for fields and pressed/selected states",
+    "Visible low-contrast borders and accent indicators so state never relies on depth alone",
+    "Flat, calm regions for tables and long reading"
+  ],
+  "tokens": {
+    "palette": "Light: base 220 18% 92%, highlight white/0.9, shade 220 20% 70%/0.55, text 222 25% 18%, accent 245 70% 58%. Dark: base 222 14% 17%, highlight 222 14% 24%/0.9, shade 222 20% 6%/0.8, text 220 15% 92%, accent 245 90% 74%.",
+    "semantic": "bg = surface (same material), surface-raised, surface-inset, text, muted, accent, accent-text, border-soft, ring, danger, success, warning",
+    "surfaces": "Base material < raised (cards, buttons) < floating (dialogs: raised + darker scrim). Inset for inputs, wells, pressed and selected segments."
+  },
+  "typography": {
+    "display": "Rounded or humanist sans (Nunito Sans / Inter class) 600-700",
+    "body": "Inter class 14/20 compact, 16/24 comfortable; muted text kept >= 4.5:1 (the base is mid-light, so muted greys must be darker than usual)",
+    "numerals": "Tabular figures"
+  },
+  "geometry": {
+    "radius": "12px controls, 16px cards, 20px dialogs (Soft UI Evolution: not pill-everything)",
+    "border": "1px border-soft on every control (white/0.6 on light top edge, 220 15% 78% elsewhere) so boundaries survive without shadows",
+    "controlHeights": "36 compact, 40 default, 44 touch",
+    "elevation": "Raised: -4 -4 10 highlight, 4 4 10 shade (small: 2/2/5). Inset: inset 2 2 5 shade, inset -2 -2 5 highlight. Depth scales with element size."
+  },
+  "components": {
+    "buttons": "Raised neutral by default; primary = accent fill with a soft raised shadow and white label; press = inset, no scale.",
+    "inputs": "Inset well + 1px border; focus = accent outline (not a deeper inset alone).",
+    "tables": "Inside one raised card; rows flat with 1px dividers; selection = accent tint + check; no per-row depth.",
+    "charts": "Flat on the card; soft rounded bars; no 3D extrusions; tooltip raised small.",
+    "overlays": "Dialogs raised with larger depth + 1px border; scrim 220 20% 20%/0.35; menus raised small.",
+    "navigation": "Sidebar on base; active item inset + accent indicator bar/icon + weight."
+  },
+  "states": {
+    "hover": "Shadow distance +1-2px or highlight brighter",
+    "pressed": "Switch to inset; no translate/scale",
+    "focus": "2px accent outline at 2px offset",
+    "selected": "Inset + accent text/indicator + check; never shadow alone",
+    "disabled": "Flatten to no shadow, keep 1px border, muted text, dashed for unavailable-by-permission",
+    "error": "Danger border + icon + message"
+  },
+  "appearance": {
+    "strategy": "Style via [data-tw-theme=soft-ui]; light/dark via the app's dark class. Both appearances keep the same light direction.",
+    "light": "Cool pale grey material",
+    "dark": "Charcoal material; highlights are lighter charcoal, not white, to avoid halos"
+  },
+  "motion": {
+    "default": "Shadow transitions 160ms ease; switches slide knob 160ms",
+    "reduced": "Instant shadow swap, no knob slide"
+  },
+  "accessibility": {
+    "contrast": "Muted text >= 4.5:1 on the base; control borders >= 3:1 against the base where they are the only boundary (borders + depth together meet the bound)",
+    "fallbacks": "Low-power or forced-colors: drop paired shadows to a single 1px border + subtle drop shadow",
+    "forcedColors": "Shadows removed; borders map to CanvasText; selected = Highlight"
+  },
+  "performance": [
+    "At most two box-shadows per element; no filter: drop-shadow on lists",
+    "Large surfaces (tables, long lists) carry no shadows inside"
+  ],
+  "antiPatterns": [
+    "Low-contrast grey-on-grey text",
+    "Controls whose only boundary is a shadow",
+    "Selected state shown by depth alone",
+    "Inconsistent light direction between components",
+    "Deep extruded tables and long lists"
+  ],
+  "acceptance": [
+    "Every control is identifiable as a control in a greyscale screenshot with shadows disabled",
+    "Light source is consistent on all shadows",
+    "Muted text passes 4.5:1",
+    "Tables are flat inside one raised card"
+  ],
+  "evals": [
+    "Settings form 390: fields inset and bordered, switches readable on/off without colour",
+    "Table 1440: flat rows, visible selection",
+    "Dark: no white halos"
+  ],
+  "spec": "spec.md"
+}

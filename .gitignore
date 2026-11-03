@@ -1,0 +1,7 @@
+node_modules/
+# project-local ThemeWright data is private by default (preferences, runs, reports, evidence)
+.themewright/
+!fixture/.themewright/
+e2e/evidence/
+*.log
+.DS_Store

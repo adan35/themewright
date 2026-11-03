@@ -1,0 +1,84 @@
+{
+  "contract": 1,
+  "id": "aurora",
+  "name": "Aurora",
+  "version": "1.0.0",
+  "aliases": ["mesh gradient", "mesh gradients", "mesh", "liquid light", "northern lights"],
+  "intent": "An ambient field of slow, soft colour light behind stable, calm reading surfaces: atmosphere in the background, clarity in the foreground.",
+  "characteristics": [
+    "Mesh of 3-4 large soft colour fields from one intentional palette (teal, violet, rose, with a quiet deep base)",
+    "Deliberate quiet regions where content sits",
+    "Opaque or near-opaque reading surfaces with gentle tinted borders",
+    "Gradients are the identity: they appear in the backdrop and as restrained accents on primary actions and key figures"
+  ],
+  "tokens": {
+    "palette": "Light: base 230 40% 97%, fields teal 175 70% 75%, violet 260 75% 80%, rose 330 80% 85%, sky 205 85% 80%; text 235 30% 14%; accent 255 75% 56%. Dark: base 240 30% 7%, fields teal 175 70% 30%, violet 262 60% 34%, rose 330 55% 32%; text 230 30% 95%; accent 255 100% 76%.",
+    "semantic": "bg-field (decorative), surface (opaque reading), surface-tint (2-4% field tint), text, muted, accent, accent-gradient (2-stop), border-tint, ring, danger, success, warning",
+    "surfaces": "Field backdrop (decorative only) < surface cards (opaque, faint tint) < overlays (opaque + stronger shadow). Text never sits directly on the field except the page title in a quiet region."
+  },
+  "typography": {
+    "display": "Elegant grotesque (Inter Display / Manrope class) 600, generous size for page titles",
+    "body": "Inter class 14/20 compact, 16/24",
+    "numerals": "Tabular; hero figures may use the accent gradient as text fill only at >= 28px with a solid fallback colour"
+  },
+  "geometry": {
+    "radius": "10px controls, 18px cards, 24px dialogs",
+    "border": "1px tinted border (accent 20-30% alpha) on surfaces; inputs 1px neutral border >= 3:1",
+    "controlHeights": "36 compact, 40 default, 44 touch",
+    "elevation": "Soft wide shadows tinted by the field (violet 10-14% alpha), small 0 1 2, medium 0 10 30, large 0 20 50"
+  },
+  "components": {
+    "buttons": "Primary = 2-stop accent gradient (violet -> teal-violet) with white label >= 4.5:1 across the whole gradient; secondary = surface + tinted border.",
+    "inputs": "Opaque surface, neutral border, accent focus ring",
+    "tables": "Opaque surface, no gradient inside, hairline rules, selected row faint accent tint + check",
+    "charts": "Series from the field palette at full saturation on an opaque surface; gradient area fills fade to transparent; tooltip opaque",
+    "overlays": "Opaque surfaces with large tinted shadow; scrim deep base 50%",
+    "navigation": "Sidebar on a stable surface (not on the field); active item gradient indicator + weight"
+  },
+  "states": {
+    "hover": "Surface tint +2%, border alpha +10%",
+    "pressed": "Gradient darkens 6%, no scale",
+    "focus": "2px accent outline, 2px offset",
+    "selected": "Accent tint + check/indicator + weight",
+    "disabled": "Gradient removed (flat muted fill), muted label",
+    "error": "Danger border + icon + message"
+  },
+  "appearance": {
+    "strategy": "Style via [data-tw-theme=aurora]; light/dark via app class; the field palette has light (pastel) and dark (deep) variants.",
+    "light": "Pastel fields on near-white",
+    "dark": "Deep fields on near-black navy; surfaces 240 25% 11%"
+  },
+  "motion": {
+    "default": "Field drifts on one transform-only layer, >= 60s loop, small amplitude; pausable with a persistent preference (themewright.motion=paused)",
+    "reduced": "Static field; the paused preference also forces static"
+  },
+  "accessibility": {
+    "contrast": "Text is checked against surfaces, not the field; gradient buttons checked at both stops",
+    "fallbacks": "Static gradient image or CSS gradients only; no WebGL needed; hidden tab pauses animation",
+    "forcedColors": "Field hidden, surfaces Canvas, gradients replaced by ButtonFace/Highlight"
+  },
+  "performance": [
+    "Animate transform/opacity of one fixed layer only; never animate background-position on large areas",
+    "Pause when the tab is hidden and when the paused preference is set",
+    "Blur filters on the field are pre-baked or applied once to a static layer"
+  ],
+  "antiPatterns": [
+    "Text placed on the moving field",
+    "Rainbow palettes or more than four field colours",
+    "Gradients inside tables, inputs or every card",
+    "Fast or attention-grabbing motion",
+    "Removing the gradients because a generic rule says 'no gradients' (they are the identity)"
+  ],
+  "acceptance": [
+    "Field is visible on every page edge and absent from reading surfaces",
+    "Motion is slow, pausable, and persists its paused state after reload",
+    "Reduced motion shows a finished static composition",
+    "Gradient primary button passes 4.5:1 at both stops"
+  ],
+  "evals": [
+    "Dashboard 1440 light/dark: field visible around opaque cards",
+    "Pause toggle survives reload",
+    "Reduced motion: no running animations"
+  ],
+  "spec": "spec.md"
+}

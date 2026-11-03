@@ -1,0 +1,14 @@
+{
+  "name": "themewright",
+  "owner": {
+    "name": "ThemeWright contributors"
+  },
+  "plugins": [
+    {
+      "name": "themewright",
+      "source": "./",
+      "description": "Premium application themes with measured components and real visual verification."
+    }
+  ],
+  "description": "ThemeWright: premium application themes with measured components and real visual verification."
+}

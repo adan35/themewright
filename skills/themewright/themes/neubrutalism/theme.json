@@ -1,0 +1,85 @@
+{
+  "contract": 1,
+  "id": "neubrutalism",
+  "name": "Neubrutalism",
+  "version": "1.0.0",
+  "aliases": ["neo-brutalism", "neobrutalism", "neu-brutalism", "brutalist", "brutal"],
+  "intent": "Confident, honest and tactile: opaque fills, hard ink outlines and crisp offset shadows that make every control feel like a physical object, while dense data stays quiet and readable.",
+  "characteristics": [
+    "Paper canvas with near-black ink for text, outlines and shadows",
+    "One dominant accent for action and focus, one support accent for selection",
+    "Hard offset shadows only, always the same direction, never blurred",
+    "Two border weights: a 2px ink frame for things you act on, a quiet 1px rule inside dense content",
+    "Heavy grotesque display type over a calm text face with tabular figures"
+  ],
+  "tokens": {
+    "palette": "Paper 42 33% 93% canvas, ink 30 10% 8%, electric blue 230 95% 52% accent, acid yellow 50 100% 58% selection; semantic red 4 80% 44%, green 150 70% 26%, amber 38 95% 52%. Dark: ink canvas 40 7% 11%, raised 40 6% 15%, bone ink 42 20% 80%, blue 228 100% 72%.",
+    "semantic": "bg, surface, surface-2, text, muted, accent, accent-text, select, select-text, border (ink), rule (quiet), ring, danger, success, warning; all opaque",
+    "surfaces": "Canvas < card (2px ink + 3px shadow) < floating (2px ink + 6px shadow). Table bodies and long lists sit on the card with 1px rules and no shadows of their own."
+  },
+  "typography": {
+    "display": "Heavy grotesque (Archivo/Space Grotesk class, 700-800), tight tracking -0.01em, used for page titles, card titles and big numbers",
+    "body": "Neutral text face (Inter class) 14px compact / 16px comfortable, 1.5 line-height",
+    "numerals": "Tabular figures in tables, totals and charts; right-aligned money"
+  },
+  "geometry": {
+    "radius": "6px controls, 8px cards, 10px dialogs; never pill-shaped except chips",
+    "border": "2px ink on buttons, fields, cards, dialogs, menus; 1px rule inside tables and lists",
+    "controlHeights": "36px compact desktop, 40px default, 44px touch",
+    "elevation": "Offset shadows 2px (small controls), 3px (buttons, cards), 6px (dialogs, menus, focal tiles); x = y, no blur"
+  },
+  "components": {
+    "buttons": "Primary = accent fill + ink frame + 3px shadow; secondary = surface fill + ink frame; ghost = no frame until hover. Press moves the button into its shadow.",
+    "inputs": "Surface fill, 2px ink frame, no shadow at rest; focus adds the accent ring outside the frame; errors swap frame to danger plus an icon and message.",
+    "tables": "One ink frame around the table, quiet 1px row rules, yellow selected rows with a check, no per-row shadows, sticky header with a 2px bottom rule.",
+    "charts": "Flat fills with 2px ink outline on bars, no gradients, ink axis, legend chips framed like badges, tooltip = small framed card with 3px shadow.",
+    "overlays": "Dialogs and drawers: surface fill, ink frame, 6px shadow, opaque ink scrim at 40-55%. Menus: 2px frame, 4px shadow, yellow active row.",
+    "navigation": "Sidebar on canvas, active item = yellow fill + ink frame; top bar separated by a 2px ink rule; tabs as framed segments with the active one raised."
+  },
+  "states": {
+    "hover": "Surface tint (warm 45 70% 88%) or shadow grows 1px; never colour-only change on primary",
+    "pressed": "translate(shadow, shadow) and shadow 0 within 80ms",
+    "focus": "2px accent outline at 2px offset, outside the ink frame, never removed",
+    "selected": "Acid-yellow fill + ink text + an icon or check; not colour alone",
+    "disabled": "Dashed or 50% ink frame, no shadow, muted text, cursor not-allowed",
+    "error": "Danger frame, danger icon and message text below the field"
+  },
+  "appearance": {
+    "strategy": "Theme style is independent of light/dark: [data-tw-theme=neubrutalism] sets the style, the app's own dark class picks Paper or Ink.",
+    "light": "Paper canvas, ink frames and ink shadows",
+    "dark": "Ink canvas; frames turn bone (42 20% 80%), shadows become a darker well (40 6% 3%) plus a 1px bone frame so depth still reads; accent lightens to keep 4.5:1"
+  },
+  "motion": {
+    "default": "Short mechanical presses (80-120ms, ease-out), no floating or bouncing",
+    "reduced": "No translate on press; state change is instant"
+  },
+  "accessibility": {
+    "contrast": "Body text >= 7:1 on paper, accent text and button labels >= 4.5:1, ink frames >= 3:1 against canvas",
+    "fallbacks": "Pure CSS, no blur or gradients, so no rendering fallback is needed; font fallback keeps weight via system-ui 800",
+    "forcedColors": "Frames map to CanvasText, shadows dropped, focus uses Highlight outline"
+  },
+  "performance": [
+    "No blur, filters, gradients or animation loops",
+    "Shadows are single hard box-shadows (cheap); avoid stacking more than one per element"
+  ],
+  "antiPatterns": [
+    "Every element shouting: loud frames and shadows on table rows, badges and helper text",
+    "Mixed shadow directions or blurred shadows",
+    "Rainbow of accents; more than one accent competing for action",
+    "Thick coloured side stripes on toasts or cards as the only signal",
+    "Rotated or wobbly elements in operational screens"
+  ],
+  "acceptance": [
+    "All shadows point the same direction and use only the defined offsets",
+    "Tables and long lists read calmly: no shadows inside, 1px rules",
+    "Primary action is identifiable within one second on every screen",
+    "Pressed state is visible and returns cleanly; focus visible on every control",
+    "Dark appearance keeps frames and depth readable"
+  ],
+  "evals": [
+    "Dashboard at 1440px: one accent, one selection colour, calm table",
+    "Form at 360px: fields full width, 44px targets, error message under the field",
+    "Dialog in dark: frame and shadow visible against Ink canvas"
+  ],
+  "spec": "spec.md"
+}

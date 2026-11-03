@@ -1,0 +1,84 @@
+{
+  "contract": 1,
+  "id": "liquid-metal",
+  "name": "Liquid Metal",
+  "version": "1.0.0",
+  "aliases": ["chrome theme", "metal", "metallic", "fluid 3d", "liquid chrome", "pearl", "graphite"],
+  "intent": "Precision instrument: calm matte surfaces with selective polished-metal accents and one sculptural reflected-light form, so the product feels machined and premium while operational screens stay practical.",
+  "characteristics": [
+    "Matte satin surfaces (Pearl light, Graphite dark) as the default",
+    "Metal is an accent: brushed/polished gradients on the primary action, active indicators, key figures and frame edges",
+    "One sculptural liquid-chrome form behind the page, pre-rendered, placed away from data",
+    "Fine bevel highlights (1px light top edge, 1px dark bottom edge) instead of thick borders"
+  ],
+  "tokens": {
+    "palette": "Pearl: base 220 14% 95%, surface 220 16% 98%, text 220 20% 12%, steel accent 214 30% 38%, chrome stops 0 0% 98% / 215 12% 72% / 220 10% 45% / 0 0% 96%. Graphite: base 220 10% 9%, surface 220 9% 13%, text 220 15% 93%, accent 210 40% 72%, chrome stops 220 8% 85% / 220 6% 40% / 220 8% 18% / 220 8% 70%.",
+    "semantic": "bg, surface (matte), surface-2, text, muted, accent (steel), chrome (multi-stop gradient), bevel-hi, bevel-lo, border, ring, danger, success, warning",
+    "surfaces": "Matte canvas < matte cards with bevel edge < floating overlays with deeper shadow. Chrome appears only on small, deliberate elements."
+  },
+  "typography": {
+    "display": "Precise grotesque/technical (Inter Display / Sora class) 600, tight tracking, optional small-caps labels with +0.06em tracking",
+    "body": "Inter class 14/20 compact, 16/24",
+    "numerals": "Tabular figures; key figures may sit on a chrome plate but never with a reflection band behind the digits"
+  },
+  "geometry": {
+    "radius": "8px controls, 14px cards, 18px dialogs",
+    "border": "1px border plus bevel: inset 0 1px 0 bevel-hi, inset 0 -1px 0 bevel-lo",
+    "controlHeights": "36 compact, 40 default, 44 touch",
+    "elevation": "Crisp layered shadows: 0 1px 1px 10%, 0 4px 12px 8% (light); stronger in dark"
+  },
+  "components": {
+    "buttons": "Primary = polished chrome gradient (vertical, 4 stops) with dark label >= 4.5:1 across all stops, bevel highlight; secondary = matte surface + border; ghost text.",
+    "inputs": "Matte, 1px border, inset bevel shadow; accent ring on focus",
+    "tables": "Matte card, no chrome inside rows, hairline rules, selected row steel tint + check",
+    "charts": "Steel and slate series with one chrome-highlight series; flat fills; tooltip matte",
+    "overlays": "Matte surface, bevel edge, deeper shadow; scrim graphite 45%",
+    "navigation": "Sidebar matte; active item = chrome indicator bar + weight; top bar with bevel bottom edge"
+  },
+  "states": {
+    "hover": "Chrome gradient shifts its highlight stop by 8% (transition 200ms); matte gets +2% lightness",
+    "pressed": "Gradient inverts direction (light at bottom), no scale",
+    "focus": "2px accent outline at 2px offset (outline, so box-shadow bevels can't hide it)",
+    "selected": "Steel tint + chrome indicator + check",
+    "disabled": "Chrome replaced by flat muted fill",
+    "error": "Danger border + icon + message"
+  },
+  "appearance": {
+    "strategy": "Style via [data-tw-theme=liquid-metal]; light/dark via app class (Pearl / Graphite).",
+    "light": "Pearl: soft white-grey satin, silver chrome",
+    "dark": "Graphite: near-black satin, darker gunmetal chrome with bright highlight stop"
+  },
+  "motion": {
+    "default": "Hover sheen shift only; the sculpture is static (pre-rendered). Optional real-time 3D only on a non-operational hero, paused when hidden",
+    "reduced": "No sheen transitions"
+  },
+  "accessibility": {
+    "contrast": "Labels on chrome checked at every gradient stop; reflection bands never behind text or numbers",
+    "fallbacks": "Sculpture is a pre-rendered WebP/PNG (or CSS conic/radial gradients) with a plain matte fallback; any real-time WebGL must have a static poster and dispose its context on unmount",
+    "forcedColors": "Chrome gradients replaced by ButtonFace + ButtonText; sculpture hidden"
+  },
+  "performance": [
+    "No real-time 3D on operational screens; sculpture is a <= 20 KB pre-rendered image or CSS gradient",
+    "Any WebGL canvas: pause on hidden tab, cap DPR at 1.5, dispose renderer/geometry/textures on unmount",
+    "Gradients are static; animate only on hover"
+  ],
+  "antiPatterns": [
+    "Chrome everywhere (cards, tables, inputs) — reads tacky and hurts legibility",
+    "Reflection bands crossing labels or figures",
+    "Real-time 3D on a till, form or table screen",
+    "Low-contrast grey text on grey metal",
+    "Rainbow iridescence"
+  ],
+  "acceptance": [
+    "Chrome appears on <= 3 element types per screen (primary action, active indicator, one focal element)",
+    "Sculpture never sits behind data or text at phone width",
+    "All labels on chrome pass 4.5:1 at each stop",
+    "Static fallback looks finished with images disabled"
+  ],
+  "evals": [
+    "Dashboard 1440 Pearl/Graphite: matte cards, chrome primary",
+    "Phone 360: sculpture clear of content",
+    "Reduced motion: no sheen animation"
+  ],
+  "spec": "spec.md"
+}

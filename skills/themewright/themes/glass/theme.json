@@ -1,0 +1,84 @@
+{
+  "contract": 1,
+  "id": "glass",
+  "name": "Glass",
+  "version": "1.0.0",
+  "aliases": ["glassmorphism", "frosted glass", "frosted", "translucent"],
+  "intent": "Calm, expensive depth: frosted panes over a softly lit backdrop, with fine edge highlights, where dense content and inputs stay opaque enough to read and use without effort.",
+  "characteristics": [
+    "Neutral satin backdrop with slow large-scale light, so transparency is visible",
+    "Frosted panes with a single controlled blur level and a 1px inner edge highlight",
+    "Opacity rises with content density: chrome is most transparent, tables and dialogs nearly opaque",
+    "Hairline borders and soft, wide, low shadows"
+  ],
+  "tokens": {
+    "palette": "Frost (light): backdrop 220 25% 94% with soft cool/warm light pools; text 222 30% 12%; accent 222 80% 52%. Smoke (dark): backdrop 222 25% 8%, text 220 20% 94%, accent 218 95% 68%.",
+    "semantic": "bg, glass-1 (chrome, 55-62% alpha), glass-2 (cards, 70-78%), glass-3 (dialogs, tables, menus, 88-94%), edge-highlight (white 50-65% top/left 1px), border hairline, text, muted, accent, ring, danger, success, warning",
+    "surfaces": "Backdrop < glass-1 nav/header < glass-2 cards < glass-3 data regions and overlays. Inputs use an opaque-enough fill (>= 85%) and a visible 1px border."
+  },
+  "typography": {
+    "display": "Clean geometric or neo-grotesque (Inter Display class) 600, slightly open tracking on small caps labels",
+    "body": "Inter class 14/20 compact, 15-16 comfortable",
+    "numerals": "Tabular figures; totals 600"
+  },
+  "geometry": {
+    "radius": "10px controls, 16px cards, 20px dialogs",
+    "border": "1px hairline (white 40-55% light / white 10-14% dark) plus 1px top inner highlight",
+    "controlHeights": "36 compact, 40 default, 44 touch",
+    "elevation": "Wide soft shadows: 0 1px 2px + 0 8px 24px at 6-10% (light), 30-40% (dark)"
+  },
+  "components": {
+    "buttons": "Primary is opaque accent (no glass on primary actions); secondary is glass-2 with hairline; ghost transparent.",
+    "inputs": "Near-opaque fill, 1px border at >= 3:1 against the pane, accent ring on focus; never transparent fields.",
+    "tables": "Sit on glass-3 (near opaque), no blur per row, hairline row dividers, sticky header with its own glass-3 fill.",
+    "charts": "Chart area on glass-3; lines/bars solid; gridlines hairline; tooltip opaque.",
+    "overlays": "Dialogs/menus glass-3 with blur; scrim darkens + blurs the page once (one blur layer, not nested).",
+    "navigation": "Sidebar and top bar glass-1 over the backdrop; active item = brighter pane + accent indicator + weight."
+  },
+  "states": {
+    "hover": "Pane alpha +6-8% and highlight brightens",
+    "pressed": "Alpha +10%, scale 0.99 at most",
+    "focus": "2px accent outline at 2px offset, plus border turns accent",
+    "selected": "Accent-tinted pane + check/indicator + weight",
+    "disabled": "Alpha down, text muted to 3:1 min for labels, no hover",
+    "error": "Danger border + icon + message; pane stays readable"
+  },
+  "appearance": {
+    "strategy": "Style via [data-tw-theme=glass]; light/dark via the app's own dark class (Frost / Smoke).",
+    "light": "Frost: pale satin backdrop, white panes",
+    "dark": "Smoke: deep blue-grey backdrop, smoked panes, highlights reduced to 10-14%"
+  },
+  "motion": {
+    "default": "Backdrop light pools may drift very slowly (>= 60s loop) or stay static; pane transitions 150-200ms",
+    "reduced": "Backdrop static; no scale on press"
+  },
+  "accessibility": {
+    "contrast": "Text measured against the worst case of pane over backdrop; data regions >= 4.5:1; borders of inputs >= 3:1",
+    "fallbacks": "@supports not (backdrop-filter) and prefers-reduced-transparency: panes become opaque surfaces with the same hairlines; a low-power class drops blur",
+    "forcedColors": "Panes become Canvas with CanvasText borders; blur and highlights removed"
+  },
+  "performance": [
+    "One blur radius (16-24px) used on at most chrome + one overlay at a time; never blur inside scrolling rows",
+    "Low-power devices (deviceMemory <= 4 or cores <= 2) get the no-blur fallback",
+    "Backdrop is a static gradient or a tiny image, not a canvas loop"
+  ],
+  "antiPatterns": [
+    "Transparent inputs or tables over busy backgrounds",
+    "Nested blurred panes (blur inside blur)",
+    "Neon glows and saturated rainbow backdrops (reads cheap)",
+    "Glass primary buttons that look disabled",
+    "White text on light glass"
+  ],
+  "acceptance": [
+    "Transparency is visible at a glance (backdrop light shows through chrome)",
+    "Every table, input and dialog passes contrast against its worst-case backdrop",
+    "Turning on reduced transparency or removing backdrop-filter still gives a finished look",
+    "No more than two blurred layers on screen at once"
+  ],
+  "evals": [
+    "Dashboard 1440 light and dark: chrome visibly translucent, table opaque",
+    "Form 360: fields clearly bounded",
+    "Fallback: emulate no backdrop-filter, page still coherent"
+  ],
+  "spec": "spec.md"
+}

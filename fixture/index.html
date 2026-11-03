@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerly — ThemeWright fixture</title>
+  <script>
+    /* The app's own light/dark choice (stands in for next-themes etc.). ThemeWright must never touch it. */
+    (function () {
+      var a = null
+      try { a = localStorage.getItem('fixture.appearance') } catch (e) {}
+      if (a === 'dark' || (a !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+    })()
+  </script>
+  <link rel="stylesheet" href="base.css">
+<!-- themewright:boot -->
+<script>
+  /* ThemeWright boot: generated, edit with `themewright integrate` */
+  (function () {
+    var root = document.documentElement, themes = ["aurora","glass","liquid-metal","neubrutalism","soft-ui"], saved = null, motion = null
+    try { saved = localStorage.getItem("themewright.theme"); motion = localStorage.getItem("themewright.motion") } catch (e) {}
+    var pick = saved === null ? null : saved
+    if (pick && themes.indexOf(pick) !== -1) root.setAttribute('data-tw-theme', pick)
+    if (motion === 'paused') root.setAttribute('data-tw-motion', 'paused')
+  })()
+</script>
+<!-- /themewright:boot -->
+<!-- themewright:styles -->
+<link rel="stylesheet" href="themes/aurora.css" data-themewright="aurora">
+<link rel="stylesheet" href="themes/glass.css" data-themewright="glass">
+<link rel="stylesheet" href="themes/liquid-metal.css" data-themewright="liquid-metal">
+<link rel="stylesheet" href="themes/neubrutalism.css" data-themewright="neubrutalism">
+<link rel="stylesheet" href="themes/soft-ui.css" data-themewright="soft-ui">
+<!-- /themewright:styles -->
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">L</span><span>Ledgerly</span></div>
+      <nav>
+        <ul class="nav">
+          <li><a href="#" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Overview</a></li>
+          <li><a href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Invoices</a></li>
+          <li><a href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>Customers</a></li>
+          <li><a href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a></li>
+          <li><a href="#"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</a></li>
+        </ul>
+      </nav>
+      <p class="nav-foot">Branch: Main Street · Register 2</p>
+    </aside>
+    <div class="scrim" id="nav-scrim" hidden></div>
+
+    <div class="frame">
+      <header class="topbar">
+        <button class="btn btn-ghost icon-only menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="search">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="search" placeholder="Search invoices, customers…" aria-label="Search">
+        </div>
+        <div class="topbar-actions">
+          <label class="sr-only" for="theme-picker">Theme</label>
+          <select id="theme-picker" class="field field-sm" data-themewright-picker></select>
+          <button class="btn btn-ghost icon-only" id="appearance-toggle" aria-label="Switch to dark appearance">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg>
+          </button>
+          <button class="btn btn-ghost icon-only" id="motion-toggle" aria-pressed="false" aria-label="Pause background motion" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" tabindex="-1">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Monday, 3 November</p>
+            <h1>Overview</h1>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="open-drawer">Filters</button>
+            <button class="btn btn-primary" id="open-dialog">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New invoice
+            </button>
+          </div>
+        </div>
+
+        <section class="kpis" aria-label="Key figures">
+          <article class="card kpi"><h2>Revenue today</h2><p class="figure">1,284,920.50</p><p class="delta up">+12.4% vs last Monday</p></article>
+          <article class="card kpi"><h2>Open invoices</h2><p class="figure">38</p><p class="delta">7 due this week</p></article>
+          <article class="card kpi"><h2>Average basket</h2><p class="figure">2,416.00</p><p class="delta down">−3.1% vs last week</p></article>
+          <article class="card kpi"><h2>Items low on stock</h2><p class="figure">12</p><p class="delta">3 expire within 30 days</p></article>
+        </section>
+
+        <div class="grid-2">
+          <section class="card" aria-labelledby="chart-title">
+            <div class="card-head">
+              <h2 id="chart-title">Sales by weekday</h2>
+              <div class="seg" role="tablist" aria-label="Chart range">
+                <button role="tab" aria-selected="true" class="seg-item">Week</button>
+                <button role="tab" aria-selected="false" class="seg-item" tabindex="-1">Month</button>
+                <button role="tab" aria-selected="false" class="seg-item" tabindex="-1">Quarter</button>
+              </div>
+            </div>
+            <ul class="legend" aria-label="Legend">
+              <li><span class="swatch s1" aria-hidden="true"></span>This week</li>
+              <li><span class="swatch s2" aria-hidden="true"></span>Last week</li>
+            </ul>
+            <div class="chart" id="chart" role="img" aria-label="Bar chart of sales by weekday; values are listed in the table below the chart"></div>
+            <div class="tooltip" id="chart-tip" role="status" hidden></div>
+            <details class="chart-data"><summary>Show chart data</summary><table class="mini"><thead><tr><th scope="col">Day</th><th scope="col" class="num">This week</th><th scope="col" class="num">Last week</th></tr></thead><tbody id="chart-rows"></tbody></table></details>
+          </section>
+
+          <section class="card" aria-labelledby="form-title">
+            <div class="card-head"><h2 id="form-title">Quick customer</h2></div>
+            <form id="customer-form" novalidate>
+              <div class="tabs" role="tablist" aria-label="Customer type">
+                <button type="button" role="tab" aria-selected="true" class="tab">Person</button>
+                <button type="button" role="tab" aria-selected="false" class="tab" tabindex="-1">Business</button>
+              </div>
+              <div class="form-grid">
+                <div class="form-row">
+                  <label for="f-name">Full name</label>
+                  <input class="field" id="f-name" name="name" autocomplete="name" required aria-describedby="f-name-msg">
+                  <p class="help" id="f-name-msg">As it should appear on invoices.</p>
+                </div>
+                <div class="form-row">
+                  <label for="f-email">Email</label>
+                  <input class="field" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="f-email-msg">
+                  <p class="help" id="f-email-msg">We send receipts here.</p>
+                </div>
+                <div class="form-row">
+                  <label for="f-tier">Price tier</label>
+                  <select class="field" id="f-tier" name="tier"><option>Retail</option><option>Wholesale</option><option>Staff</option></select>
+                </div>
+                <div class="form-row">
+                  <label for="f-date">Customer since</label>
+                  <input class="field" id="f-date" name="since" type="date" value="2026-11-03">
+                </div>
+              </div>
+              <fieldset class="choices">
+                <legend>Receipts</legend>
+                <label class="choice"><input type="radio" name="receipt" checked> Printed</label>
+                <label class="choice"><input type="radio" name="receipt"> Email</label>
+                <label class="choice"><input type="radio" name="receipt"> Both</label>
+              </fieldset>
+              <label class="choice"><input type="checkbox" name="terms"> Allow credit (pay later)</label>
+              <label class="switch"><input type="checkbox" role="switch" checked> <span class="switch-track" aria-hidden="true"></span> Send offers by SMS</label>
+              <div class="form-actions">
+                <button type="button" class="btn btn-secondary" disabled title="You need manager permission">Import contacts</button>
+                <button type="submit" class="btn btn-primary">Save customer</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <section class="card" aria-labelledby="table-title">
+          <div class="card-head">
+            <h2 id="table-title">Recent invoices</h2>
+            <div class="filters">
+              <label class="sr-only" for="t-filter">Filter invoices</label>
+              <input class="field field-sm" id="t-filter" type="search" placeholder="Filter…">
+              <div class="seg" role="group" aria-label="Status">
+                <button class="seg-item" aria-pressed="true">All</button>
+                <button class="seg-item" aria-pressed="false">Due</button>
+                <button class="seg-item" aria-pressed="false">Paid</button>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data" id="invoices">
+              <thead><tr>
+                <th scope="col" class="check"><label class="hit"><input type="checkbox" aria-label="Select all invoices" id="select-all"></label></th>
+                <th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col" class="num">Amount</th><th scope="col"><span class="sr-only">Actions</span></th>
+              </tr></thead>
+              <tbody id="invoice-rows"></tbody>
+            </table>
+          </div>
+          <nav class="pager" aria-label="Pagination">
+            <span class="pager-info" id="pager-info"></span>
+            <div class="pager-buttons" id="pager-buttons"></div>
+          </nav>
+        </section>
+
+        <section class="states" aria-label="States">
+          <article class="card state" aria-busy="true"><h2>Loading</h2><div class="skeleton w80"></div><div class="skeleton w60"></div><div class="skeleton w70"></div></article>
+          <article class="card state empty"><h2>No returns yet</h2><p>Returns you process today will show up here.</p><button class="btn btn-secondary btn-sm">Process a return</button></article>
+          <article class="card state error" role="alert"><h2>Couldn’t load stock alerts</h2><p>The server didn’t answer. Your sales are not affected.</p><button class="btn btn-secondary btn-sm" id="retry">Try again</button></article>
+          <article class="card state locked"><h2>Payroll</h2><p>Only managers can see payroll. Ask a manager to give you access.</p><button class="btn btn-secondary btn-sm" disabled>Open payroll</button></article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="invoice-dialog" aria-labelledby="dlg-title">
+    <form method="dialog">
+      <h2 id="dlg-title">New invoice</h2>
+      <p class="muted">Create a draft. You can add items before sending it.</p>
+      <div class="form-row"><label for="d-customer">Customer</label><input class="field" id="d-customer" autocomplete="off"></div>
+      <div class="form-row"><label for="d-amount">Amount</label><input class="field num" id="d-amount" inputmode="decimal" placeholder="0.00"></div>
+      <div class="dialog-actions">
+        <button class="btn btn-secondary" value="cancel">Cancel</button>
+        <button class="btn btn-primary" value="ok" id="dlg-ok">Create draft</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="drawer" id="filter-drawer" aria-labelledby="drawer-title">
+    <form method="dialog">
+      <div class="drawer-head"><h2 id="drawer-title">Filters</h2><button class="btn btn-ghost icon-only" value="close" aria-label="Close filters"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="form-row"><label for="dr-from">From</label><input class="field" type="date" id="dr-from"></div>
+      <div class="form-row"><label for="dr-to">To</label><input class="field" type="date" id="dr-to"></div>
+      <label class="choice"><input type="checkbox" checked> Include drafts</label>
+      <div class="dialog-actions"><button class="btn btn-primary" value="apply">Apply filters</button></div>
+    </form>
+  </dialog>
+
+  <ul class="menu" id="row-menu" role="menu" hidden>
+    <li role="none"><button role="menuitem">View</button></li>
+    <li role="none"><button role="menuitem">Send reminder</button></li>
+    <li role="none"><button role="menuitem" class="danger-text">Void invoice</button></li>
+  </ul>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

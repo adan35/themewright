@@ -1,0 +1,65 @@
+{
+  "contract": 1,
+  "id": "editorial",
+  "name": "Editorial",
+  "version": "0.1.0",
+  "aliases": ["magazine", "newsprint", "serif editorial"],
+  "intent": "A calm, literate product that reads like a well-set financial broadsheet: serif display type, generous rules, warm paper and ink, and one restrained oxblood accent.",
+  "characteristics": [
+    "Serif display face for titles and big figures; neutral sans for UI text",
+    "Hairline and double rules instead of boxes and shadows",
+    "Warm off-white paper, ink text, a single oxblood accent",
+    "Square-ish geometry (2-4px radii) and no elevation"
+  ],
+  "tokens": {
+    "palette": "Light: paper 40 30% 96%, ink 20 12% 10%, oxblood 352 62% 34%, rule 30 10% 78%. Dark: 30 8% 9% paper, 40 25% 90% ink, accent 352 70% 72%.",
+    "semantic": "bg, surface (same as paper), surface-2 (slightly darker wash), text, muted, accent, rule, double-rule, ring, danger, success, warning",
+    "surfaces": "No floating cards: sections are separated by a 1px rule with a 3px double rule above section titles. Overlays are the only elements with a shadow."
+  },
+  "typography": {
+    "display": "Serif (Charter / Georgia class) 600-700, titles 30-34px, small caps eyebrows with 0.08em tracking",
+    "body": "Neutral sans 14/21; long text in serif 16/26 at <= 68ch",
+    "numerals": "Tabular lining figures; big figures in the serif"
+  },
+  "geometry": {
+    "radius": "2px controls, 0 sections, 4px dialogs",
+    "border": "1px ink rule for controls, hairline 30 10% 78% rule for content, 3px double rule over section titles",
+    "controlHeights": "36 compact, 40 default, 44 touch",
+    "elevation": "None on surfaces; dialogs and menus get a single soft 0 12px 32px shadow"
+  },
+  "components": {
+    "buttons": "Primary is ink fill with paper text; accent reserved for links and the active state; secondary is ruled outline",
+    "inputs": "Underline-plus-frame: 1px ink frame, paper fill; focus = oxblood outline",
+    "tables": "Ruled ledger: no frame, ink header rule (2px), hairline rows, figures right-aligned in tabular serif",
+    "charts": "Ink and stone bars, oxblood highlight series, hairline gridlines, labels in small caps",
+    "overlays": "Paper dialog with ink frame and one soft shadow; scrim ink 40%",
+    "navigation": "Sidebar as a table of contents: active item in oxblood with a 2px left rule, no fill"
+  },
+  "states": {
+    "hover": "Underline or 4% ink wash",
+    "pressed": "Ink wash 8%, no movement",
+    "focus": "2px oxblood outline at 2px offset",
+    "selected": "Paper wash + 2px oxblood left rule + checked box",
+    "disabled": "Stone text, dotted rule",
+    "error": "Oxblood-red danger text with icon and a danger rule under the field"
+  },
+  "appearance": {
+    "strategy": "Style via [data-tw-theme=editorial]; light/dark via the app's dark class (Paper / Night edition)",
+    "light": "Warm paper and ink",
+    "dark": "Night edition: warm charcoal paper, bone ink, softened oxblood"
+  },
+  "motion": {
+    "default": "Colour and underline transitions only, 120ms",
+    "reduced": "No transitions"
+  },
+  "accessibility": {
+    "contrast": "Ink on paper >= 12:1; muted stone >= 4.5:1; oxblood links >= 7:1 on paper",
+    "fallbacks": "Pure CSS, system serif stack fallback, no images",
+    "forcedColors": "Rules map to CanvasText; active nav uses Highlight"
+  },
+  "performance": ["No shadows except overlays", "No web fonts required; system serif stack"],
+  "antiPatterns": ["Cards with shadows", "More than one accent colour", "Serif for small UI labels below 13px", "Centered body text"],
+  "acceptance": ["Sections read as ruled columns, not cards", "Only overlays have shadows", "Every title is serif, every control label sans", "Oxblood appears only on links, active nav and focus"],
+  "evals": ["Overview 1440 light: ledger-like table, ruled sections", "Phone 390: rules still separate sections", "Dark: night edition readable"],
+  "spec": "spec.md"
+}

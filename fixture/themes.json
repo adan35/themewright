@@ -1,0 +1,26 @@
+{
+  "storageKey": "themewright.theme",
+  "motionKey": "themewright.motion",
+  "themes": [
+    {
+      "id": "aurora",
+      "name": "Aurora"
+    },
+    {
+      "id": "glass",
+      "name": "Glass"
+    },
+    {
+      "id": "liquid-metal",
+      "name": "Liquid Metal"
+    },
+    {
+      "id": "neubrutalism",
+      "name": "Neubrutalism"
+    },
+    {
+      "id": "soft-ui",
+      "name": "Soft UI"
+    }
+  ]
+}
