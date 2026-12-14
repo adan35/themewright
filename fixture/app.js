@@ -38,6 +38,22 @@
     store.set(manifest.storageKey, picker.value || null)
     applyTheme(picker.value)
   })
+  // ---- folding summary: in compact density the KPI cards fold to one line that still shows every number
+  $('#summary-items').innerHTML = Array.prototype.map.call(document.querySelectorAll('.kpi'), function (k) { return '<span><span class="muted">' + k.querySelector('h2').textContent + '</span> <b>' + k.querySelector('.figure').textContent + '</b></span>' }).join('')
+  var summaryBtn = $('#summary-toggle')
+  function syncSummary() {
+    var open = root.hasAttribute('data-summary-open')
+    summaryBtn.setAttribute('aria-expanded', String(open))
+    summaryBtn.querySelector('span').textContent = (open ? 'Hide' : 'Show') + ' key figures'
+  }
+  syncSummary()
+  summaryBtn.addEventListener('click', function () {
+    var open = !root.hasAttribute('data-summary-open')
+    if (open) root.setAttribute('data-summary-open', '')
+    else root.removeAttribute('data-summary-open')
+    store.set('fixture.summaryOpen', open ? '1' : null)
+    syncSummary()
+  })
   var densityBtn = $('#density-toggle')
   densityBtn.setAttribute('aria-pressed', String(root.getAttribute('data-density') === 'compact'))
   densityBtn.addEventListener('click', function () {

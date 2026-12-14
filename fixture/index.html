@@ -13,6 +13,7 @@
       var d = null
       try { d = localStorage.getItem('fixture.density') } catch (e) {}
       if (d === 'compact') document.documentElement.setAttribute('data-density', 'compact')
+      try { if (localStorage.getItem('fixture.summaryOpen') === '1') document.documentElement.setAttribute('data-summary-open', '') } catch (e) {}
       if (a === 'dark' || (a !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
     })()
   </script>
@@ -91,7 +92,8 @@
           </div>
         </div>
 
-        <section class="kpis" aria-label="Key figures">
+        <div class="summary-fold" id="summary-fold" role="group" aria-label="Summary: key figures"><div class="summary-items" id="summary-items"></div><button type="button" class="summary-toggle" id="summary-toggle" aria-expanded="false" aria-controls="kpis"><span>Show key figures</span> <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+        <section class="kpis" id="kpis" aria-label="Key figures">
           <article class="card kpi"><h2>Revenue today</h2><p class="figure">1,284,920.50</p><p class="delta up">+12.4% vs last Monday</p></article>
           <article class="card kpi"><h2>Open invoices</h2><p class="figure">38</p><p class="delta">7 due this week</p></article>
           <article class="card kpi"><h2>Average basket</h2><p class="figure">2,416.00</p><p class="delta down">−3.1% vs last week</p></article>

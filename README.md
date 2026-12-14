@@ -113,6 +113,10 @@ Preferences are layered: toolkit defaults → personal (`~/.config/themewright/`
 
 `TW integrations` looks for Frontend Design, Taste (`design-taste-frontend`), UI UX Pro Max, shadcn/ui and Impeccable. ThemeWright works without any of them and does not redistribute their content. See `references/integrations.md` for how conflicts are resolved. For example, Aurora keeps its gradients even when a generic rule says "no gradients".
 
+## Keyboard-first (separate skill)
+
+The plugin also ships `keyboard-first` (`/keyboard-first`): an opt-in skill that makes an app usable without a mouse. It covers one key registry with user-changeable shortcuts, a key for every action, arrow keys between controls, type-anywhere search, Ctrl+Enter / Esc, PgUp/PgDn paging and visible key chips. It changes behaviour, so it only runs when you ask for it; ThemeWright itself never adds key handlers.
+
 ## Development
 
 ```bash

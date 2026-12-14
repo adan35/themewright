@@ -77,7 +77,7 @@ Load this at the **primitives** and **implement** steps. These are the patterns 
 - Sidebar: resizable by dragging its edge (e.g. 160–420px, saved per device), snaps to an icon rail when dragged narrow, keyboard-resizable (arrows, Home/double-click reset). Compact density: 26px rows, 13px text, icons hidden, tight uppercase group labels, 34px top bar.
 - **Frosted top bar** (`.material`): background at 72% + `blur(18px) saturate(1.6)`; solid under `prefers-reduced-transparency` or without `backdrop-filter` support.
 - Phone: bottom tab bar, dvh-correct heights (`--visible-h` on iOS Safari), safe-area padding in native shells (`env(safe-area-inset-*)`) including fixed sheets and bars. Drop non-essential top-bar items on phones (theme switch lives in Settings) so the name has room.
-- Keyboard-first apps: a slim "keys on this page" strip; header buttons show their key as a chip (`[data-key-chip]::after { content: attr(data-key-chip) }`); the main submit shows its key (e.g. Ctrl+Enter). Hidden where there is no keyboard.
+- Keyboard-first apps (behaviour lives in the separate `keyboard-first` skill; a theme only styles it and never adds key handlers): a slim "keys on this page" strip; header buttons show their key as a chip (`[data-key-chip]::after { content: attr(data-key-chip) }`); the main submit shows its key (e.g. Ctrl+Enter). Hidden where there is no keyboard.
 
 ## 9. Motion (restrained, satisfying)
 - UI transitions 150–240ms; entrances = fade + small rise (4–8px) or `zoom-in-95`; never on scroll.
