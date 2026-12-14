@@ -2,7 +2,7 @@
   "contract": 1,
   "id": "soft-ui",
   "name": "Soft UI",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "aliases": ["neumorphism", "neumorphic", "soft ui", "soft-ui-evolution", "skeuo-soft"],
   "intent": "A single matte material where controls are gently raised from or pressed into the surface, lit from one direction, with clear boundaries so nothing depends on shadow alone.",
   "characteristics": [

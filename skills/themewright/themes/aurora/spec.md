@@ -1,4 +1,4 @@
-# Aurora — implementation spec (v1.0.0)
+# Aurora — implementation spec (v1.1.0)
 
 ## Design intent
 Ambient light, not decoration. A fixed, slow mesh of three or four colour fields lives **behind** the app. Everything you read or type into sits on stable, near-opaque surfaces. The gradient is the theme's identity, so generic "avoid gradients" advice from other skills does not apply here — it applies only *inside* reading surfaces.
@@ -37,3 +37,5 @@ Keep the page header area and the main content column calm: the field's brightes
 
 ## Reference implementation
 Field test in a production React + Tailwind + shadcn app: a stored `motion = 'off'` preference pauses a 96s drift; field on a fixed layer behind the shell.
+
+Field lessons (v1.1): no blur — frosting a soft gradient changes nothing visible and re-blurring over a moving layer costs frames; dialog/sheet sticky footers and raised chips (active tab) use their surface, not page ground; the drift pauses while the tab is hidden (`visibilitychange`); dialog scrim is midnight, not grey, with no full-screen blur. Shared patterns: `references/app-patterns.md`.

@@ -12,7 +12,10 @@ Every theme must satisfy this list on every surface in scope. Themes change *mat
 | Radius | small/control/card/dialog — four steps per theme, never arbitrary |
 | Border | one structural weight + one hairline per theme |
 | Content width | reading text ≤ 72ch; forms 480–640px; data views fluid with min column widths |
-| Row density | 40px compact rows desktop, 48px comfortable, 56px touch lists |
+| Row density | 40px compact rows desktop, 48px comfortable, 56px touch lists; a dense data mode on desktop / fine pointers only (26px rows, 24px heading band, 13px text) when the app offers a density switch |
+| Number boxes | one width per kind (quantity, money, percent) so columns line up |
+
+Put these in variables (`--ctl-h`, `--row-h`, `--head-h`, `--fs`, `--w-money`, …) so a density switch is one attribute, not a restyle (see `app-patterns.md` §2).
 
 Breakpoints are chosen from content (where the nav no longer fits, where a table needs to become cards), not from device names. Validate 360, 390, 768, 1024, 1440, 1920 plus every width where your layout changes.
 
@@ -21,7 +24,10 @@ Navigation, headers, sidebars, page layouts · buttons, links, icon actions, too
 
 ## Behaviour
 - **Hierarchy:** one dominant accent; one obvious primary action per view; dense data is the quietest surface.
-- **Numbers:** tabular figures, right-aligned in columns, consistent decimals; never reformat server-provided money.
+- **Numbers:** tabular figures, right-aligned in columns, consistent decimals; never reformat server-provided money. Count-up animation for counts only, never money. Long figures shrink with their tile instead of spilling.
+- **Labels:** sentence case for labels, table headings and nav groups (no small tracked capitals); one page-title style and one section-label style app-wide.
+- **Tables:** headings sticky in every theme on a solid band with a firm rule; rows hold their size while loading; a changed row flashes once.
+- **Work in progress:** buttons show a spinner without changing width and block double submits; a dirty form pins its Save bar; cheap destructive actions offer Undo.
 - **Long content:** long labels wrap or truncate with a tooltip/title; translations up to +40% width; large numbers don't break cards; RTL mirrors directional icons.
 - **Zoom & text size:** works at 200% zoom and with 1.25× text size without clipped controls.
 - **Mobile keyboards:** inputs have correct `type`/`inputmode`/`autocomplete`; font-size ≥ 16px on phones (no iOS zoom); sticky footers don't cover focused fields.
@@ -31,6 +37,8 @@ Navigation, headers, sidebars, page layouts · buttons, links, icon actions, too
 - **Contrast:** WCAG 2.2 AA — 4.5:1 text, 3:1 large text, 3:1 control boundaries and focus indicators. Measure against the worst-case background (translucent and gradient themes).
 - **Motion:** 120–240ms UI transitions; ambient motion ≥ 60s loops, transform/opacity only, pausable and persisted; `prefers-reduced-motion` stops it.
 - **Forced colors:** `@media (forced-colors: active)` keeps borders, focus and selection visible; decorative layers hidden.
+- **First paint:** the boot script applies every appearance axis (theme, light/dark, density, brand) before paint; no flash on reload.
+- **Browser surfaces:** selection and caret in the accent; slim scrollbars on fine pointers; `color-scheme` matches the appearance.
 - **Theme switching:** no layout shift; same geometry boxes so switching themes doesn't move content (radius/shadow/border can change; outer sizes stay within ±2px).
 - **States:** loading (skeletons with reserved space), empty (one sentence + one action), error (what happened + retry), success, disabled (with reason where possible), no-permission (explain, don't hide silently).
 

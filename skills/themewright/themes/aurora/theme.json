@@ -2,7 +2,7 @@
   "contract": 1,
   "id": "aurora",
   "name": "Aurora",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "aliases": ["mesh gradient", "mesh gradients", "mesh", "liquid light", "northern lights"],
   "intent": "An ambient field of slow, soft colour light behind stable, calm reading surfaces: atmosphere in the background, clarity in the foreground.",
   "characteristics": [

@@ -1,4 +1,4 @@
-# Neubrutalism — implementation spec (v1.0.0)
+# Neubrutalism — implementation spec (v1.1.0)
 
 Load this when implementing or improving Neubrutalism. `theme.json` is the summary; this file is the build sheet.
 
@@ -59,3 +59,5 @@ See theme.json. Additionally: don't make chips/badges carry shadows; don't use y
 
 ## Reference implementation
 A production React + Tailwind + shadcn point-of-sale app was the field test (≈700 lines of theme CSS): tokens as alpha-free HSL triplets, `--nb-off*` offsets, Archivo display face. Lessons: spell out ring variables per rule (a custom property holding `var(--tw-ring-shadow)` resolves on `<html>` and focus rings vanish); single focus frame on fields; toasts use a coloured hard shadow, not a side stripe.
+
+Field lessons (v1.1): one yellow chip for the active tab (label + close as one chip); one blue frame on a focused field; in-cart/selected tiles outlined in accent; badges carry no control-like ink frame; tabular figures; themed caret and scrollbar; dense tile grids stay flat at rest and lift on hover; phone dialogs keep ≥10px between stacked buttons so offset shadows never collide; ink initials on bright avatars. Shared patterns: `references/app-patterns.md`.

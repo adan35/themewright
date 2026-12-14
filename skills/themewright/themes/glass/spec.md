@@ -1,4 +1,4 @@
-# Glass — implementation spec (v1.0.0)
+# Glass — implementation spec (v1.1.0)
 
 ## Design intent
 Glass is depth through **layered translucency**, not through decoration. The backdrop must have soft, large-scale light so the panes have something to frost; the panes get more opaque the more reading they hold. If you can't tell it's glass, the backdrop is too flat; if you can't read the table, the pane is too clear.
@@ -43,3 +43,5 @@ Pastel rainbow backdrops with glows (in the field test, v1 was rejected as cheap
 
 ## Reference implementation
 Field test in a production React + Tailwind + shadcn app: separate `--glass-*` variables because Tailwind colour tokens are alpha-free triplets used with `/opacity`; `glass-lite` on slow PCs; boot script in `index.html` sets class and dark before paint.
+
+Field lessons (v1.1): theme box-shadows list the ring variables first or fields and primary buttons lose focus; match `bg-background` by `[class~='bg-background']` so Tailwind's `body @apply` doesn't copy glass rules; fields take the stronger input border on glass; the boot script sets dark as well as the theme so Smoke never flashes Frost; sticky form headers/footers blur what scrolls under them. Shared patterns: `references/app-patterns.md`.

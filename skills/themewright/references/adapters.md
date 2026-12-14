@@ -23,6 +23,10 @@ The design workflow is portable; implementations are not. Inspect the existing s
 - next-themes owns light/dark; ThemeWright's theme is a second axis. Boot script sets both before paint to avoid a flash.
 - Tailwind copies `.bg-background` rules into `body { @apply bg-background }`; target `[class~='bg-background']` if you need the class only.
 - Focus rings: a custom property holding `var(--tw-ring-shadow)` resolves on `<html>`; spell ring variables out per rule, or use `outline`.
+- Density: size utilities on primitives read variables (`h-[var(--ctl-h)] px-[var(--btn-px)]`); `:root[data-density='compact']` changes the variables.
+- Theme-only utilities through custom variants (`addVariant('soft', '.soft &')`, `addVariant('coarse', '@media (pointer: coarse)')`) keep per-theme tweaks next to the component instead of in a global override.
+- Parallel theme work: each theme owns one style file and one registration file; shared lists name every theme up front with `ready: false` until shipped (`app-patterns.md` §1).
+- Motion: wrap the app in the motion library's reduced-motion config (`<MotionConfig reducedMotion="user">`) and keep a CSS reduced-motion safety net.
 
 ## SSR (Next.js, Nuxt, SvelteKit, Remix)
 - Read the saved theme on the client only; render the server HTML theme-neutral or from a cookie, and set the attribute in an inline `<head>` script before hydration. Suppress hydration warnings only on `<html>` attributes.
