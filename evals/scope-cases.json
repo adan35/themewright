@@ -6,6 +6,7 @@
       "action": "apply",
       "themes": [
         "aurora",
+        "chonkpop",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -17,6 +18,7 @@
       "action": "apply",
       "themes": [
         "aurora",
+        "chonkpop",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -28,6 +30,7 @@
       "action": "apply",
       "themes": [
         "aurora",
+        "chonkpop",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -117,6 +120,7 @@
       "action": "apply",
       "themes": [
         "aurora",
+        "chonkpop",
         "liquid-metal",
         "neubrutalism",
         "soft-ui"
@@ -130,6 +134,7 @@
       "action": "apply",
       "themes": [
         "aurora",
+        "chonkpop",
         "liquid-metal",
         "neubrutalism"
       ],
@@ -143,6 +148,7 @@
       "action": "apply",
       "themes": [
         "aurora",
+        "chonkpop",
         "glass",
         "neubrutalism",
         "soft-ui"
@@ -155,6 +161,7 @@
       "request": "I don't want Aurora, do the rest",
       "action": "apply",
       "themes": [
+        "chonkpop",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -255,6 +262,7 @@
       "action": "audit",
       "themes": [
         "aurora",
+        "chonkpop",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -372,6 +380,7 @@
       "action": "apply",
       "themes": [
         "aurora",
+        "chonkpop",
         "glass",
         "liquid-metal",
         "neubrutalism"

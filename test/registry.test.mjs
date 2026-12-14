@@ -15,17 +15,17 @@ function writeTheme(dir, theme, spec = '# spec\n') {
   return join(dir, theme.id)
 }
 
-test('all five built-in themes are valid and distinct', () => {
+test('all six built-in themes are valid and distinct', () => {
   const reg = loadRegistry({ projectDir: '/nonexistent' })
   assert.deepEqual(reg.problems, [])
-  assert.deepEqual([...reg.themes.keys()].sort(), ['aurora', 'glass', 'liquid-metal', 'neubrutalism', 'soft-ui'])
+  assert.deepEqual([...reg.themes.keys()].sort(), ['aurora', 'chonkpop', 'glass', 'liquid-metal', 'neubrutalism', 'soft-ui'])
   const intents = new Set([...reg.themes.values()].map((t) => t.intent))
-  assert.equal(intents.size, 5)
+  assert.equal(intents.size, 6)
 })
 
 test('aliases resolve to ids', () => {
   const reg = loadRegistry({ projectDir: '/nonexistent' })
-  for (const [name, id] of [['Neo-Brutalism', 'neubrutalism'], ['frosted glass', 'glass'], ['Neumorphism', 'soft-ui'], ['mesh gradients', 'aurora'], ['liquid chrome', 'liquid-metal'], ['Soft UI', 'soft-ui']]) {
+  for (const [name, id] of [['Neo-Brutalism', 'neubrutalism'], ['frosted glass', 'glass'], ['Neumorphism', 'soft-ui'], ['mesh gradients', 'aurora'], ['liquid chrome', 'liquid-metal'], ['playful brutalism', 'chonkpop'], ['Chonk Pop', 'chonkpop'], ['Soft UI', 'soft-ui']]) {
     assert.equal(resolveThemeName(reg, name), id, name)
   }
 })

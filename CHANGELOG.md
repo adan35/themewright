@@ -6,6 +6,11 @@ Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unre
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-15
+### Added
+- Built-in theme **Chonkpop** (contract 1, v1.0.0): playful pop-brutalism studied from sentry.io's computed CSS — paper canvas, 3px black frames, solid 4/6/8px offset shadows, pill controls, pink primary, blurple selection and focus, chunky uppercase display titles, spring motion with overshoot. Light (Paper) and dark (Deep Purple, blurple shadows). Fixture stylesheet `fixture/themes/chonkpop.css`.
+- Chonkpop marketing kit in `themes/chonkpop/marketing/`: tokens with press buttons, logo marquee and CSS scroll-driven reveals, a starter landing page, and motion / component / type and icon notes.
+
 ## [0.3.0] - 2026-12-15
 ### Added
 - `references/data-screens.md`: list and table screens — the space above the list as a measured budget, folding summary line, one line per item, one box size per number kind, currency once in the heading, total row, phone cards, selection bar, detail panel beside the list, one pill style, design lessons. Loaded only when the app has list screens; styles what exists and never adds features.

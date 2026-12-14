@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chonkpop starter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=IBM+Plex+Mono:wght@500;600&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  .wrap { max-width: 90rem; margin: 0 auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+  section { padding-block: clamp(4rem, 10vw, 8rem); }
+  header { position: sticky; top: 0; z-index: 10; background: var(--c-paper); }
+  header .wrap { display: flex; align-items: center; gap: 1.5rem; height: 72px; }
+  nav { display: flex; gap: .25rem; margin-right: auto; }
+  .logo { display: flex; align-items: center; gap: .5rem; font: 900 1.25rem var(--font-sans); text-transform: uppercase; color: var(--c-ink); text-decoration: none; }
+  .logo path { fill: transparent; stroke: currentColor; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: draw .8s var(--ease-out) forwards, fill .2s ease .7s forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fill { to { fill: var(--c-pink); } }
+  .logo:hover svg { animation: bonk .5s var(--ease-zap); }
+  @keyframes bonk { 40% { scale: .88 1.1; rotate: -6deg; } }
+  .hero { display: grid; grid-template-columns: 1fr minmax(14rem, 20rem); gap: 2rem; align-items: start; }
+  .hero p { font: 500 1.125rem/1.4 var(--font-sans); margin: 0 0 1.5rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .blob { width: 9rem; aspect-ratio: 1; border-radius: 40% 60% 55% 45%; background: var(--c-blurple);
+    border: var(--border-w-bold) solid #000; box-shadow: var(--shadow-md); margin-top: 2rem; }
+  .river-row span { font: 900 1.75rem var(--font-sans); text-transform: uppercase; color: var(--c-gray-500); white-space: nowrap; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem; }
+  .spot { width: 56px; height: 56px; display: grid; place-items: center; border: var(--border-w) solid #000;
+    border-radius: 1rem; box-shadow: var(--shadow-sm); flex: none; transition: rotate var(--dur) var(--ease-spring); }
+  .card:hover .spot { rotate: -6deg; }
+  .card-head { display: flex; align-items: center; gap: 1rem; }
+  .card p { margin: 1rem 0 0; }
+  .dark { background: var(--c-deep-purple); color: #fff; }
+  .dark .h2-chonk span { color: var(--c-green); }
+  footer { background: #000; color: var(--c-gray-400); padding-block: 3rem; }
+  footer a { color: inherit; text-decoration: none; transition: color .15s; } footer a:hover { color: #fff; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } nav { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Home">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M16 3 29 27H3Z" stroke-linejoin="round"/></svg>
+      Glitchy
+    </a>
+    <nav><a class="btn-ghost" href="#">Product</a><a class="btn-ghost" href="#">Docs</a><a class="btn-ghost" href="#">Pricing</a></nav>
+    <a class="cta cta--primary cta--sm" href="#"><span class="cta-face">Get started</span></a>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1 class="display"><span class="pop" style="--i:0;display:block">Ship it.</span><span class="pop" style="--i:1;display:block">Fix it.</span></h1>
+    <div class="pop" style="--i:2">
+      <p>Error tracking that finds the bug before your users find you.</p>
+      <div class="cta-row">
+        <a class="cta cta--primary" href="#"><span class="cta-face">Try it free</span></a>
+        <a class="cta cta--yellow" href="#"><span class="cta-face">Book a demo</span></a>
+      </div>
+      <div class="blob" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="fx-timeline">
+    <div class="wrap"><p class="eyebrow fx fx-fade-up">Loved by teams who break things</p></div>
+    <div class="river" aria-label="Customer logos">
+      <div class="river-row">
+        <span>Acme</span><span>Globex</span><span>Initech</span><span>Umbrella</span><span>Hooli</span><span>Stark</span>
+        <span aria-hidden="true">Acme</span><span aria-hidden="true">Globex</span><span aria-hidden="true">Initech</span><span aria-hidden="true">Umbrella</span><span aria-hidden="true">Hooli</span><span aria-hidden="true">Stark</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap fx-timeline">
+    <h2 class="h2-chonk fx fx-fade-up" style="margin-bottom:3rem">What it does</h2>
+    <div class="cards">
+      <article class="press-shadow fx fx-fade-up" style="border-radius:1rem"><div class="card">
+        <div class="card-head"><div class="spot" style="background:var(--c-pink)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></div><h3 class="h3">Catch errors</h3></div><p>Every crash, with the stack trace and the line that did it.</p></div></article>
+      <article class="press-shadow fx fx-fade-up" style="border-radius:1rem;--fx-start:entry 32%;--fx-end:entry 52%"><div class="card">
+        <div class="card-head"><div class="spot" style="background:var(--c-yellow)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3 class="h3">Trace slowness</h3></div><p>See which call made the page crawl. Read more in <a class="link" href="#">the docs</a>.</p></div></article>
+      <article class="press-shadow fx fx-fade-up" style="border-radius:1rem;--fx-start:entry 39%;--fx-end:entry 59%"><div class="card">
+        <div class="card-head"><div class="spot" style="background:var(--c-green)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><h3 class="h3">Fix and move on</h3></div><p>Assign, resolve, and get pinged only when it matters.</p></div></article>
+    </div>
+  </section>
+
+  <section class="wrap fx-timeline">
+    <h2 class="h2-chonk fx fx-drop-in" style="margin-bottom:3rem">Two lines to install</h2>
+    <div class="codeblock"><pre class="codeblock__face"><code style="background:none;padding:0;font-weight:500"><span class="tok-k">import</span> { init } <span class="tok-k">from</span> <span class="tok-s">"glitchy"</span>;
+<span class="tok-f">init</span>({ dsn: <span class="tok-s">"https://key@glitchy.dev/1"</span>, sampleRate: <span class="tok-n">1.0</span> }); <span class="tok-c">// done</span></code></pre></div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap fx-timeline">
+      <h2 class="h2-chonk fx fx-fade-up">Bugs hate<br><span>this one trick</span></h2>
+      <div class="cta-row" style="margin-top:2.5rem">
+        <a class="cta cta--primary" href="#"><span class="cta-face">Start now</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Glitchy · <a href="#">Privacy</a> · <a href="#">Terms</a></div></footer>
+</body>
+</html>
