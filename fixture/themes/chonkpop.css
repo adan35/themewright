@@ -1,0 +1,140 @@
+/* Chonkpop (ThemeWright spec v1.0.0). Paper / Deep Purple. Pill controls, 3px black frames,
+   solid offset shadows, pink action, blurple selection, spring motion. */
+:root[data-tw-theme='chonkpop'] {
+  --cp-ink: 0 0% 0%;
+  --cp-shadow: 0 0% 0%;
+  --cp-blurple: 252 100% 65%;
+  --cp-yellow: 45 99% 49%;
+  --th-bg: 0 0% 94%;
+  --th-surface: 0 0% 100%;
+  --th-surface-2: 0 0% 90%;
+  --th-text: 0 0% 10%;
+  --th-muted: 0 0% 33%;
+  --th-border: 0 0% 0%;
+  --th-rule: 0 0% 82%;
+  --th-accent: 321 100% 65%;
+  --th-accent-text: 0 0% 10%;
+  --th-select: 252 100% 65%;
+  --th-select-bg: 252 100% 65%;
+  --th-select-text: 0 0% 100%;
+  --th-danger: 352 78% 44%;
+  --th-success: 95 75% 24%;
+  --th-warning: 30 95% 34%;
+  --th-ring: 252 100% 60%;
+  --th-chart-1: 321 100% 65%;
+  --th-chart-2: 252 100% 65%;
+
+  --th-card-border: 3px solid hsl(var(--cp-ink));
+  --th-float-border: 3px solid hsl(var(--cp-ink));
+  --th-field-border: 3px solid hsl(var(--cp-ink));
+  --th-btn-border: 3px solid hsl(var(--cp-ink));
+  --th-btn-secondary-bg: hsl(var(--cp-yellow));
+  --th-btn-secondary-border: 3px solid hsl(var(--cp-ink));
+  --th-btn-shadow: 4px 4px 0 hsl(var(--cp-shadow));
+  --th-btn-shadow-hover: 2px 2px 0 hsl(var(--cp-shadow));
+  --th-btn-shadow-pressed: 0 0 0 hsl(var(--cp-shadow));
+  --th-press: translate(4px, 4px);
+  --th-shadow-sm: 3px 3px 0 hsl(var(--cp-shadow));
+  --th-shadow: 6px 6px 0 hsl(var(--cp-shadow));
+  --th-shadow-lg: 8px 8px 0 hsl(var(--cp-shadow));
+  --th-nav-active-bg: hsl(var(--th-select-bg));
+  --th-nav-active-text: hsl(var(--th-select-text));
+  --th-nav-active-border: 3px solid hsl(var(--cp-ink));
+  --th-seg-bg: hsl(var(--th-surface));
+  --th-seg-active-bg: hsl(var(--th-select-bg));
+  --th-seg-active-shadow: none;
+  --th-row-selected: hsl(var(--cp-blurple) / .18);
+  --th-scrim: hsl(0 0% 10% / .5);
+  --th-radius-sm: 12px;
+  --th-radius: 999px;
+  --th-radius-lg: 16px;
+  --th-radius-xl: 24px;
+  --th-font-body: 'Rubik', ui-rounded, ui-sans-serif, system-ui, sans-serif;
+  --th-font-display: 'Bowlby One', 'Rubik', Impact, 'Arial Narrow Bold', sans-serif;
+  --th-display-weight: 400;
+  --th-display-tracking: 0;
+  --th-ease: cubic-bezier(.34, 1.7, .5, 1);
+  --th-dur: 300ms;
+}
+:root[data-tw-theme='chonkpop'].dark {
+  --cp-ink: 260 25% 90%;
+  --cp-shadow: 252 100% 65%;
+  --cp-blurple: 252 100% 70%;
+  --cp-yellow: 45 99% 52%;
+  --th-bg: 259 35% 11%;
+  --th-surface: 262 30% 16%;
+  --th-surface-2: 262 26% 22%;
+  --th-text: 0 0% 96%;
+  --th-muted: 260 15% 74%;
+  --th-border: 260 25% 90%;
+  --th-rule: 262 20% 28%;
+  --th-accent: 321 100% 68%;
+  --th-select: 252 100% 65%;
+  --th-select-bg: 252 100% 65%;
+  --th-danger: 352 90% 70%;
+  --th-success: 80 82% 55%;
+  --th-warning: 45 99% 55%;
+  --th-ring: 45 99% 55%;
+  --th-chart-1: 321 100% 68%;
+  --th-chart-2: 252 100% 70%;
+  --th-row-selected: hsl(252 100% 70% / .22);
+  --th-scrim: hsl(259 40% 4% / .7);
+}
+
+/* Type: poster face for titles and figures only; uppercase UI labels */
+:root[data-tw-theme='chonkpop'] h1 { text-transform: uppercase; font-size: 34px; line-height: .95; }
+:root[data-tw-theme='chonkpop'] .kpi .figure { line-height: 1; }
+:root[data-tw-theme='chonkpop'] h2 { font: 700 15px/1.3 var(--th-font-body); text-transform: uppercase; letter-spacing: .04em; }
+:root[data-tw-theme='chonkpop'] .btn, :root[data-tw-theme='chonkpop'] .seg-item, :root[data-tw-theme='chonkpop'] .badge { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+:root[data-tw-theme='chonkpop'] :focus-visible { outline-width: 3px; }
+
+/* Buttons: hover sinks halfway into the shadow, press sinks all the way */
+:root[data-tw-theme='chonkpop'] .btn-primary:hover:not(:disabled), :root[data-tw-theme='chonkpop'] .btn-secondary:hover:not(:disabled) { transform: translate(2px, 2px); filter: none; }
+:root[data-tw-theme='chonkpop'] .btn-secondary { color: hsl(0 0% 10%); }
+:root[data-tw-theme='chonkpop'] .btn-secondary:hover { background: hsl(var(--cp-yellow)); }
+:root[data-tw-theme='chonkpop'] .btn-ghost:hover { background: hsl(var(--th-surface-2)); }
+:root[data-tw-theme='chonkpop'] .btn:disabled { border-style: dashed; opacity: .55; }
+:root[data-tw-theme='chonkpop'] .field { border-radius: 12px; }
+
+/* Calm data: one frame, rules, blurple selected row */
+:root[data-tw-theme='chonkpop'] .card { box-shadow: var(--th-shadow); }
+:root[data-tw-theme='chonkpop'] table.data th { border-bottom: 3px solid hsl(var(--cp-ink)); color: hsl(var(--th-text)); text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; font-weight: 700; }
+:root[data-tw-theme='chonkpop'] table.data tbody tr[aria-selected='true'] td:first-child { box-shadow: inset 4px 0 0 hsl(var(--cp-blurple)); }
+:root[data-tw-theme='chonkpop'] .kpi:first-child { background: hsl(var(--th-accent)); color: hsl(0 0% 10%); box-shadow: var(--th-shadow-lg); }
+:root[data-tw-theme='chonkpop'] .kpi:first-child h2, :root[data-tw-theme='chonkpop'] .kpi:first-child .delta { color: inherit; }
+:root[data-tw-theme='chonkpop'] .state.empty { border-style: dashed; box-shadow: none; }
+:root[data-tw-theme='chonkpop'] .state.error { box-shadow: 6px 6px 0 hsl(var(--th-danger)); }
+:root[data-tw-theme='chonkpop'] .badge { border: 2px solid currentColor; background: hsl(var(--th-surface)); border-radius: 999px; height: 22px; font-size: 11px; }
+
+/* Segments, tabs, switch: pills */
+:root[data-tw-theme='chonkpop'] .seg { padding: 3px; gap: 2px; border: 3px solid hsl(var(--cp-ink)); border-radius: 999px; }
+:root[data-tw-theme='chonkpop'] .seg-item { border-radius: 999px; height: 30px; }
+:root[data-tw-theme='chonkpop'] .seg-item[aria-selected='true'], :root[data-tw-theme='chonkpop'] .seg-item[aria-pressed='true'] { color: hsl(0 0% 100%); }
+:root[data-tw-theme='chonkpop'] .tabs { border-bottom: 3px solid hsl(var(--cp-ink)); }
+:root[data-tw-theme='chonkpop'] .tab[aria-selected='true'] { border-bottom-width: 4px; border-bottom-color: hsl(var(--cp-blurple)); }
+:root[data-tw-theme='chonkpop'] .switch-track { border: 3px solid hsl(var(--cp-ink)); width: 44px; height: 26px; }
+:root[data-tw-theme='chonkpop'] .switch-track::after { border: 2px solid hsl(var(--cp-ink)); box-shadow: none; top: 1px; left: 1px; }
+:root[data-tw-theme='chonkpop'] .switch input:checked + .switch-track { border-color: hsl(var(--cp-ink)); }
+:root[data-tw-theme='chonkpop'] .choice input, :root[data-tw-theme='chonkpop'] .check input, :root[data-tw-theme='chonkpop'] td input[type=checkbox] { accent-color: hsl(var(--cp-blurple)); }
+
+/* Pink is a fill, never text on paper: text uses of the accent go to ink with a blurple underline */
+:root[data-tw-theme='chonkpop'] .chart-data summary { color: hsl(var(--th-text)); text-decoration: underline 2px hsl(var(--cp-blurple)); text-underline-offset: .2em; }
+:root[data-tw-theme='chonkpop'] .chart .bar1, :root[data-tw-theme='chonkpop'] .chart .bar2 { stroke: hsl(var(--cp-ink)); stroke-width: 2; }
+:root[data-tw-theme='chonkpop'] .swatch { border: 2px solid hsl(var(--cp-ink)); }
+
+/* Chrome */
+:root[data-tw-theme='chonkpop'] .topbar { border-bottom-width: 3px; }
+:root[data-tw-theme='chonkpop'] .sidebar { border-right-width: 3px; }
+:root[data-tw-theme='chonkpop'] .nav a[aria-current='page'] { border-radius: 999px; }
+:root[data-tw-theme='chonkpop'] .brand-mark { box-shadow: 3px 3px 0 hsl(var(--cp-shadow)); border-radius: 999px; }
+:root[data-tw-theme='chonkpop'] .toast { box-shadow: 6px 6px 0 hsl(var(--th-success)); }
+:root[data-tw-theme='chonkpop'] .field:hover { border-color: hsl(var(--cp-ink)); }
+:root[data-tw-theme='chonkpop'] dialog[open], :root[data-tw-theme='chonkpop'] .menu:not([hidden]) { animation: cp-spring-in 300ms cubic-bezier(.34, 1.7, .5, 1); }
+@keyframes cp-spring-in { from { scale: .96; opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-tw-theme='chonkpop'] { --th-dur: 0ms; }
+  :root[data-tw-theme='chonkpop'] .btn:hover:not(:disabled), :root[data-tw-theme='chonkpop'] .btn:active:not(:disabled) { transform: none; box-shadow: var(--th-btn-shadow); }
+  :root[data-tw-theme='chonkpop'] dialog[open], :root[data-tw-theme='chonkpop'] .menu:not([hidden]) { animation: none; }
+}
+@media (forced-colors: active) { :root[data-tw-theme='chonkpop'] * { box-shadow: none !important; } }

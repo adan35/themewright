@@ -1,0 +1,88 @@
+{
+  "contract": 1,
+  "id": "chonkpop",
+  "name": "Chonkpop",
+  "version": "1.0.0",
+  "aliases": ["chonk-pop", "chonk", "pop-brutalism", "playful-brutalism", "sentry-style", "bouncy-brutalism"],
+  "intent": "Loud, playful and springy: neo-brutalist frames and hard shadows, but with pill controls, hot-pink actions, blurple highlights, chunky poster headings and an overshooting spring on every press. Studied from the sentry.io marketing site (Dec 2026); it reproduces the feel, never the brand.",
+  "characteristics": [
+    "Grey paper canvas (#EFEFEF) with true-black 3-4px frames and solid black offset shadows",
+    "Hot pink for the one primary action, blurple for selection, links and focus, yellow as the second action",
+    "Pill-shaped buttons and chips; cards 16px radius; fields 12px",
+    "Chunky poster display face in UPPERCASE for page titles and big numbers, rounded geometric sans for text",
+    "Spring motion with overshoot (cubic-bezier(.34,1.7,.5,1)) on press, menus and toggles"
+  ],
+  "tokens": {
+    "palette": "Paper 0 0% 94% canvas, ink 0 0% 10% text, black 0 0% 0% frames and shadows, pink 321 100% 65% primary, blurple 252 100% 65% selection/links/focus, yellow 45 99% 49% second action, lime 80 82% 51% success fill; semantic red 352 78% 44%, green 95 75% 24%, amber 30 95% 34%. Dark: deep purple 259 35% 11% canvas, violet 262 30% 16% surface, lilac-white 260 25% 90% frames, blurple shadows.",
+    "semantic": "bg, surface, surface-2, text, muted, border (black frames), rule (quiet), accent (pink), accent-text (ink), select-bg (blurple), select-text (white), ring (blurple), danger, success, warning; all opaque",
+    "surfaces": "Canvas < card (3px black frame + 6px offset shadow) < floating (3px frame + 8px shadow). Tables sit inside one framed card with 1px rules and no inner shadows."
+  },
+  "typography": {
+    "display": "Chunky poster face (Bowlby One class, 400) UPPERCASE with line-height 0.9 for page titles, KPI numbers and dialog titles only",
+    "body": "Rubik class rounded geometric sans, 14px compact / 16px comfortable, 1.5 line-height; buttons and labels 700 UPPERCASE with 0.05em tracking",
+    "numerals": "Tabular figures in tables, totals and charts; money right-aligned; mono (IBM Plex Mono class) for IDs and code"
+  },
+  "geometry": {
+    "radius": "999px buttons, chips and segment groups; 12px fields; 16px cards; 24px dialogs",
+    "border": "3px black on buttons, fields, cards, dialogs, menus; 1px rule inside tables and lists",
+    "controlHeights": "36px compact desktop, 40px default, 44px touch",
+    "elevation": "Solid offset shadows 3px (small controls), 4px (buttons), 6px (cards), 8px (dialogs, menus); x = y, no blur, always bottom-right"
+  },
+  "components": {
+    "buttons": "Pill. Primary = pink fill, ink label, 3px black frame, 4px shadow; secondary = yellow fill; tertiary = surface fill; ghost = no frame, grey wash on hover. Hover sinks the face 2px into its shadow; press sinks it all the way, both on the spring.",
+    "inputs": "Surface fill, 3px black frame, 12px radius, no shadow at rest; focus adds a 3px blurple outline outside the frame; errors swap frame to danger plus icon and message.",
+    "tables": "One framed card around the scroller, 1px rules, UPPERCASE 11px 700 headings on surface-2 with a 3px black bottom rule; selected row = blurple tint with a 4px blurple edge and a check; hover = light grey wash.",
+    "charts": "Flat fills with 2px black outlines: pink first series, blurple second, yellow third; black axis; tooltip = small framed card with 4px shadow.",
+    "overlays": "Dialogs: 24px radius, 3px frame, 8px shadow, scrim ink at 50%, open with a spring scale from .96. Menus: 12px radius, 3px frame, 6px shadow, items turn blurple with white text on hover.",
+    "navigation": "Sidebar on canvas; active item = blurple pill with white text and 3px black frame; top bar on canvas with a 3px black bottom rule; tabs = pill segment group, active segment blurple."
+  },
+  "states": {
+    "hover": "Buttons and clickable cards sink 2px toward their shadow (spring, 300ms); flat items get a grey-200 wash; links fill blurple with white text",
+    "pressed": "Face sinks the full shadow offset, shadow stays put; returns on the spring",
+    "focus": "3px blurple outline at 2px offset outside the black frame (yellow in dark), never removed",
+    "selected": "Blurple fill + white text on nav and segments, blurple tint + edge + check on rows; never colour alone",
+    "disabled": "Dashed frame at 50% ink, no shadow, muted text, cursor not-allowed",
+    "error": "Danger frame, danger icon and message under the field"
+  },
+  "appearance": {
+    "strategy": "Style is independent of light/dark: [data-tw-theme=chonkpop] sets the style, the app's dark class picks Paper or Deep Purple.",
+    "light": "Grey paper canvas, black frames and black offset shadows, pink and blurple accents",
+    "dark": "Deep purple canvas, lilac-white frames, blurple offset shadows so depth still reads; pink primary keeps ink label; focus ring turns yellow"
+  },
+  "motion": {
+    "default": "Spring cubic-bezier(.34,1.7,.5,1) at 300ms for translate/scale; colours change in 150ms ease; menus and dialogs spring in from scale .96",
+    "reduced": "No translate or scale; states change instantly; colour changes only"
+  },
+  "accessibility": {
+    "contrast": "Ink on paper 15:1; ink on pink 7:1; ink on yellow 10:1; white on blurple 4.9:1; pink and blurple are never used as text colour on paper",
+    "fallbacks": "Pure CSS, no blur or gradients; display face falls back to Rubik 900 / Impact with the same uppercase setting",
+    "forcedColors": "Frames map to CanvasText, shadows dropped, focus uses Highlight outline"
+  },
+  "performance": [
+    "No blur, filters, gradients or infinite animation loops in the app theme",
+    "Shadows are single hard box-shadows; motion only on transform and opacity"
+  ],
+  "antiPatterns": [
+    "Pink or blurple used as text colour on paper (fails contrast)",
+    "More than one pink button per view",
+    "Shadows inside tables, on badges or on helper text",
+    "Bouncy motion on data that updates often (table rows, counters)",
+    "Display face in body copy, table cells or form labels",
+    "Using Sentry's name, logo, mascots, illustrations or copy"
+  ],
+  "acceptance": [
+    "Exactly one pink primary action is identifiable within one second on every screen",
+    "All shadows point bottom-right, solid, using only the defined offsets",
+    "Hover and press visibly sink the control into its shadow and spring back; nothing moves under reduced motion",
+    "Tables read calmly: one frame, 1px rules, blurple selected row with a check",
+    "Focus visible on every control in light and dark",
+    "Dark appearance keeps frames and blurple shadows readable on deep purple"
+  ],
+  "evals": [
+    "Dashboard at 1440px: one pink action, blurple selection, calm table, chunky page title",
+    "Form at 360px: full-width fields, 44px targets, error under the field",
+    "Dialog in dark: frame and blurple shadow visible against deep purple"
+  ],
+  "references": ["marketing/README.md", "marketing/tokens.css", "marketing/starter.html", "marketing/motion.md", "marketing/components.md", "marketing/typography-icons.md"],
+  "spec": "spec.md"
+}

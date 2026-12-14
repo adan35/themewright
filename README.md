@@ -2,14 +2,14 @@
 
 **Crafted themes. Exceptional experiences.**
 
-ThemeWright is an agent skill plus a small zero-dependency CLI for Claude Code. It turns one request, such as `ThemeWright: apply Glass and Aurora only`, into a complete, consistent theme implementation across an existing app. It ships five distinct design systems: **Glass, Soft UI, Aurora, Liquid Metal and Neubrutalism**. Each comes with measured components, light and dark appearances, reduced-motion and forced-colors behaviour, and real browser verification. You can add your own themes without touching the core.
+ThemeWright is an agent skill plus a small zero-dependency CLI for Claude Code. It turns one request, such as `ThemeWright: apply Glass and Aurora only`, into a complete, consistent theme implementation across an existing app. It ships six distinct design systems: **Glass, Soft UI, Aurora, Liquid Metal, Neubrutalism and Chonkpop**. Each comes with measured components, light and dark appearances, reduced-motion and forced-colors behaviour, and real browser verification. You can add your own themes without touching the core.
 
 ![Neubrutalism](docs/screenshots/neubrutalism-light-1440.png)
 
-| Glass | Soft UI | Aurora | Liquid Metal |
-|---|---|---|---|
-| ![](docs/screenshots/glass-light-1440.png) | ![](docs/screenshots/soft-ui-light-1440.png) | ![](docs/screenshots/aurora-light-1440.png) | ![](docs/screenshots/liquid-metal-light-1440.png) |
-| ![](docs/screenshots/glass-dark-1440.png) | ![](docs/screenshots/soft-ui-dark-1440.png) | ![](docs/screenshots/aurora-dark-1440.png) | ![](docs/screenshots/liquid-metal-dark-1440.png) |
+| Glass | Soft UI | Aurora | Liquid Metal | Chonkpop |
+|---|---|---|---|---|
+| ![](docs/screenshots/glass-light-1440.png) | ![](docs/screenshots/soft-ui-light-1440.png) | ![](docs/screenshots/aurora-light-1440.png) | ![](docs/screenshots/liquid-metal-light-1440.png) | ![](docs/screenshots/chonkpop-light-1440.png) |
+| ![](docs/screenshots/glass-dark-1440.png) | ![](docs/screenshots/soft-ui-dark-1440.png) | ![](docs/screenshots/aurora-dark-1440.png) | ![](docs/screenshots/liquid-metal-dark-1440.png) | ![](docs/screenshots/chonkpop-dark-1440.png) |
 
 All screenshots come from the bundled fixture app, rendered by `npm run e2e`.
 

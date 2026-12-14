@@ -1,6 +1,6 @@
 {
   "name": "themewright",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "ThemeWright — Crafted themes. Exceptional experiences. An agent skill + CLI for creating and improving premium application themes.",
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "validate": "node skills/themewright/bin/themewright.mjs validate",
-    "fixture": "node skills/themewright/bin/themewright.mjs integrate --project fixture --themes neubrutalism,glass,soft-ui,aurora,liquid-metal --html index.html --manifest themes.json --initial none",
+    "fixture": "node skills/themewright/bin/themewright.mjs integrate --project fixture --themes neubrutalism,glass,soft-ui,aurora,liquid-metal,chonkpop --html index.html --manifest themes.json --initial none",
     "e2e": "node e2e/run.mjs"
   },
   "devDependencies": { "axe-core": "4.10.3", "playwright": "1.49.1" }

@@ -1,0 +1,198 @@
+/* chonkpop-ui — tokens + core components
+   Values measured from sentry.io computed CSS (Dec 2026). Fonts swapped to free equivalents. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* color */
+  --c-ink: #191919;          /* body text */
+  --c-black: #000;           /* outlines + shadows */
+  --c-paper: #efefef;        /* page background */
+  --c-off-white: #f4f4f4;
+  --c-white: #fff;
+  --c-surface: var(--c-white);
+  --c-pink: #ff4bc1;         /* primary CTA, error */
+  --c-blurple: #724eff;      /* links, focus, selection, active */
+  --c-yellow: #fabd01;       /* secondary CTA, highlight */
+  --c-green: #a3e81c;        /* success, "copied" */
+  --c-orange: #ff7d00;
+  --c-blue: #378add;
+  --c-violet: #311a54;
+  --c-orchid: #9900aa;
+  --c-deep-purple: #181225;  /* dark sections */
+  --c-gray-100: #e5e5e5; --c-gray-200: #d8d8d8; --c-gray-300: #c9c9c9;
+  --c-gray-400: #a5a5a5; --c-gray-500: #757575; --c-gray-600: #555;
+
+  /* type */
+  --font-sans: "Rubik", system-ui, sans-serif;
+  --font-chonk: "Bowlby One", "Rubik", Impact, "Arial Narrow Bold", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* shape */
+  --radius: 1.5rem;
+  --radius-sm: calc(var(--radius) * .6);
+  --radius-md: .5rem;
+  --radius-lg: 1rem;
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-pill: 999px;
+  --border-w: 3px;
+  --border-w-bold: 4px;
+  --shadow-sm: .25rem .25rem 0 0 var(--c-black);
+  --shadow-md: .5rem .5rem 0 0 var(--c-black);
+  --focus-ring: 4px solid var(--c-blurple);
+
+  /* motion */
+  --ease-spring: cubic-bezier(.34, 1.7, .5, 1);     /* hover, press, pop */
+  --ease-out-back: cubic-bezier(.34, 1.56, .64, 1); /* small icon nudges */
+  --ease-travel: cubic-bezier(.3, 1.15, .5, 1);     /* tabs, sliding indicators */
+  --ease-drop: cubic-bezier(.16, 1, .3, 1);         /* big drop-in entrances */
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-zap: linear(0, .156, .369, .606, .836, 1.037, 1.192, 1.296, 1.346, 1.35, 1.315, 1.254,
+    1.179, 1.1, 1.026, .965, .92, .893, .883, .887, .902, .925, .951, .977, 1, 1.018, 1.031,
+    1.038, 1.039, 1.036, 1.03, 1.022, 1.013, 1.004, .997, .992, .989, .987, .987, .989, .991,
+    .994, .997, 1, 1.002, 1.003, 1.004, 1.004, 1);  /* jelly wobble for "shock" moments */
+  --dur-fast: .15s;
+  --dur: .3s;
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--c-paper); color: var(--c-ink); font: 400 1rem/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; }
+html, body { overflow-x: clip; }
+body { margin: 0; } /* big scale/slide-in fx must never cause sideways scroll */
+::selection { background: var(--c-blurple); color: var(--c-white); }
+:focus-visible { outline: var(--focus-ring); outline-offset: 0; }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+
+.display {            /* giant squashed headline */
+  font-family: var(--font-chonk); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(4rem, 14vw, 17.5rem); line-height: .82; letter-spacing: -.01em; margin: 0;
+}
+.h2-chonk { font-family: var(--font-chonk); text-transform: uppercase; font-size: clamp(2.5rem, 7vw, 8.3rem); line-height: .8; margin: 0; }
+.h3 { font: 700 1.875rem/1.2 var(--font-sans); text-transform: uppercase; margin: 0; }
+.eyebrow { font: 700 .875rem/1.25 var(--font-sans); text-transform: uppercase; letter-spacing: .05em; }
+
+/* ---------- 3. Press button (signature component) ---------- */
+/* <a class="cta cta--primary"><span class="cta-face">Get started</span></a> */
+.cta {
+  --cta-padding: .5em 1em; --cta-fill: var(--c-pink);
+  display: inline-flex; position: relative; isolation: isolate;
+  font: 700 .875em/1.25 var(--font-sans); text-transform: uppercase; letter-spacing: .05em;
+  color: var(--c-black); text-decoration: none; cursor: pointer; user-select: none;
+  border: 0; padding: 0; background: none; border-radius: var(--radius-pill);
+}
+.cta::before {         /* the solid shadow that stays put */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--c-black); border-radius: inherit; translate: .5rem .5rem;
+}
+.cta-face {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: .5em;
+  padding: var(--cta-padding); background: var(--cta-fill);
+  border: var(--border-w-bold) solid var(--c-black); border-radius: inherit;
+  transition: translate var(--dur) var(--ease-spring), background var(--dur-fast) ease;
+}
+.cta:hover .cta-face { translate: .25rem .25rem; }   /* half-press */
+.cta:active .cta-face { translate: .5rem .5rem; }    /* full press */
+.cta:focus-visible::before { visibility: hidden; }
+.cta--yellow { --cta-fill: var(--c-yellow); }
+.cta--blurple { --cta-fill: var(--c-blurple); color: var(--c-white); }
+.cta--white { --cta-fill: var(--c-white); }
+.cta--sm::before { translate: .25rem .25rem; }
+.cta--sm:hover .cta-face { translate: .125rem .125rem; }
+.cta--sm:active .cta-face { translate: .25rem .25rem; }
+
+/* flat variants (nav, secondary) */
+.btn-ghost { font: 700 .875rem/1.25 var(--font-sans); text-transform: uppercase; letter-spacing: .05em;
+  padding: .5em 1em; border-radius: var(--radius-pill); color: var(--c-ink); text-decoration: none;
+  transition: background var(--dur-fast) ease; }
+.btn-ghost:hover { background: var(--c-gray-200); }
+
+/* ---------- 4. Press surface for any card/box ---------- */
+.press-shadow { position: relative; isolation: isolate; }
+.press-shadow::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--c-black); border-radius: inherit;
+  translate: var(--press-shadow-x, .5rem) var(--press-shadow-y, .5rem);
+}
+.card {
+  background: var(--c-surface); border: var(--border-w) solid var(--c-black);
+  border-radius: var(--radius-lg); padding: 2rem;
+  transition: translate var(--dur) var(--ease-spring);
+}
+a.card:hover, .card--interactive:hover { translate: .25rem .25rem; }
+
+/* ---------- 5. Links ---------- */
+.link, .prose a:not([class]) {
+  color: var(--c-black); text-decoration: underline var(--c-blurple) .125em; text-underline-offset: .2em;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  transition: color var(--dur-fast), text-decoration-color var(--dur-fast), background-color var(--dur-fast);
+}
+.link:hover, .prose a:not([class]):hover { color: var(--c-white); background: var(--c-blurple); text-decoration-color: transparent; }
+
+/* ---------- 6. Inline code + code block ---------- */
+code { font-family: var(--font-mono); font-weight: 600; padding: .1em .35em; border-radius: .3em;
+  background: color-mix(in srgb, var(--c-blurple) 16%, transparent); }
+.codeblock { --depth: .5rem; position: relative; isolation: isolate; border-radius: var(--radius-lg); }
+.codeblock::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--c-black);
+  border-radius: inherit; translate: var(--depth) var(--depth); }
+.codeblock__face { background: #282c34; color: #abb2bf; border: var(--border-w) solid var(--c-black);
+  border-radius: inherit; padding: 1.25rem 1.5rem; font: 500 .9375rem/1.6 var(--font-mono); overflow: auto;
+  transition: translate var(--dur) var(--ease-spring); }
+.codeblock:hover .codeblock__face { translate: calc(var(--depth) / 2) calc(var(--depth) / 2); }
+/* One Dark syntax colors (what the site uses) */
+.tok-k { color: #c678dd; } .tok-s { color: #98c379; } .tok-f { color: #61afef; }
+.tok-n { color: #d19a66; } .tok-t { color: #e06c75; } .tok-c { color: #7f848e; font-style: italic; }
+
+/* ---------- 7. Logo river (infinite marquee) ---------- */
+/* <div class="river"><div class="river-row">[logos ×2]</div></div> */
+.river { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.river-row { --row-gap: 4.5rem; display: flex; width: max-content; gap: var(--row-gap); align-items: center;
+  animation: river-scroll var(--scroll-speed, 72s) linear infinite; }
+.river:hover .river-row { animation-play-state: paused; }
+@keyframes river-scroll { to { transform: translate3d(calc(-50% - var(--row-gap) / 2), 0, 0); } }
+
+/* ---------- 8. Scroll-driven fx system (zero JS) ---------- */
+/* Usage: <section class="fx-timeline"><h2 class="fx fx-fade-up">…</h2></section>
+   Knobs per element: --fx-distance --fx-scale-from --fx-blur --fx-start --fx-end --fx-ease */
+@keyframes fx-fade { from { opacity: 0; } }
+@keyframes fx-rise { from { translate: 0 var(--fx-distance, 1rem); } }
+@keyframes fx-zoom { from { scale: var(--fx-scale-from, .9); } }
+@keyframes fx-slide-x { from { translate: var(--fx-x-distance, 100vw) 0; } }
+@keyframes fx-tilt { from { rotate: var(--fx-tilt-from, -10deg); } }
+@keyframes fx-blur-in { from { filter: blur(var(--fx-blur, 12px)); } }
+@keyframes fx-parallax { from { translate: 0 var(--fx-parallax, 3rem); } to { translate: 0 calc(-1 * var(--fx-parallax, 3rem)); } }
+@keyframes fx-drift { to { translate: 0 var(--fx-drift, -4rem); } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-timeline { view-timeline-name: --fx-tl; }
+    .fx {
+      animation-name: var(--fx-o, none), var(--fx-t, none), var(--fx-s, none), var(--fx-r, none), var(--fx-f, none);
+      animation-timing-function: var(--fx-ease, linear);
+      animation-fill-mode: both;
+      animation-timeline: var(--fx-timeline, --fx-tl);
+      animation-range: var(--fx-start, entry 25%) var(--fx-end, entry 45%);
+    }
+    .fx-self { --fx-timeline: view(); }
+    .fx-fade { --fx-o: fx-fade; }
+    .fx-rise { --fx-t: fx-rise; --fx-ease: ease-out; }
+    .fx-zoom { --fx-s: fx-zoom; }
+    .fx-tilt { --fx-r: fx-tilt; }
+    .fx-blur { --fx-f: fx-blur-in; }
+    .fx-slide-x { --fx-t: fx-slide-x; --fx-ease: ease-out; }
+    .fx-fade-up { --fx-o: fx-fade; --fx-t: fx-rise; --fx-f: fx-blur-in; }
+    .fx-drop-in { --fx-o: fx-fade; --fx-s: fx-zoom; --fx-f: fx-blur-in; --fx-scale-from: 5; --fx-ease: var(--ease-drop); }
+    .fx-parallax { --fx-t: fx-parallax; --fx-start: cover 0%; --fx-end: cover 100%; }
+    .fx-drift { --fx-t: fx-drift; --fx-start: cover 0%; --fx-end: cover 100%; }
+  }
+}
+
+/* ---------- 9. Load-in pop (non-scroll) ---------- */
+@keyframes pop-in { from { opacity: 0; translate: 0 22px; } }
+.pop { animation: pop-in .6s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 80ms); }
+
+/* ---------- 10. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .river-row { animation: none; }
+}
