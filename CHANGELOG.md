@@ -14,6 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unre
 - Fixture: a `data-density="compact"` axis set before paint, a Compact toggle, density tokens on the table; e2e runs a second compact pass that requires 26px rows in every theme.
 - New skill `keyboard-first` (v0.1.0, `/keyboard-first`): opt-in behaviour skill — one key registry with user-changeable shortcuts, reserved-key table, standard page actions, focus rules, list keys, arrow navigation between controls, type-anywhere search, key chips and a crawl to verify. Themes never add key handlers.
 - Fixture: folding summary line above the invoice list in compact density.
+- Rule: cards in a row end on one line (app patterns §5, polish checklist, quality contract); the fixture's chart and form cards now share their bottom edge.
 ### Changed
 - Polish checklist: data-screen checks and browser traps (transform-centred dialogs, `<datalist>`, focus-driven `:has()` on old Chromium, `duration-*` without a property).
 - Quality contract: number-box reference widths, space-above-a-list row, data-screen behaviour.

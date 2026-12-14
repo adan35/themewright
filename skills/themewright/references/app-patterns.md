@@ -46,6 +46,7 @@ Load this at the **primitives** and **implement** steps. These are the patterns 
 ## 5. Page anatomy
 - **Page header:** title + one-line muted description + right-aligned actions. On phones the actions share the row under the title and each grows, so a wrapped primary never sits alone at half width. Icon buttons stay icon-sized.
 - **Filter row:** one card, one row on desktop; below md only the search stays and the rest opens from a Filters button showing a count of non-default filters, so the first data row is visible without scrolling.
+- **Cards in a row end on one line.** Cards that sit side by side share their top and bottom edge (grid `align-items: stretch`, each card a column flexbox). The body grows (a chart or list takes the extra height); the last block (actions, footer link) sits on the card's floor (`margin-top: auto`). A ragged bottom edge between neighbours reads as broken, more so with hard frames and offset shadows. When the row stacks into one column each card returns to its own height.
 - **Stat tile:** calm card, hairline border, label + figure + optional hint; lift on hover only when the whole tile is a link. Count-up animation for **counts only**; money is shown verbatim as the server sent it.
 - **Status badge:** tone colour always paired with an icon and a word. Dark mode: lighter text + stronger wash.
 - **Meters** (stock vs minimum): slim bar + status pill; quantities compared, never re-rounded.

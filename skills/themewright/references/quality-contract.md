@@ -24,6 +24,7 @@ Breakpoints are chosen from content (where the nav no longer fits, where a table
 Navigation, headers, sidebars, page layouts · buttons, links, icon actions, toolbars · inputs, selects, date controls, helper text, validation · checkboxes, radios, switches, tabs, filters · tables, pagination, selection, row actions · charts, legends, tooltips, numeric formatting · cards, dialogs, drawers, menus, notifications · loading, empty, error, success, disabled, permission states · portal-rendered elements and third-party widgets (date pickers, rich selects, chart libraries, toasts).
 
 ## Behaviour
+- **Alignment:** neighbours share edges: cards in a row have the same top and bottom, columns share one gutter, controls in a row share one baseline and height.
 - **Hierarchy:** one dominant accent; one obvious primary action per view; dense data is the quietest surface.
 - **Numbers:** tabular figures, right-aligned in columns, consistent decimals; never reformat server-provided money. Count-up animation for counts only, never money. Long figures shrink with their tile instead of spilling.
 - **Labels:** sentence case for labels, table headings and nav groups (no small tracked capitals); one page-title style and one section-label style app-wide.

@@ -32,6 +32,7 @@ Use at the **verify** and **fix** steps, after acceptance checks pass. Each line
 - [ ] Disabled is clearly off but still legible (e.g. dashed edge, no shadow) — never only opacity on a busy material.
 
 ## Layout fit
+- [ ] Cards side by side end on the same line (stretch, body grows, actions on the floor); no ragged bottoms or a short card beside a tall one.
 - [ ] Chips truncate inside tiles; badges don't wrap; toggle-group labels don't split.
 - [ ] Stacked rows in narrow carts share the row width so boxes stay on one line under their labels.
 - [ ] Page-header actions fill the row on phones; icon buttons stay square.

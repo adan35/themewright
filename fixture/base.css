@@ -182,7 +182,13 @@ main:focus { outline: none; }
 .delta { font-size: 13px; color: hsl(var(--th-muted)); }
 .delta.up { color: hsl(var(--th-success)); }
 .delta.down { color: hsl(var(--th-danger)); }
-.grid-2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+.grid-2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+/* Cards in one row share their top and bottom edge: the body grows, the last block (actions) sits on the floor. */
+.grid-2 > .card { display: flex; flex-direction: column; }
+.grid-2 > .card > form { flex: 1; align-content: start; grid-template-rows: none; }
+.grid-2 > .card .form-actions { margin-top: auto; }
+.grid-2 > .card > .chart { flex: 1; display: flex; min-height: 240px; }
+.grid-2 > .card > .chart svg { flex: 1; height: auto; }
 
 /* ---------------------------------------------------------------- buttons */
 .btn {
@@ -328,6 +334,7 @@ dialog::backdrop { background: var(--th-scrim); }
   :root[data-density='compact'] .nav a svg { display: none; }
   :root[data-density='compact'] .topbar { height: 34px; padding: 0 8px; gap: 6px; }
   :root[data-density='compact'] main { max-width: none; padding: 8px; gap: 8px; }
+  :root[data-density='compact'] .grid-2 { gap: 8px; }
   :root[data-density='compact'] h1 { font-size: 16px; }
   :root[data-density='compact'] .eyebrow { display: none; }
   :root[data-density='compact'] .summary-fold { display: flex; }
