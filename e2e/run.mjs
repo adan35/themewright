@@ -228,13 +228,20 @@ await browser.close()
 let verifyOk = true
 if (!process.argv.includes('--no-verify')) {
   const out = process.argv.find((a) => a.startsWith('--out='))?.slice(6) ?? join(ROOT, 'e2e', 'evidence')
-  try {
-    // async: the static server runs in this process and must keep answering
-    const { stdout } = await promisify(execFile)(process.execPath, [join(ROOT, 'skills/themewright/bin/verify.mjs'), '--url', url, '--themes', `none,${ALL}`, '--out', out], { cwd: ROOT, maxBuffer: 1 << 24 })
-    console.log(stdout.trim())
-  } catch (e) {
-    verifyOk = false
-    console.log(e.stdout)
+  // Second pass: the app's compact density on desktop widths; rows must really be 26px in every theme.
+  const passes = [
+    ['--themes', `none,${ALL}`, '--out', out],
+    ['--themes', `none,${ALL}`, '--out', join(out, 'compact'), '--widths', '1024,1366', '--storage', 'fixture.density=compact', '--tag', 'compact', '--max-row-h', '26'],
+  ]
+  for (const args of passes) {
+    try {
+      // async: the static server runs in this process and must keep answering
+      const { stdout } = await promisify(execFile)(process.execPath, [join(ROOT, 'skills/themewright/bin/verify.mjs'), '--url', url, ...args], { cwd: ROOT, maxBuffer: 1 << 24 })
+      console.log(stdout.trim())
+    } catch (e) {
+      verifyOk = false
+      console.log(e.stdout)
+    }
   }
 }
 server.close()

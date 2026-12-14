@@ -15,11 +15,12 @@ const { values: o } = parseArgs({
     widths: { type: 'string', default: '360,390,768,1024,1440,1920' }, routes: { type: 'string', default: '/' },
     out: { type: 'string', default: '.themewright/evidence' }, 'storage-key': { type: 'string', default: 'themewright.theme' },
     attr: { type: 'string', default: 'data-tw-theme' }, dark: { type: 'string', default: 'media' },
-    'full-page': { type: 'boolean', default: false }, 'focus-steps': { type: 'string', default: '15' }, help: { type: 'boolean' },
+    'full-page': { type: 'boolean', default: false }, storage: { type: 'string', multiple: true, default: [] }, tag: { type: 'string', default: '' },
+    'max-row-h': { type: 'string' }, 'max-first-row-y': { type: 'string' }, 'list-min-width': { type: 'string', default: '1024' }, 'focus-steps': { type: 'string', default: '15' }, help: { type: 'boolean' },
   },
 })
 if (o.help || !o.url) {
-  console.log('Usage: verify.mjs --url http://localhost:5173 --themes glass,aurora[,none] [--appearances light,dark] [--widths 360,...] [--routes /,/settings] [--out dir] [--dark media|class:dark] [--storage-key k] [--attr data-tw-theme]')
+  console.log('Usage: verify.mjs --url http://localhost:5173 --themes glass,aurora[,none] [--appearances light,dark] [--widths 360,...] [--routes /,/settings] [--out dir] [--dark media|class:dark] [--storage-key k] [--attr data-tw-theme]\n  Density / list checks: --storage myapp.density=compact (repeatable; extra localStorage set before load) --tag compact --max-row-h 26 --max-first-row-y 200 [--list-min-width 1024]')
   process.exit(o.help ? 0 : 1)
 }
 
@@ -42,6 +43,7 @@ const themes = list(o.themes)
 const appearances = list(o.appearances)
 const widths = list(o.widths).map(Number)
 const routes = list(o.routes)
+const extraStorage = o.storage.map((p) => { const i = p.indexOf('='); return [p.slice(0, i), p.slice(i + 1)] })
 const outDir = resolve(o.out)
 mkdirSync(outDir, { recursive: true })
 
@@ -145,6 +147,12 @@ function pageChecks({ attr, expect }) {
     else if (m < 44 && window.innerWidth <= 768) touchWarn.push({ label, size: Math.round(m) })
   }
   res.targets = { under24: small.slice(0, 20), under24Count: small.length, under44OnTouchCount: touchWarn.length }
+  // Lists: where the first data row starts and how tall rows are (the space above a list is a budget).
+  const firstRow = [...document.querySelectorAll('table tbody tr')].find((tr) => tr.offsetParent && tr.closest('table').querySelector('thead') && !tr.closest('details'))
+  if (firstRow) {
+    const th = firstRow.closest('table').querySelector('thead th')
+    res.list = { firstRowY: Math.round(firstRow.getBoundingClientRect().top + window.scrollY), rowH: Math.round(firstRow.getBoundingClientRect().height), headH: th ? Math.round(th.getBoundingClientRect().height) : null }
+  }
   res.runningInfiniteAnimations = document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getTiming().iterations === Infinity).length
   return res
 }
@@ -176,9 +184,12 @@ for (const theme of themes) {
   for (const appearance of appearances) {
     for (const reduced of [false, true]) {
       const context = await browser.newContext({ colorScheme: appearance === 'dark' && o.dark === 'media' ? 'dark' : 'light', reducedMotion: reduced ? 'reduce' : 'no-preference' })
-      await context.addInitScript(([key, value]) => {
-        try { value === 'none' ? localStorage.removeItem(key) : localStorage.setItem(key, value) } catch {}
-      }, [o['storage-key'], theme])
+      await context.addInitScript(([key, value, extra]) => {
+        try {
+          value === 'none' ? localStorage.removeItem(key) : localStorage.setItem(key, value)
+          for (const [k, v] of extra) localStorage.setItem(k, v)
+        } catch {}
+      }, [o['storage-key'], theme, extraStorage])
       const page = await context.newPage()
       for (const route of routes) {
         for (const width of reduced ? [1440] : widths) {
@@ -186,7 +197,7 @@ for (const theme of themes) {
           await page.goto(new URL(route, o.url).href, { waitUntil: 'networkidle' })
           if (appearance === 'dark' && o.dark.startsWith('class:')) await page.evaluate((c) => document.documentElement.classList.add(c), o.dark.slice(6))
           await page.waitForTimeout(150)
-          const tag = `${theme}-${appearance}-${width}${reduced ? '-reduced' : ''}${route === '/' ? '' : route.replace(/\W+/g, '_')}`
+          const tag = `${theme}${o.tag ? `-${o.tag}` : ''}-${appearance}-${width}${reduced ? '-reduced' : ''}${route === '/' ? '' : route.replace(/\W+/g, '_')}`
           const shot = join(outDir, `${tag}.png`)
           await page.screenshot({ path: shot, fullPage: o['full-page'] })
           const checks = await page.evaluate(pageChecks, { attr: o.attr, expect: theme })
@@ -222,6 +233,11 @@ for (const r of report.results) {
   if (r.overflowX > 1) problems.push(`${where}: horizontal overflow ${r.overflowX}px`)
   if (r.contrast.failCount) problems.push(`${where}: ${r.contrast.failCount} text contrast failure(s), e.g. "${r.contrast.fails[0].text}" ${r.contrast.fails[0].ratio}:1`)
   if (r.targets.under24Count) problems.push(`${where}: ${r.targets.under24Count} target(s) under 24px, e.g. ${r.targets.under24[0].label}`)
+  if (!r.list && r.width >= Number(o['list-min-width']) && (o['max-row-h'] || o['max-first-row-y'])) problems.push(`${where}: no <table> with headings found to measure (list gates were set)`)
+  if (r.list && r.width >= Number(o['list-min-width'])) {
+    if (o['max-row-h'] && r.list.rowH > Number(o['max-row-h'])) problems.push(`${where}: list rows are ${r.list.rowH}px (limit ${o['max-row-h']})`)
+    if (o['max-first-row-y'] && r.list.firstRowY > Number(o['max-first-row-y'])) problems.push(`${where}: first list row starts at ${r.list.firstRowY}px (limit ${o['max-first-row-y']})`)
+  }
   if (r.reduced && r.runningInfiniteAnimations) problems.push(`${where}: ${r.runningInfiniteAnimations} infinite animation(s) still running under reduced motion`)
   if (r.focus?.withoutVisibleFocus.length) problems.push(`${where}: no visible focus on ${r.focus.withoutVisibleFocus.join(', ')}`)
   for (const v of r.axe ?? []) if (['serious', 'critical'].includes(v.impact)) problems.push(`${where}: axe ${v.id} (${v.impact}, ${v.nodes} node(s))`)
@@ -231,8 +247,8 @@ report.finishedAt = new Date().toISOString()
 writeFileSync(join(outDir, 'report.json'), JSON.stringify(report, null, 2))
 const md = [
   `# ThemeWright verification`, ``, `URL: ${o.url}  ·  axe-core: ${axeSource ? 'yes' : 'not installed'}  ·  ${report.results.length} page checks`, ``,
-  `| theme | appearance | width | motion | overflow | contrast fails / checked | targets <24 | focus missing | infinite anims |`, `|---|---|---|---|---|---|---|---|---|`,
-  ...report.results.map((r) => `| ${r.theme} | ${r.appearance} | ${r.width} | ${r.reduced ? 'reduced' : 'normal'} | ${r.overflowX}px | ${r.contrast.failCount} / ${r.contrast.checked} | ${r.targets.under24Count} | ${r.focus ? r.focus.withoutVisibleFocus.length : '-'} | ${r.runningInfiniteAnimations} |`),
+  `| theme | appearance | width | motion | overflow | contrast fails / checked | targets <24 | focus missing | infinite anims | first row y / row h |`, `|---|---|---|---|---|---|---|---|---|---|`,
+  ...report.results.map((r) => `| ${r.theme} | ${r.appearance} | ${r.width} | ${r.reduced ? 'reduced' : 'normal'} | ${r.overflowX}px | ${r.contrast.failCount} / ${r.contrast.checked} | ${r.targets.under24Count} | ${r.focus ? r.focus.withoutVisibleFocus.length : '-'} | ${r.runningInfiniteAnimations} | ${r.list ? `${r.list.firstRowY} / ${r.list.rowH}` : '-'} |`),
   ``, problems.length ? `## Problems (${problems.length})\n${problems.map((p) => `- ${p}`).join('\n')}` : '## No problems found by these automated checks', ``,
   `Automated checks are evidence, not proof of accessibility compliance. Look at the screenshots.`,
 ].join('\n')

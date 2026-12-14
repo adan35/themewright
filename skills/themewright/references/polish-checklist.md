@@ -41,6 +41,24 @@ Use at the **verify** and **fix** steps, after acceptance checks pass. Each line
 - [ ] Every theme checked at 1024×768 and 1366×768 (real shop PCs), not just 1440.
 - [ ] Text-size settings (e.g. 12/14/16) scale through one variable and the layout holds at all of them.
 
+## Data screens (when the app has lists; see `data-screens.md`)
+- [ ] First data row starts near the top in compact density (measured `firstRowY`, target in `contract.md`); no card-in-card frame around a table or filter row.
+- [ ] Row, heading and total-row heights match the density tokens (measured `rowH`); the total row is one more row, not a taller band.
+- [ ] Number boxes: one width per kind, digits right-aligned, heading right-aligned over the digits; no figure cut off.
+- [ ] Currency named once in the heading where rows show digits only; mixed-currency lists keep codes.
+- [ ] Pills and ghost buttons on the selected row take an ink wash, not their own dark fill.
+- [ ] Search/date adornment icons are centred in short (26px) boxes.
+- [ ] Native select chevron matches the custom select (size, inset, colour).
+- [ ] Phone lists that became cards have a Sort control and 44px targets.
+
+## Browser traps (state the condition in the report)
+Fix the CSS ones. Swapping a control (`<datalist>`, `type="number"`) changes behaviour: do it only when the request covers forms, otherwise report it.
+- [ ] An element that animates in with `transform` keyframes is centred with the CSS `translate` property (`translate: -50% -50%`), not transform utilities: the keyframes overwrite `transform` and the dialog slides in from a corner. (`translate` needs Chrome 104+.)
+- [ ] No `duration-*` / `transition-duration` without an explicit `transition-property`: every property transitions, so a late size change grows from a corner.
+- [ ] No native `<datalist>` inside dialogs: Chrome draws its list detached at the screen edge. Use a popover anchored under the box with arrows/Enter/Esc.
+- [ ] If the app must run on old Chromium (≤ 109, e.g. Windows 8 PCs): no focus- or hover-driven `:has()` on large containers (`.grid:has(:focus)`); it froze a 1,000-row screen. Use a class or `:focus-within`.
+- [ ] No `type="number"` (wheel changes values); no hard-coded `h-8`/`h-9` on fields that should follow density.
+
 ## Motion
 - [ ] Press doesn't jitter neighbours (Soft: sink only, no scale).
 - [ ] A spinning/rotating icon doesn't twirl on mount (sort arrow).

@@ -67,6 +67,11 @@
   --th-display-tracking: -0.015em;
   --th-control-h: 40px;
   --th-control-h-sm: 32px;
+  /* density (comfortable = the fixed sizes this app always had) */
+  --row-h: 48px;
+  --head-h: 40px;
+  --cell-px: 12px;
+  --fs: 14px;
   --th-ease: cubic-bezier(.2, .7, .3, 1);
   --th-dur: 140ms;
 }
@@ -254,12 +259,12 @@ table.mini th, table.mini td { padding: 4px 8px; border-bottom: 1px solid hsl(va
 
 /* ---------------------------------------------------------------- table */
 .table-wrap { overflow-x: auto; border-radius: var(--th-radius); background: var(--th-pane-data); }
-table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
-table.data th { position: sticky; top: 0; text-align: left; font: 600 12.5px/1.2 var(--th-font-body); color: hsl(var(--th-muted)); height: 40px; padding: 0 12px; background: hsl(var(--th-surface-2)); border-bottom: 1px solid hsl(var(--th-rule)); white-space: nowrap; }
-table.data td { height: 48px; padding: 0 12px; border-bottom: 1px solid hsl(var(--th-rule)); white-space: nowrap; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--fs); }
+table.data th { position: sticky; top: 0; text-align: left; font: 600 12.5px/1.2 var(--th-font-body); color: hsl(var(--th-muted)); height: var(--head-h); padding: 0 var(--cell-px); background: hsl(var(--th-surface-2)); border-bottom: 1px solid hsl(var(--th-rule)); white-space: nowrap; }
+table.data td { height: var(--row-h); padding: 0 var(--cell-px); border-bottom: 1px solid hsl(var(--th-rule)); white-space: nowrap; }
 table.data tbody tr:hover { background: hsl(var(--th-surface-2) / .6); }
 table.data tbody tr[aria-selected='true'] { background: var(--th-row-selected); }
-.num { text-align: right; }
+.num, table.data th.num { text-align: right; }
 th.num { text-align: right; }
 .check { width: 48px; }
 .hit { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -6px; cursor: pointer; }
@@ -304,6 +309,40 @@ dialog::backdrop { background: var(--th-scrim); }
 .toast .t-icon { color: hsl(var(--th-success)); }
 .scrim { position: fixed; inset: 0; z-index: 39; background: var(--th-scrim); }
 
+/* ---------------------------------------------------------------- density: compact (desktop with a mouse only; touch keeps its sizes) */
+@media (min-width: 1024px) and (pointer: fine) {
+  :root[data-density='compact'] { --th-control-h: 26px; --th-control-h-sm: 26px; --row-h: 26px; --head-h: 24px; --cell-px: 8px; --fs: 13px; }
+  :root[data-density='compact'] body { font-size: 13px; line-height: 1.25; }
+  :root[data-density='compact'] .shell { grid-template-columns: 164px minmax(0, 1fr); }
+  :root[data-density='compact'] .sidebar { gap: 8px; padding: 6px; }
+  :root[data-density='compact'] .brand { font-size: 14px; }
+  :root[data-density='compact'] .brand-mark { width: 22px; height: 22px; font-size: 12px; }
+  :root[data-density='compact'] .nav { gap: 0; }
+  :root[data-density='compact'] .nav a { height: 26px; padding: 0 6px; border-radius: 4px; }
+  :root[data-density='compact'] .nav a svg { display: none; }
+  :root[data-density='compact'] .topbar { height: 34px; padding: 0 8px; gap: 6px; }
+  :root[data-density='compact'] main { max-width: none; padding: 8px; gap: 8px; }
+  :root[data-density='compact'] h1 { font-size: 16px; }
+  :root[data-density='compact'] .eyebrow { display: none; }
+  :root[data-density='compact'] .card { padding: 8px; }
+  :root[data-density='compact'] .card-head { margin-bottom: 6px; }
+  :root[data-density='compact'] :is(.btn, input.field) { padding-inline: 8px; }
+  :root[data-density='compact'] :is(.btn, .field) { font-size: 13px; }
+  :root[data-density='compact'] .btn.icon-only { padding: 0; }
+  :root[data-density='compact'] .seg { padding: 0; }
+  :root[data-density='compact'] :is(.seg-item, .tab) { height: 26px; padding: 0 10px; }
+  :root[data-density='compact'] .pager { margin-top: 6px; }
+  :root[data-density='compact'] .pager-buttons .btn { min-width: 26px; }
+  /* the list: 26px rows on a 24px heading band, thin column rules, one strong keyboard-row colour */
+  :root[data-density='compact'] table.data th { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: hsl(var(--th-text)); }
+  :root[data-density='compact'] table.data :is(th + th, td + td) { border-left: 1px solid hsl(var(--th-rule)); }
+  :root[data-density='compact'] table.data .badge { height: 20px; }
+  :root[data-density='compact'] table.data .hit { width: 24px; height: 24px; margin: 0; }
+  :root[data-density='compact'] table.data .row-action { width: 24px; height: 24px; }
+  :root[data-density='compact'] table.data tbody tr[aria-selected='true'] td { background: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)); }
+  :root[data-density='compact'] table.data tbody tr[aria-selected='true'] .badge { background: hsl(var(--th-select-text) / .08); color: inherit; box-shadow: inset 0 0 0 1px hsl(var(--th-select-text) / .35); }
+}
+
 /* ---------------------------------------------------------------- responsive (content-based) */
 /* The sidebar + table + form stop fitting side by side under ~1180px */
 @media (max-width: 1180px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
@@ -313,6 +352,7 @@ dialog::backdrop { background: var(--th-scrim); }
   .sidebar { position: fixed; z-index: 40; left: 0; width: 272px; translate: -100% 0; transition: translate 200ms var(--th-ease); background: var(--th-pane-float); }
   .sidebar.open { translate: 0 0; }
   .topbar .menu-toggle { display: inline-flex; }
+  #density-toggle { display: none; } /* compact is a desktop density */
 }
 /* Touch sizes */
 @media (max-width: 768px), (pointer: coarse) {

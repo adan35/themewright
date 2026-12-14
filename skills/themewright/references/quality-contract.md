@@ -13,7 +13,8 @@ Every theme must satisfy this list on every surface in scope. Themes change *mat
 | Border | one structural weight + one hairline per theme |
 | Content width | reading text ≤ 72ch; forms 480–640px; data views fluid with min column widths |
 | Row density | 40px compact rows desktop, 48px comfortable, 56px touch lists; a dense data mode on desktop / fine pointers only (26px rows, 24px heading band, 13px text) when the app offers a density switch |
-| Number boxes | one width per kind (quantity, money, percent) so columns line up |
+| Number boxes | one width per kind (quantity, money, percent) so columns line up; reference 88 / 120 / 64 comfortable, 64 / 84 / 52 compact |
+| Space above a list | compact desktop: first data row within ~200px of the top on a 768px-tall screen; sections 8px apart; never a frame inside a frame |
 
 Put these in variables (`--ctl-h`, `--row-h`, `--head-h`, `--fs`, `--w-money`, …) so a density switch is one attribute, not a restyle (see `app-patterns.md` §2).
 
@@ -27,6 +28,7 @@ Navigation, headers, sidebars, page layouts · buttons, links, icon actions, too
 - **Numbers:** tabular figures, right-aligned in columns, consistent decimals; never reformat server-provided money. Count-up animation for counts only, never money. Long figures shrink with their tile instead of spilling.
 - **Labels:** sentence case for labels, table headings and nav groups (no small tracked capitals); one page-title style and one section-label style app-wide.
 - **Tables:** headings sticky in every theme on a solid band with a firm rule; rows hold their size while loading; a changed row flashes once.
+- **Data screens** (when present; `data-screens.md`): one line per item; currency once in the heading where rows show digits; compact table headings may be small capitals (the one exception to sentence case). Where the app already has them: a total row is one more row and covers all pages, summary cards fold to one line in compact, phone card lists get a Sort control. Style what exists; never add a feature the user did not ask for.
 - **Work in progress:** buttons show a spinner without changing width and block double submits; a dirty form pins its Save bar; cheap destructive actions offer Undo.
 - **Long content:** long labels wrap or truncate with a tooltip/title; translations up to +40% width; large numbers don't break cards; RTL mirrors directional icons.
 - **Zoom & text size:** works at 200% zoom and with 1.25× text size without clipped controls.

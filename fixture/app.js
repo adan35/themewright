@@ -38,6 +38,15 @@
     store.set(manifest.storageKey, picker.value || null)
     applyTheme(picker.value)
   })
+  var densityBtn = $('#density-toggle')
+  densityBtn.setAttribute('aria-pressed', String(root.getAttribute('data-density') === 'compact'))
+  densityBtn.addEventListener('click', function () {
+    var compact = root.getAttribute('data-density') !== 'compact'
+    if (compact) root.setAttribute('data-density', 'compact')
+    else root.removeAttribute('data-density')
+    densityBtn.setAttribute('aria-pressed', String(compact))
+    store.set('fixture.density', compact ? 'compact' : null)
+  })
   motionBtn.addEventListener('click', function () {
     var paused = root.getAttribute('data-tw-motion') !== 'paused'
     if (paused) root.setAttribute('data-tw-motion', 'paused')

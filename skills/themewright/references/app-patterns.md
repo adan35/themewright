@@ -62,7 +62,7 @@ Load this at the **primitives** and **implement** steps. These are the patterns 
 - Per-person layout: hide, reorder, resize (drag + Alt+←/→) columns from a Columns control at the heading row's end; the main column can move but never hide; Reset appears only after a change; saved per person. On phones these controls become a labelled bar above the table and open as a bottom sheet.
 - Optional filter row under the headings (opens from a Filter button or a key), debounced, server-side for paged lists.
 - Empty/error message inside a table sizes to the visible box (`container-type: inline-size` on the wrapper), not to a wide table.
-- **Compact density** (default for data-heavy back offices): 26px rows on a 24px heading band, 13px text, `nowrap` cells, thin column rules, 11px uppercase 700 headings with 0.04em tracking, 22px row icon buttons, 8px page gutter, no page max-width.
+- **Compact density** (opt-in; the recommended default for new data-heavy back offices): 26px rows on a 24px heading band, 13px text, `nowrap` cells, thin column rules, 11px uppercase 700 headings with 0.04em tracking, 24px row icon buttons, 8px page gutter, no page max-width. Full preset in §13; list-screen recipes (space above the list, folding summary, total row, phone cards) in `data-screens.md`.
 - Complex editable line grids use **container queries on the grid itself**, not viewport breakpoints: stacked card (narrow) → two-row card (medium) → one line under pinned headings (wide), with field labels visually hidden once headings show.
 
 ## 7. Overlays and forms
@@ -102,3 +102,30 @@ Load this at the **primitives** and **implement** steps. These are the patterns 
 - Brand colour only on actions and the active nav item.
 - Dark primaries are **light accent + dark ink label** (white on mid-tone and mid-tone text on near-black both miss AA).
 - Shadows can't show on black: use lit top edges, lighter frames or a darker well instead.
+
+## 13. Compact preset (reference values)
+One attribute, `data-density="compact"` on `<html>`, changes these tokens. Comfortable equals the app's old fixed sizes, so nothing moves for people who never switch. Compact applies on desktop / fine pointers; phones keep touch sizes; a legacy theme that draws its own dense grids opts out (`:root[data-density='compact']:not(.classic)`).
+
+| Token | Comfortable | Compact | Used by |
+|---|---|---|---|
+| `--ctl-h` / `--ctl-h-sm` | 40 / 36 | **26 / 26** | inputs, selects, buttons, tab lines |
+| `--ctl-px` / `--ctl-py` | 12 / 8 | 6 / 0 | field padding |
+| `--btn-px` | 16 | 9 | button side padding |
+| `--head-h` | 40 | **24** | table heading band |
+| `--row-h` | app's (auto or 40–48) | **26** | table body and total rows |
+| `--cell-px` | 12 | 8 | table cell side padding |
+| `--fs` | 14 | **13** | text in rows, boxes, buttons |
+| `--stack-gap` | 12 | 6 | toolbar / table / pager stack |
+| `--avatar-sm` | 32 | 20 | thumbnail in a row |
+| `--w-qty` / `--w-money` / `--w-pct` | 88 / 120 / 64 | **64 / 84 / 52** | number boxes, one width per kind |
+| sidebar | app's | 164, 26px rows, 13px, no icons, 10.5px bold group labels | shell |
+| top bar | app's | 34 | shell (`--page-head-top: 34px` for sticky headings) |
+| page gutter | app's | 8, no max width | `[data-page-content]` |
+| table headings | sentence case | 11px, 700, uppercase, 0.04em | the one place capitals are right |
+
+Rules that keep compact calm instead of cramped:
+- Only padding, height and text size move. A caller's explicit height still wins; nothing is scaled with `zoom` or `transform`.
+- Line-height 1.25 in rows and boxes; tabular figures; numbers right-aligned.
+- The keyboard row has one strong selection colour with its own ink (`--row-sel`, `--row-sel-foreground`), the same in every theme.
+- A native `<select>` drops the browser arrow and draws the same 16px chevron at the same inset as the custom select, so the two read as one control.
+- Density is its own setting (a per-device choice, plus an organisation default if the app stores one; mirrored to storage for the boot script). It is never tied to a theme, though a theme may recommend one (Neubrutalism + Compact is the reference pairing).

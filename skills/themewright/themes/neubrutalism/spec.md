@@ -1,4 +1,4 @@
-# Neubrutalism — implementation spec (v1.1.0)
+# Neubrutalism — implementation spec (v1.2.0)
 
 Load this when implementing or improving Neubrutalism. `theme.json` is the summary; this file is the build sheet.
 
@@ -45,6 +45,18 @@ Display: heavy grotesque, 700–800, `letter-spacing: -0.01em`. Page title 28/32
 - **Badge/chip**: 1px frame, no shadow.
 - **Loading**: skeleton blocks in `--th-surface-2` with 1px rule, no shimmer under reduced motion. **Empty**: framed dashed box, short sentence, one action. **Error**: danger-framed card with retry.
 
+## Compact (the reference pairing for data-heavy apps)
+Neubrutalism with the app's compact density (`app-patterns.md` §13, `data-screens.md`) is the look that tested best on real shop PCs: loud where you act, flat where you read.
+- **One frame per list.** The 2px ink frame goes around the table scroller only. Filter rows, tab lines and cards that merely wrap the table lose their frame and shadow in compact. No shadow anywhere inside the table.
+- **Rows:** 26px on a 24px heading band, 13px text, 1px rules between rows and thin 1px column rules in `--th-rule`. Headings 11px / 700 / uppercase / 0.04em in ink on `--th-surface-2` with a 2px ink bottom rule.
+- **The keyboard row is solid yellow** (`--th-select`) with ink text in light and dark; it is the only yellow in the table. Pills and ghost buttons on it take an ink wash (`ink / 8%` fill, `ink / 35%` edge). Hover stays a faint warm tint so it never competes with the yellow row.
+- **Controls shrink, the material does not:** boxes and buttons 26px tall with the same 2px frame; button shadow drops from 3px to 2px and press travel matches it; fields still carry no shadow.
+- **Number boxes:** quantity 64, money 84, percent 52, digits right-aligned and tabular, headings right-aligned over them.
+- **Summary line:** a folded summary is a 26px framed line on the surface with no shadow; values in ink, warning/danger values in their status colour.
+- **Shell:** 164px sidebar on the canvas, 26px text rows without icons, active item = yellow fill; 34px top bar with the 2px ink rule.
+- **Selection bar** (rows ticked): yellow fill, ink text, 2px frame, no shadow.
+- Phones ignore compact: touch sizes, cards for lists, full 3px shadows on buttons.
+
 ## Appearance
 `[data-tw-theme="neubrutalism"]` sets style; `.dark` (or the app's equivalent) picks Ink values. In dark, a black shadow on a black canvas disappears: keep the frame bone-coloured and make the shadow a darker well so depth still reads.
 
@@ -61,3 +73,5 @@ See theme.json. Additionally: don't make chips/badges carry shadows; don't use y
 A production React + Tailwind + shadcn point-of-sale app was the field test (≈700 lines of theme CSS): tokens as alpha-free HSL triplets, `--nb-off*` offsets, Archivo display face. Lessons: spell out ring variables per rule (a custom property holding `var(--tw-ring-shadow)` resolves on `<html>` and focus rings vanish); single focus frame on fields; toasts use a coloured hard shadow, not a side stripe.
 
 Field lessons (v1.1): one yellow chip for the active tab (label + close as one chip); one blue frame on a focused field; in-cart/selected tiles outlined in accent; badges carry no control-like ink frame; tabular figures; themed caret and scrollbar; dense tile grids stay flat at rest and lift on hover; phone dialogs keep ≥10px between stacked buttons so offset shadows never collide; ink initials on bright avatars. Shared patterns: `references/app-patterns.md`.
+
+Field lessons (v1.2): the Compact section above; a list that starts near the top matters more than a tighter row; currency once in the heading; one pill style for row badges.

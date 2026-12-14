@@ -6,6 +6,18 @@ Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unre
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-15
+### Added
+- `references/data-screens.md`: list and table screens — the space above the list as a measured budget, folding summary line, one line per item, one box size per number kind, currency once in the heading, total row, phone cards, selection bar, detail panel beside the list, one pill style, design lessons. Loaded only when the app has list screens; styles what exists and never adds features.
+- `app-patterns.md` §13: the Compact preset as a token table (26px controls and rows, 24px heading band, 13px text, 64 / 84 / 52 number boxes, 164px sidebar, 34px top bar).
+- `verify.mjs`: `--storage k=v`, `--tag`, a `first row y / row h` column for pages with a table, and `--max-row-h` / `--max-first-row-y` gates.
+- Fixture: a `data-density="compact"` axis set before paint, a Compact toggle, density tokens on the table; e2e runs a second compact pass that requires 26px rows in every theme.
+### Changed
+- Polish checklist: data-screen checks and browser traps (transform-centred dialogs, `<datalist>`, focus-driven `:has()` on old Chromium, `duration-*` without a property).
+- Quality contract: number-box reference widths, space-above-a-list row, data-screen behaviour.
+- Neubrutalism 1.2.0: Compact section (one frame per list, solid yellow keyboard row, ink wash on pills, 2px button shadow).
+- SKILL.md routes to `data-screens.md` at primitives and to a compact verify pass at fix.
+
 ## [0.2.0] - 2026-12-15
 ### Added
 - `references/app-patterns.md`: field-tested premium app patterns — four appearance axes (light/dark, theme, density, brand scheme) set before first paint; depth and density as tokens; `data-slot` hooks; one field look; loading buttons; page header, filter row, stat tile, status badge, empty/error states, save bar; sticky-heading data tables with keyboard rows, row flash, per-person columns and a compact density; form surfaces (page / panel / window); resizable shell; restrained motion; low-power tier; browser-surface polish; expensive dark mode.

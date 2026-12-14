@@ -2,7 +2,7 @@
   "contract": 1,
   "id": "neubrutalism",
   "name": "Neubrutalism",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "aliases": ["neo-brutalism", "neobrutalism", "neu-brutalism", "brutalist", "brutal"],
   "intent": "Confident, honest and tactile: opaque fills, hard ink outlines and crisp offset shadows that make every control feel like a physical object, while dense data stays quiet and readable.",
   "characteristics": [
@@ -72,6 +72,7 @@
   "acceptance": [
     "All shadows point the same direction and use only the defined offsets",
     "Tables and long lists read calmly: no shadows inside, 1px rules",
+    "In compact density the keyboard row is solid yellow with ink text and is the only yellow in the table",
     "Primary action is identifiable within one second on every screen",
     "Pressed state is visible and returns cleanly; focus visible on every control",
     "Dark appearance keeps frames and depth readable"
