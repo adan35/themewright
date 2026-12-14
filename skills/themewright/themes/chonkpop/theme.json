@@ -31,7 +31,7 @@
   "components": {
     "buttons": "Pill. Primary = pink fill, ink label, 3px black frame, 4px shadow; secondary = yellow fill; tertiary = surface fill; ghost = no frame, grey wash on hover. Hover sinks the face 2px into its shadow; press sinks it all the way, both on the spring.",
     "inputs": "Surface fill, 3px black frame, 12px radius, no shadow at rest; focus adds a 3px blurple outline outside the frame; errors swap frame to danger plus icon and message.",
-    "tables": "One framed card around the scroller, 1px rules, UPPERCASE 11px 700 headings on surface-2 with a 3px black bottom rule; selected row = blurple tint with a 4px blurple edge and a check; hover = light grey wash.",
+    "tables": "One framed card around the scroller, 1px rules, UPPERCASE 11px 700 headings on surface-2 with a 3px black bottom rule; selected row = blurple tint with a check; hover = light grey wash.",
     "charts": "Flat fills with 2px black outlines: pink first series, blurple second, yellow third; black axis; tooltip = small framed card with 4px shadow.",
     "overlays": "Dialogs: 24px radius, 3px frame, 8px shadow, scrim ink at 50%, open with a spring scale from .96. Menus: 12px radius, 3px frame, 6px shadow, items turn blurple with white text on hover.",
     "navigation": "Sidebar on canvas; active item = blurple pill with white text and 3px black frame; top bar on canvas with a 3px black bottom rule; tabs = pill segment group, active segment blurple."
@@ -40,7 +40,7 @@
     "hover": "Buttons and clickable cards sink 2px toward their shadow (spring, 300ms); flat items get a grey-200 wash; links fill blurple with white text",
     "pressed": "Face sinks the full shadow offset, shadow stays put; returns on the spring",
     "focus": "3px blurple outline at 2px offset outside the black frame (yellow in dark), never removed",
-    "selected": "Blurple fill + white text on nav and segments, blurple tint + edge + check on rows; never colour alone",
+    "selected": "Blurple fill + white text on nav and segments, blurple tint + check on rows; never colour alone",
     "disabled": "Dashed frame at 50% ink, no shadow, muted text, cursor not-allowed",
     "error": "Danger frame, danger icon and message under the field"
   },

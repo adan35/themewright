@@ -48,7 +48,7 @@ Load: `Bowlby One` (display), `Rubik` 400/500/700/900 (UI), `IBM Plex Mono` 500 
 - **Input / select / date**: 3px frame, 12px radius, no shadow; focus = blurple outline 3px at 2px offset; error = danger frame + icon + message (`aria-describedby`).
 - **Checkbox / radio**: 20px, 3px frame; checked = blurple fill + white check. **Switch**: framed pill track; on = pink track; knob springs across.
 - **Tabs / filters**: one pill segment group with a 3px frame; active segment blurple, white text.
-- **Table**: framed card; heading row `--th-surface-2`, 11px 700 UPPERCASE, 3px black bottom rule; rows 1px `--th-rule`; hover grey wash; selected row blurple 18% tint + 4px blurple inset edge + check; numbers right-aligned tabular.
+- **Table**: framed card; heading row `--th-surface-2`, 11px 700 UPPERCASE, 3px black bottom rule; rows 1px `--th-rule`; hover grey wash; selected row blurple 18% tint + check (no side stripe); numbers right-aligned tabular.
 - **Chart**: pink / blurple / yellow fills with 2px black outlines, black axis, 1px rule gridlines.
 - **Dialog**: scrim ink 50%; 24px radius; 8px shadow; title in display face; enters with scale .96 → 1 on the spring.
 - **Menu**: 12px radius, 6px shadow, items blurple + white on hover.

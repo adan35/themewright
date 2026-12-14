@@ -99,7 +99,6 @@
 /* Calm data: one frame, rules, blurple selected row */
 :root[data-tw-theme='chonkpop'] .card { box-shadow: var(--th-shadow); }
 :root[data-tw-theme='chonkpop'] table.data th { border-bottom: 3px solid hsl(var(--cp-ink)); color: hsl(var(--th-text)); text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; font-weight: 700; }
-:root[data-tw-theme='chonkpop'] table.data tbody tr[aria-selected='true'] td:first-child { box-shadow: inset 4px 0 0 hsl(var(--cp-blurple)); }
 :root[data-tw-theme='chonkpop'] .kpi:first-child { background: hsl(var(--th-accent)); color: hsl(0 0% 10%); box-shadow: var(--th-shadow-lg); }
 :root[data-tw-theme='chonkpop'] .kpi:first-child h2, :root[data-tw-theme='chonkpop'] .kpi:first-child .delta { color: inherit; }
 :root[data-tw-theme='chonkpop'] .state.empty { border-style: dashed; box-shadow: none; }
