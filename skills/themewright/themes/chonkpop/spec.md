@@ -1,4 +1,4 @@
-# Chonkpop — implementation spec (v1.0.0)
+# Chonkpop — implementation spec (v1.1.0)
 
 Load this when implementing or improving Chonkpop. `theme.json` is the summary; this file is the build sheet.
 Values were measured from the computed CSS of sentry.io (Dec 2026). Copy the feel, never the brand: no Sentry name, logo, mascots, illustrations, copy, or their proprietary WonkyChonk font.
@@ -70,4 +70,4 @@ Spring `cubic-bezier(.34,1.7,.5,1)` 300ms on transforms; colours 150ms ease. Dia
 Pink and blurple are fills, never text on paper. Forced colors: drop shadows, frames → `CanvasText`, focus → `Highlight`. Focus is an outline, not a box-shadow.
 
 ## Marketing pages
-For landing pages built in this style (hero, logo marquee, scroll-driven reveals, logo animation), use the kit in `marketing/`: `tokens.css` (tokens + press buttons + scroll fx), `starter.html`, and notes on motion, components, type and icons.
+For landing pages built in this style (hero, logo marquee, scroll-driven reveals, logo animation), use the kit in `marketing/`: `tokens.css` (tokens + press buttons + scroll fx), `lively.js` (mouse-follow, hover zap/peek, scroll-inertia wobble, sliding nav pill, header fold, drag-glide, copy), `starter.html`, and notes on motion, components, type and icons.

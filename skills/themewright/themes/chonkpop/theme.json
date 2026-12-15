@@ -2,7 +2,7 @@
   "contract": 1,
   "id": "chonkpop",
   "name": "Chonkpop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "aliases": ["chonk-pop", "chonk", "pop-brutalism", "playful-brutalism", "sentry-style", "bouncy-brutalism"],
   "intent": "Loud, playful and springy: neo-brutalist frames and hard shadows, but with pill controls, hot-pink actions, blurple highlights, chunky poster headings and an overshooting spring on every press. Studied from the sentry.io marketing site (Dec 2026); it reproduces the feel, never the brand.",
   "characteristics": [
@@ -83,6 +83,6 @@
     "Form at 360px: full-width fields, 44px targets, error under the field",
     "Dialog in dark: frame and blurple shadow visible against deep purple"
   ],
-  "references": ["marketing/README.md", "marketing/tokens.css", "marketing/starter.html", "marketing/motion.md", "marketing/components.md", "marketing/typography-icons.md"],
+  "references": ["marketing/README.md", "marketing/tokens.css", "marketing/lively.js", "marketing/starter.html", "marketing/motion.md", "marketing/components.md", "marketing/typography-icons.md"],
   "spec": "spec.md"
 }

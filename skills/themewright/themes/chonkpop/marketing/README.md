@@ -27,7 +27,7 @@ dark sections: deep-purple #181225 · violet #311A54
 1. Copy `tokens.css` into the project (or `@import` it). It contains tokens, base styles, all core components and the scroll-fx system. Do not re-invent values — use the variables.
 2. Load fonts (all free, Google Fonts): **Rubik** 400/500/700/900, **Bowlby One** (display stand-in for WonkyChonk), **IBM Plex Mono**. See `typography-icons.md`.
 3. Lay out the page with the section recipes in `components.md` (header → hero → logo river → value-prop cards → code block → dark section → big CTA → footer).
-4. Add motion from `motion.md`: press hover on every clickable, `.fx` classes for scroll reveals, a logo-mark animation on load.
+4. Add motion from `motion.md`: press hover on every clickable, `.fx` classes for scroll reveals, a logo-mark animation on load, and the **lively layer** (`lively.js`): art that follows the mouse, characters that zap/peek on hover, parts that wobble on scroll, sliding nav pill, drag-to-glide strips.
 5. Icons: one set only, bold/round, per `typography-icons.md`.
 6. Check against the checklist below, then screenshot at 1440px and 375px.
 
@@ -40,6 +40,7 @@ dark sections: deep-purple #181225 · violet #311A54
 - [ ] Display headings uppercase, chunky, overlapping-tight leading
 - [ ] Max 2 accent colors per section; pink = primary action only
 - [ ] Links: black text, blurple 0.125em underline → hover fills blurple, text white
+- [ ] At least one thing reacts to mouse move, one to hover and one to scroll (lively layer); all still with reduced motion
 - [ ] Scroll reveals use `.fx-*` (CSS scroll timelines, zero JS) and degrade to static
 - [ ] Reduced-motion tested; focus ring visible; contrast ≥ 4.5:1 (black on pink/yellow/lime passes; white text only on blurple/deep-purple/black)
 - [ ] No Sentry name, logo, mascot, copy, or WonkyChonk font
