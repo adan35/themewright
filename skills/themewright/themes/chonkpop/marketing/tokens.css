@@ -162,6 +162,8 @@ code { font-family: var(--font-mono); font-weight: 600; padding: .1em .35em; bor
 @keyframes fx-blur-in { from { filter: blur(var(--fx-blur, 12px)); } }
 @keyframes fx-parallax { from { translate: 0 var(--fx-parallax, 3rem); } to { translate: 0 calc(-1 * var(--fx-parallax, 3rem)); } }
 @keyframes fx-drift { to { translate: 0 var(--fx-drift, -4rem); } }
+@keyframes fx-sink { to { translate: 0 var(--fx-sink, 5vw); } }
+@keyframes fx-scroll-tilt { to { rotate: var(--fx-tilt-to, -5deg); } }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -184,6 +186,9 @@ code { font-family: var(--font-mono); font-weight: 600; padding: .1em .35em; bor
     .fx-drop-in { --fx-o: fx-fade; --fx-s: fx-zoom; --fx-f: fx-blur-in; --fx-scale-from: 5; --fx-ease: var(--ease-drop); }
     .fx-parallax { --fx-t: fx-parallax; --fx-start: cover 0%; --fx-end: cover 100%; }
     .fx-drift { --fx-t: fx-drift; --fx-start: cover 0%; --fx-end: cover 100%; }
+    /* page-scroll linked (hero): sinks / tilts over the first screen of scrolling */
+    .fx-sink { --fx-timeline: scroll(); --fx-t: fx-sink; --fx-start: 0px; --fx-end: 100vh; }
+    .fx-scroll-tilt { --fx-timeline: scroll(); --fx-r: fx-scroll-tilt; --fx-start: 0px; --fx-end: 100vh; }
   }
 }
 
@@ -191,8 +196,67 @@ code { font-family: var(--font-mono); font-weight: 600; padding: .1em .35em; bor
 @keyframes pop-in { from { opacity: 0; translate: 0 22px; } }
 .pop { animation: pop-in .6s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 80ms); }
 
+/* ---------- 9b. Lively layer (pairs with lively.js) ---------- */
+@property --jolt { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --cursor-x { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --cursor-y { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* Mouse move: data-cursor-follow drifts after the cursor. --depth = max travel; negative = moves away. */
+[data-cursor-follow] { translate: calc(var(--cursor-x) * var(--depth, 14px)) calc(var(--cursor-y) * var(--depth, 14px)); }
+[data-cursor-follow].cursor-tilt { translate: none;
+  transform: perspective(900px) rotateY(calc(var(--cursor-x) * var(--tilt, 8deg))) rotateX(calc(var(--cursor-y) * var(--tilt, 8deg) * -1)); }
+
+/* Hover zap: shock burst shows while hovered; on leave the body jolts on the zap curve. */
+[data-zap] { rotate: calc(var(--jolt) * -6deg); translate: 0 calc(var(--jolt) * -8px); }
+[data-zap] .zap-burst { opacity: 0; scale: .6; transition: opacity .15s, scale .3s var(--ease-spring); pointer-events: none; }
+[data-zap].is-zapped .zap-burst { opacity: 1; scale: 1; }
+
+/* Hover peek: .peeker ducks fast, then peeks half back while you stay. */
+[data-peek] { position: relative; }
+[data-peek] .peeker { transition: translate .3s var(--ease-spring); }
+[data-peek].is-hidden .peeker { translate: 0 110%; transition: translate .18s ease-in; animation: peek-back .7s ease-out .9s forwards; }
+@keyframes peek-back { to { translate: 0 45%; } }
+
+/* Scroll inertia: put .lean-1/2/3 on parts; set transform-origin where they attach. */
+.lean-1 { rotate: var(--lean-1, 0deg); }
+.lean-2 { rotate: var(--lean-2, 0deg); }
+.lean-3 { rotate: var(--lean-3, 0deg); }
+
+/* Nav indicator pill */
+[data-nav-indicator] { position: relative; isolation: isolate; }
+[data-nav-indicator]::before { content: ""; position: absolute; z-index: -1; inset-block: 0; left: 0;
+  width: var(--ind-w, 0); translate: var(--ind-x, 0) 0; border-radius: var(--radius-pill); background: var(--c-gray-200);
+  opacity: 0; transition: translate .3s var(--ease-travel), width .3s var(--ease-travel), opacity .15s; }
+[data-nav-indicator].has-ind::before { opacity: 1; }
+[data-nav-indicator] .btn-ghost:hover { background: none; }
+
+/* Header fold */
+[data-header-fold] { position: sticky; top: 0; z-index: 10; background: var(--c-paper); }
+[data-header-fold]::after { content: ""; position: absolute; inset: auto 0 0; height: var(--border-w); background: var(--c-black); opacity: 0; transition: opacity .15s; }
+[data-header-fold][data-lined]::after { opacity: 1; }
+[data-header-fold] .logo { scale: calc(1 - var(--fold, 0) * .12); transform-origin: left center; }
+
+/* Drag scroller */
+[data-drag-scroll] { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; cursor: grab; scrollbar-width: none; padding-block: .5rem 1rem; }
+[data-drag-scroll] > * { scroll-snap-align: start; flex: none; }
+[data-drag-scroll].is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+
+/* Copy button */
+[data-copy] { font: 700 .75rem/1 var(--font-sans); text-transform: uppercase; letter-spacing: .05em; padding: .5rem .75rem;
+  border: 2px solid currentColor; border-radius: var(--radius-pill); background: transparent; color: inherit; cursor: pointer; transition: background .15s, color .15s; }
+[data-copy]:hover { background: var(--c-gray-200); color: var(--c-ink); }
+[data-copy][data-copied] { background: var(--c-green); color: var(--c-black); }
+
+/* Small hover helpers */
+.lift { transition: translate .2s var(--ease-out-back), color .15s; }
+.lift:hover { translate: 0 -2px; color: var(--c-yellow); }
+.chevron { display: inline-block; transition: rotate .3s var(--ease-spring); }
+:hover > .chevron, [aria-expanded="true"] > .chevron { rotate: 180deg; }
+
 /* ---------- 10. Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .river-row { animation: none; }
+  [data-cursor-follow] { translate: none; transform: none; }
+  [data-peek].is-hidden .peeker { translate: none; animation: none; }
 }

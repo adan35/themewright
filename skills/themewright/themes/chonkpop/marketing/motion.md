@@ -43,6 +43,24 @@ Tune per element: `style="--fx-distance:3rem; --fx-start:entry 10%; --fx-end:cov
 Stagger: give siblings increasing `--fx-start` (`entry 20%`, `entry 28%`, `entry 36%`).
 Browsers without `animation-timeline` simply show the final state — never hide content by default.
 
+## Lively layer (`lively.js` + `tokens.css` §9b)
+What makes the page feel alive: things react to the mouse and to scrolling, not just to clicks. Add `<script src="lively.js" defer>`, then opt in per element. All of it is off for touch, and off under reduced motion.
+
+| Attribute | Trigger | What happens |
+|---|---|---|
+| `data-cursor-follow="4"` | mouse move | drifts after the cursor with lag via `--cursor-x/y` (-1..1). `--depth: 14px` = travel (negative = moves away); add `.cursor-tilt` to tilt in 3D instead |
+| `data-zap` | hover | shrink-pop on enter, `.zap-burst` child shows; on leave a jelly wobble on `--ease-zap` |
+| `data-peek` | hover | its `.peeker` ducks out of sight in .18s, then peeks halfway back after .9s |
+| `data-scroll-inertia` | scroll (+ mouse) | scroll speed drives a 3-stage spring: children with `.lean-1/2/3` lean and wobble with follow-through, then settle. `data-wiggle` children also wobble when the mouse brushes them |
+| `data-nav-indicator` | hover / focus | a grey pill slides under the hovered link (`--ease-travel`) |
+| `data-header-fold` | scroll | `--fold` 0→1 over the header height (logo shrinks 12%), black rule appears after 30px |
+| `data-drag-scroll` | mouse drag | horizontal strip drags with the mouse and glides on with momentum; snap resumes after |
+| `data-copy="#id"` | click | copies that element's text, flashes lime "Copied" |
+| `.fx-sink`, `.fx-scroll-tilt` | page scroll | hero headline sinks 5vw / sticker tilts -5deg over the first screen (pure CSS) |
+| `.lift`, `.chevron` | hover | icon lifts 2px and turns yellow; chevron flips 180deg on the spring |
+
+Rules: one or two characters per screen, not ten. Lively motion belongs on decoration (characters, stickers, art), never on text people are reading or on data.
+
 ## Signature moments
 - **Hero headline sink** (mobile): headline translates down `5vw` as you scroll (`animation-timeline: scroll()`), feels heavy.
 - **Mascot tilt**: hero illustration rotates to `-5deg` linked to scroll.

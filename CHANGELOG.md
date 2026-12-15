@@ -6,6 +6,11 @@ Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unre
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+### Added
+- Chonkpop 1.1.0 marketing kit **lively layer**, studied from sentry.io's interaction scripts: `marketing/lively.js` (no dependencies) plus CSS in `tokens.css` §9b. Mouse: smoothed cursor-follow and 3D tilt; hover: zap (shrink-pop + jelly wobble), peek (duck then peek back), sliding nav pill, icon lift, chevron flip; scroll: spring-chain scroll inertia with wiggle, header fold, hero sink and sticker tilt; drag-to-glide strips; copy button. All opt-in by data attribute, mouse-only, off under reduced motion.
+- `npm run e2e:marketing`: browser checks for every lively effect and reduced motion.
+
 ## [0.4.0] - 2026-12-15
 ### Added
 - Built-in theme **Chonkpop** (contract 1, v1.0.0): playful pop-brutalism studied from sentry.io's computed CSS — paper canvas, 3px black frames, solid 4/6/8px offset shadows, pill controls, pink primary, blurple selection and focus, chunky uppercase display titles, spring motion with overshoot. Light (Paper) and dark (Deep Purple, blurple shadows). Fixture stylesheet `fixture/themes/chonkpop.css`.
