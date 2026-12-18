@@ -1,6 +1,20 @@
 # Third-party notices
 
-ThemeWright bundles **no** third-party code or skill content. It only detects and refers to the projects below.
+## Bundled in the sheet view
+
+`skills/sheet-view/dist/sheet-view.js` contains the packages below. Their licence texts are in `skills/sheet-view/dist/THIRD-PARTY-LICENSES.txt`: copy that file together with the bundle. The sheet view itself comes from the MyDocs app by the same author and is published here under this repository's MIT licence.
+
+| Package | License |
+|---|---|
+| React, React DOM, scheduler (Meta) | MIT |
+| zustand | MIT |
+| fflate | MIT |
+| Lucide icons | ISC |
+| Tailwind CSS (generated styles) | MIT |
+
+## Referred to, not bundled
+
+The rest of ThemeWright bundles **no** third-party code or skill content. It only detects and refers to the projects below.
 
 | Project | Relationship | License (as found on disk, 2026-11-02) |
 |---|---|---|

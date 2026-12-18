@@ -1,0 +1,188 @@
+/* Spreadsheet grid. Hairlines and tokens follow the rest of the app. */
+.sheet-grid {
+  background: var(--canvas);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.sheet-head,
+.sheet-corner,
+.sheet-rownum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  background: var(--surface-soft);
+  color: var(--steel);
+  font-size: 12px;
+  border-right: 1px solid var(--hairline-soft);
+  border-bottom: 1px solid var(--hairline);
+  user-select: none;
+  flex-shrink: 0;
+}
+.sheet-rownum.is-actionable {
+  cursor: pointer;
+}
+.sheet-rownum.is-actionable:hover {
+  background: var(--surface);
+}
+.sheet-head.is-active,
+.sheet-rownum.is-active {
+  background: var(--primary-soft);
+  color: var(--primary-soft-ink);
+}
+.sheet-cell {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: 28px;
+  padding: 0 8px;
+  border-right: 1px solid var(--hairline-soft);
+  border-bottom: 1px solid var(--hairline-soft);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: cell;
+  position: relative;
+}
+.sheet-cell.is-wrapped {
+  align-items: flex-start;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  line-height: 18px;
+  white-space: normal;
+}
+.sheet-cell.is-wrapped.text-right {
+  text-align: right;
+}
+.sheet-cell .cell-lines {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-width: 0;
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+.sheet-cell.text-right {
+  justify-content: flex-end;
+}
+.sheet-cell.is-active {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  z-index: 1;
+}
+.sheet-cell.is-in-range {
+  background: var(--primary-soft);
+}
+/* A cell with its own fill keeps it inside a selection; a tint on top shows the selection. */
+.sheet-cell.is-filled.is-in-range::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  opacity: 0.22;
+  pointer-events: none;
+}
+/* Column filter funnel: on hover or focus, always while filtering, and on touch screens. */
+.sheet-filter-btn {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  border-radius: 4px;
+  color: var(--steel);
+  opacity: 0;
+  z-index: 3;
+}
+.sheet-head:hover .sheet-filter-btn,
+.sheet-filter-btn:focus-visible,
+.sheet-grid.show-filters .sheet-filter-btn,
+.sheet-filter-btn.is-on {
+  opacity: 1;
+}
+.sheet-filter-btn:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.sheet-filter-btn.is-on {
+  background: var(--primary);
+  color: var(--on-primary, #fff);
+}
+.sheet-filter-btn.is-on svg {
+  fill: currentColor;
+}
+@media (hover: none) {
+  .sheet-filter-btn {
+    opacity: 1;
+  }
+}
+/* Frozen rows and columns stay put while the rest scrolls, so they need a solid background. */
+.sheet-frozen-rows {
+  background: var(--canvas);
+}
+.sheet-cell.is-frozen {
+  background: var(--canvas);
+}
+.sheet-cell.is-frozen.is-in-range {
+  background: var(--primary-soft);
+}
+.sheet-cell.is-frozen-edge {
+  border-right: 2px solid var(--hairline);
+}
+.sheet-cell.is-frozen-bottom {
+  border-bottom: 2px solid var(--hairline);
+}
+.sheet-head.is-frozen {
+  border-right: 1px solid var(--hairline);
+}
+.sheet-resizer {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  bottom: 0;
+  width: 7px;
+  cursor: col-resize;
+  z-index: 2;
+}
+.sheet-resizer:hover {
+  background: var(--primary);
+  opacity: 0.45;
+}
+.sheet-cell.is-stale::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-style: solid;
+  border-width: 0 7px 7px 0;
+  border-color: transparent var(--warning) transparent transparent;
+}
+.sheet-editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  padding: 0 7px;
+  border: 0;
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+}
+.sheet-tab.is-drop-target {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.sheet-tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.sheet-tabs button[aria-selected='true'] {
+  background: var(--canvas);
+  color: var(--ink);
+  border-color: var(--hairline);
+}

@@ -20,6 +20,9 @@ jobs:
       - run: npm ci || npm i
       - run: npx playwright install --with-deps chromium
       - run: node e2e/run.mjs --out=e2e/evidence
+      - run: npm ci && npm test && npm run typecheck && node build.mjs --check
+        working-directory: skills/sheet-view/component
+      - run: npm run e2e:sheet
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: evidence, path: e2e/evidence }
