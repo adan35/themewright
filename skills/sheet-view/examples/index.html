@@ -68,6 +68,7 @@
     try {
       if (/\.xlsx$/i.test(file.name)) await sheet.openXlsx(file)
       else sheet.openCsv(await file.text())
+      sheet.save(sheet.workbook) // opening alone does not store anything
     } catch (err) {
       alert(`Could not open ${file.name}: ${err.message}`)
     }

@@ -64,6 +64,18 @@ export interface Book {
   workbook: Workbook;
   /** What reading the file could not keep. Any warning opens it view-only (see "Edit anyway"). */
   notes: ConversionNote[];
+  saves: SaveQueue;
+}
+
+/**
+ * Saves of one workbook. It lives outside the component, so a change that could not be stored is
+ * still known when the sheet is taken off the page and put back. The save function goes with the
+ * workbook: an app that opens another file swaps both, and the last changes must still go to the
+ * file they were made in.
+ */
+export interface SaveQueue {
+  waiting: { book: Workbook; store: SaveFn } | null;
+  running: Promise<boolean>;
 }
 
 export interface SheetViewApi {
@@ -120,25 +132,22 @@ export function SheetView({
   const undo = useRef<Workbook[]>([]);
   const redo = useRef<Workbook[]>([]);
   const timer = useRef(0);
-  // The save function goes with the workbook: an app that opens another file swaps both, and the
-  // last changes must still go to the file they were made in.
-  const pendingSave = useRef<{ book: Workbook; store: SaveFn } | null>(null);
-  const saving = useRef<Promise<boolean>>(Promise.resolve(true));
+  const { saves } = source;
 
   const flush = useCallback((): Promise<boolean> => {
     clearTimeout(timer.current);
     // One save at a time, in order: a slow older save must never land on top of a newer one.
-    return (saving.current = saving.current.then(async () => {
-      const job = pendingSave.current;
+    return (saves.running = saves.running.then(async () => {
+      const job = saves.waiting;
       if (!job) return true;
-      pendingSave.current = null;
+      saves.waiting = null;
       setSave('saving');
       try {
         await job.store(job.book);
-        setSave(pendingSave.current ? 'saving' : 'saved');
+        setSave(saves.waiting ? 'saving' : 'saved');
         return true;
       } catch (e) {
-        pendingSave.current ??= job;
+        saves.waiting ??= job;
         setSave('error');
         toastError('Unable to save the workbook.', e, {
           label: 'Retry',
@@ -147,10 +156,13 @@ export function SheetView({
         return false;
       }
     }));
-  }, [toastError]);
+  }, [toastError, saves]);
 
-  // Save on leave.
-  useEffect(() => () => void flush(), [flush]);
+  // Save on leave. Back on the page after a save that failed: try again, so it is not forgotten.
+  useEffect(() => {
+    void saves.running.then((ok) => ok || flush());
+    return () => void flush();
+  }, [flush, saves]);
   useEffect(() => {
     apiRef.current = { flush };
   }, [apiRef, flush]);
@@ -162,7 +174,7 @@ export function SheetView({
     setWb(next);
     onChange(next);
     if (!saveFn) return;
-    pendingSave.current = { book: next, store: saveFn };
+    saves.waiting = { book: next, store: saveFn };
     setSave('saving');
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => void flush(), SAVE_DELAY);
@@ -447,9 +459,6 @@ export function SheetView({
         if (k === 'z' || k === 'y') {
           e.preventDefault();
           run(k === 'y' || e.shiftKey ? 'redo' : 'undo');
-        } else if (k === 's' && saveFn) {
-          e.preventDefault();
-          void flush();
         }
       }}
     >

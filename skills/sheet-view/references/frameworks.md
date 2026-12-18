@@ -62,7 +62,9 @@ export function Sheet({ id, workbook, save, theme = 'auto', style }) {
 
 ## Next.js and other SSR
 
-Importing the file on a server is safe (it defines nothing there). Put the component in a `'use client'` file. The server sends an empty `<sheet-view>` box, so give it a height in CSS to avoid a jump. No `dynamic(..., { ssr: false })` is needed.
+Importing the file on a server is safe (it defines nothing there). Put the component in a `'use client'` file. The server sends an empty `<sheet-view>` box, so give it a height in CSS to avoid a jump.
+
+Set `workbook` and `save` through a ref, as in the [React 18](#react-18-and-older) example, also with React 19. React does not set properties on elements that came from the server: with the props version the sheet stays empty after a reload and never saves. `dynamic(..., { ssr: false })` works too.
 
 ## React, single parts
 
@@ -100,9 +102,11 @@ vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === 'sheet-vi
 
 ```vue
 <script setup>
+import { ref } from 'vue'
 import './vendor/sheet-view/sheet-view.js'
 defineProps(['doc', 'dark'])
-const saveFor = (id) => (wb) => store(id, wb)
+const dirty = ref(false)
+const saveFor = (id) => (wb) => store(id, wb)   // store: your app's own function
 </script>
 <template>
   <sheet-view :key="doc.id" :save.prop="saveFor(doc.id)" :workbook.prop="doc.workbook"
@@ -110,7 +114,7 @@ const saveFor = (id) => (wb) => store(id, wb)
 </template>
 ```
 
-Reactive objects are fine: the element copies what it gets. Keep the workbook it returns in a `shallowRef`, since making a large sheet deeply reactive is slow.
+Reactive objects are fine as input: the element copies what it gets. If you keep the workbook from `sheet-change` and bind it back, it must be in a `shallowRef`. A deep `ref` wraps it in a new object, which the element takes for another document: undo and focus are lost on every edit.
 
 ## Svelte
 

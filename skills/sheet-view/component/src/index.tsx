@@ -40,6 +40,11 @@ const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 
 /** A plain copy: unwraps framework proxies (Vue, MobX), which can't be cloned, and detaches the app's object. */
 function plain<T>(x: T): T {
+  // These would end up blank, or break JSON.stringify in the app's save.
+  if (x instanceof Date || typeof x === 'bigint')
+    throw new TypeError(
+      'sheet-view: a cell holds text, a number or a boolean. Pass a Date as { v: toSerial(ms), fmt: "yyyy-mm-dd" }, a BigInt as text.',
+    );
   if (Array.isArray(x)) return Array.from(x, plain) as T;
   if (x && typeof x === 'object')
     return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, plain(v)])) as T;
@@ -69,8 +74,10 @@ export function createWorkbook(input: WorkbookInput): Workbook {
   return wb;
 }
 
+const newQueue = (): Book['saves'] => ({ waiting: null, running: Promise.resolve(true) });
+
 /** Reads an .xlsx file. `notes` lists what the sheet can't keep; warnings open it view-only. */
-export function readXlsx(data: ArrayBuffer | Uint8Array): Book {
+export function readXlsx(data: ArrayBuffer | Uint8Array): Omit<Book, 'saves'> {
   const { workbook, report } = xlsxToWorkbook(data instanceof Uint8Array ? data : new Uint8Array(data));
   const { stale } = recalculate(workbook);
   if (stale)
@@ -119,15 +126,15 @@ export class SheetViewElement extends Base {
 
   #host?: Host;
   #root?: Root;
-  #book: Book = { workbook: { sheets: [{ name: 'Sheet1', rows: [] }] }, notes: [] };
+  #book: Book = { workbook: { sheets: [{ name: 'Sheet1', rows: [] }] }, notes: [], saves: newQueue() };
   #given?: WorkbookInput;
   #version = 0;
   #current = this.#book.workbook;
   #save?: SaveFn;
   #api: { current: SheetViewApi | null } = { current: null };
 
-  #show(book: Book) {
-    this.#book = book;
+  #show(book: Omit<Book, 'saves'>) {
+    this.#book = { ...book, saves: newQueue() };
     this.#current = book.workbook;
     this.#version++;
     this.#render();
@@ -186,13 +193,17 @@ export class SheetViewElement extends Base {
     if (!s) throw new RangeError(`sheet-view: there is no sheet ${sheet}`);
     return sheetToDelimited(s, { delimiter: ',', eol: '\r\n', quoteAll: false, bom: false }).text;
   }
-  /** Saves now what is waiting. Resolves to false when the changes could not be stored. */
+  /** Saves now what is waiting, text still being typed included. Resolves to false when it could not be stored. */
   flush(): Promise<boolean> {
-    return this.#api.current?.flush() ?? Promise.resolve(true);
+    // Leaving a cell, the formula bar or a tab name keeps what was typed.
+    const el = this.shadowRoot?.activeElement;
+    if (el instanceof HTMLElement && el.matches('.sheet-editor, [data-testid=formula-bar], .sheet-tabs input')) el.blur();
+    return this.#flushWaiting();
   }
+  #flushWaiting = () => this.#api.current?.flush() ?? Promise.resolve(true);
 
   #flushHidden = () => {
-    if (document.visibilityState === 'hidden') void this.flush();
+    if (document.visibilityState === 'hidden') void this.#flushWaiting();
   };
 
   connectedCallback() {
@@ -220,6 +231,14 @@ export class SheetViewElement extends Base {
       shadow.addEventListener(type, (e) => {
         if (e.defaultPrevented || (e.target as HTMLElement).matches('input, select')) e.stopPropagation();
       });
+    // Also while a cell is being edited, where the browser would offer to save the page.
+    shadow.addEventListener('keydown', (ev) => {
+      const e = ev as KeyboardEvent;
+      if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || e.key.toLowerCase() !== 's' || !this.#save) return;
+      e.preventDefault();
+      e.stopPropagation();
+      void this.flush();
+    }, true);
     this.#host = createHost(root);
     this.#root = createRoot(root);
     this.#render();

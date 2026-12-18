@@ -54,7 +54,7 @@ This is not a description to rebuild from. It is the working component: `dist/sh
 </script>
 ```
 
-   For files: `await sheet.openXlsx(file)` and `sheet.toXlsx()` give and take real `.xlsx`; `openCsv(text)` and `toCsv()` do the same for text.
+   For files: `await sheet.openXlsx(file)` and `sheet.toXlsx()` give and take real `.xlsx`; `openCsv(text)` and `toCsv()` do the same for text. Opening a file shows it but stores nothing: if it should stay, store `sheet.workbook` right after.
 5. **Match the app.** Connect `theme` to the app's dark mode switch. If the app has its own brand color, set the tokens from outside: `sheet-view { --sheet-primary: #0f766e; --sheet-primary-solid: #0f766e; --sheet-focus: #0f766e; --sheet-primary-soft: #d5efec; --sheet-primary-soft-ink: #134e4a }`. If the user asked for the *exact* MyDocs look, leave the tokens alone and load its fonts (`references/design-spec.md`, Fonts).
 6. **Check it in the running app**, not only in the build: type in a cell, reload, and see that the change is still there. Open a menu near the edge of the screen. Try dark mode and a phone width. Press the app's own shortcuts while a cell is selected.
 

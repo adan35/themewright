@@ -421,6 +421,40 @@ await test('saving: debounced, in order, retried after a failure, flushed on rem
   errors.splice(0) // the failed saves were logged on purpose
 })
 
+await test('flush and Ctrl+S keep text still being typed; a failed save survives removal', async (page, errors) => {
+  await cell(page, 'B2').click()
+  await page.keyboard.type('typed')
+  expect(await page.evaluate(() => document.querySelector('sheet-view').flush())).toBe(true)
+  await cell(page, 'B3').click()
+  await page.keyboard.type('again')
+  await page.keyboard.press(`${mod}+s`)
+  await expect(cell(page, 'B3')).toHaveText('again')
+  await expect(page.getByTestId('sheet-save-status')).toHaveText('Saved')
+  expect(await page.evaluate(() => saved.map((w) => [w.sheets[0].rows[1][1].v, w.sheets[0].rows[2][1].v]))).toEqual([['typed', 'Cup'], ['typed', 'again']])
+  // Off the page while storing fails, then back.
+  await page.evaluate(() => {
+    const el = document.querySelector('sheet-view')
+    window.log = []
+    el.save = async (wb) => {
+      if (window.fail) throw new Error('offline')
+      log.push(wb.sheets[0].rows[1][1].v)
+    }
+    window.fail = true
+  })
+  await cell(page, 'B2').click()
+  await page.keyboard.type('kept')
+  await page.keyboard.press('Enter')
+  await page.evaluate(() => { window.el = document.querySelector('sheet-view'); el.remove() })
+  await page.waitForTimeout(100)
+  await page.evaluate(() => document.querySelector('.box').append(el))
+  await expect(page.getByTestId('sheet-save-status')).toHaveText('Not saved')
+  expect(await page.evaluate(() => el.flush())).toBe(false)
+  await page.evaluate(() => void (window.fail = false))
+  expect(await page.evaluate(() => el.flush())).toBe(true)
+  expect(await page.evaluate(() => log)).toEqual(['kept'])
+  errors.splice(0) // the failed saves were logged on purpose
+})
+
 await test('changes made in one file are never saved into the next one', async (page) => {
   await page.evaluate(() => {
     const el = document.querySelector('sheet-view')
@@ -448,12 +482,13 @@ await test('API: bare values, proxies, controlled binding, moving the element, e
     try { el.workbook = { sheets: [] } } catch (e) { out.error = e.name }
     try { await el.openXlsx(new Uint8Array([1, 2, 3])) } catch { out.bad = true }
     out.kept = el.workbook.sheets[0].name
+    for (const v of [new Date(), 10n]) try { el.workbook = { sheets: [{ name: 'D', rows: [[v]] }] } } catch (e) { (out.refused ??= []).push(e.name) }
     out.csv = el.toCsv()
     window.changes = 0
     el.addEventListener('sheet-change', (e) => { changes++; el.workbook = e.detail.workbook })
     return out
   })
-  expect(r).toEqual({ text: { v: '=1+1' }, calc: 10, error: 'TypeError', kept: 'S', bad: true, csv: '=1+1,5,TRUE\r\n,,\r\n10,,\r\n' })
+  expect(r).toEqual({ text: { v: '=1+1' }, calc: 10, error: 'TypeError', kept: 'S', bad: true, refused: ['TypeError', 'TypeError'], csv: '=1+1,5,TRUE\r\n,,\r\n10,,\r\n' })
   await cell(page, 'B1').click()
   await page.keyboard.type('6')
   await page.keyboard.press('Enter')
