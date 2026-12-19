@@ -1,0 +1,429 @@
+/*
+ * The MyDocs sheet look, for a shadow root. Built by build.mjs into dist/sheet-view.js.
+ * Every token can be overridden from the page: `--sheet-primary` sets `--primary`, and so on.
+ */
+@import 'tailwindcss' source(none);
+@source './ui';
+@import './ui/sheet.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:host {
+  display: block;
+  height: 480px;
+  min-height: 0;
+}
+:host([hidden]) {
+  display: none;
+}
+
+/* Light: warm neutrals, hairline borders, purple primary. */
+[data-theme='light'] {
+  color-scheme: light;
+  --canvas: var(--sheet-canvas, #ffffff);
+  --surface: var(--sheet-surface, #f6f5f4);
+  --surface-soft: var(--sheet-surface-soft, #fafaf9);
+  --hairline: var(--sheet-hairline, #e5e3df);
+  --hairline-soft: var(--sheet-hairline-soft, #ede9e4);
+  --hairline-strong: var(--sheet-hairline-strong, #c8c4be);
+  --ink: var(--sheet-ink, #1a1a1a);
+  --charcoal: var(--sheet-charcoal, #37352f);
+  --slate: var(--sheet-slate, #5d5b54);
+  --selection: var(--sheet-selection, rgba(35, 131, 226, 0.16));
+  --steel: var(--sheet-steel, #6f6d68);
+  --stone: var(--sheet-stone, #a4a097);
+  --primary: var(--sheet-primary, #5645d4);
+  --primary-pressed: var(--sheet-primary-pressed, #4534b3);
+  --on-primary: var(--sheet-on-primary, #ffffff);
+  /* Fills behind white text (buttons): at least 4.5:1 contrast. */
+  --primary-solid: var(--sheet-primary-solid, #5645d4);
+  --primary-solid-pressed: var(--sheet-primary-solid-pressed, #4534b3);
+  --danger-solid: var(--sheet-danger-solid, #e03131);
+  --primary-soft: var(--sheet-primary-soft, #e6e0f5);
+  --primary-soft-ink: var(--sheet-primary-soft-ink, #391c57);
+  --warning: var(--sheet-warning, #b84c00);
+  --danger: var(--sheet-danger, #e03131);
+  --danger-soft: var(--sheet-danger-soft, #fde0ec);
+  --hover: var(--sheet-hover, rgba(55, 53, 47, 0.06));
+  --active: var(--sheet-active, rgba(55, 53, 47, 0.1));
+  /* Opaque so focus rings keep 3:1 contrast against any surface (WCAG 2.4.11). */
+  --focus: var(--sheet-focus, #5645d4);
+  --shadow-3: var(--sheet-shadow-3, rgba(15, 15, 15, 0.05) 0px 0px 0px 1px, rgba(15, 15, 15, 0.1) 0px 8px 24px -4px, rgba(15, 15, 15, 0.12) 0px 24px 48px -8px);
+  --scrim: var(--sheet-scrim, rgba(15, 15, 15, 0.4));
+  /* One motion language: quick for hovers, a touch longer for things that move. */
+  --dur-fast: var(--sheet-dur-fast, 100ms);
+  --dur: var(--sheet-dur, 160ms);
+  --ease: var(--sheet-ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* Dark: cool charcoal, low glare. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  /* Cool charcoal: the sidebar sits a step darker than the page, panels a step lighter. */
+  --canvas: var(--sheet-canvas, #1c1d21);
+  --surface: var(--sheet-surface, #26272c);
+  --surface-soft: var(--sheet-surface-soft, #212226);
+  --hairline: var(--sheet-hairline, #2f3137);
+  --hairline-soft: var(--sheet-hairline-soft, #282a2f);
+  --hairline-strong: var(--sheet-hairline-strong, #474a52);
+  --ink: var(--sheet-ink, #ececef);
+  --charcoal: var(--sheet-charcoal, #d4d6db);
+  --slate: var(--sheet-slate, #a9acb4);
+  --selection: var(--sheet-selection, rgba(154, 140, 255, 0.28));
+  --steel: var(--sheet-steel, #92959e);
+  --stone: var(--sheet-stone, #6f727b);
+  --primary: var(--sheet-primary, #9a8cff);
+  --primary-pressed: var(--sheet-primary-pressed, #8677fa);
+  --on-primary: var(--sheet-on-primary, #ffffff);
+  --primary-solid: var(--sheet-primary-solid, #6352e0);
+  --primary-solid-pressed: var(--sheet-primary-solid-pressed, #5544cf);
+  --danger-solid: var(--sheet-danger-solid, #c92a2a);
+  --primary-soft: var(--sheet-primary-soft, #2e2a55);
+  --primary-soft-ink: var(--sheet-primary-soft-ink, #dcd6ff);
+  --warning: var(--sheet-warning, #f29a52);
+  --danger: var(--sheet-danger, #f37b7b);
+  --danger-soft: var(--sheet-danger-soft, #3d2228);
+  --hover: var(--sheet-hover, rgba(255, 255, 255, 0.05));
+  --active: var(--sheet-active, rgba(255, 255, 255, 0.09));
+  --focus: var(--sheet-focus, #a99dff);
+  --shadow-3: var(--sheet-shadow-3, rgba(255, 255, 255, 0.06) 0px 0px 0px 1px, rgba(0, 0, 0, 0.45) 0px 12px 32px -4px);
+  --scrim: var(--sheet-scrim, rgba(0, 0, 0, 0.6));
+}
+
+.sheet-root {
+  height: 100%;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  text-indent: 0;
+  white-space: normal;
+  direction: ltr;
+  cursor: default;
+  user-select: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* One layer per menu, panel, dialog or toast, in the top layer (see Overlay in host.tsx). */
+.sheet-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+.sheet-overlay > * {
+  pointer-events: auto;
+}
+
+@theme inline {
+  --font-sans:
+    var(--sheet-font, 'Inter Variable'), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    var(--sheet-font-mono, 'JetBrains Mono Variable'), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-hairline: var(--hairline);
+  --color-hairline-soft: var(--hairline-soft);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-ink: var(--ink);
+  --color-charcoal: var(--charcoal);
+  --color-slate: var(--slate);
+  --color-steel: var(--steel);
+  --color-stone: var(--steel);
+  --color-primary: var(--primary);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-on-primary: var(--on-primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-ink: var(--primary-soft-ink);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-hover: var(--hover);
+  --color-active: var(--active);
+  --color-focus: var(--focus);
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --shadow-3: var(--shadow-3);
+  --text-micro: 12px;
+  --text-micro--line-height: 1.4;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.4;
+}
+
+@layer base {
+  ::selection {
+    background: var(--selection);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  /* Lighter icon strokes read calmer next to Inter; small icons keep 2px so they stay legible. */
+  svg.lucide[stroke-width='2']:not([width='10'], [width='11'], [width='12'], [width='14']) {
+    stroke-width: 1.75;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hairline-strong) transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .btn:active,
+    .icon-btn:active {
+      transform: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Shapes: 8px for anything that acts (buttons, inputs, selects), 6px for rows and menu items,
+     12px for cards and popovers, pills only for filter chips, tags and status. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      border-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
+    user-select: none;
+  }
+  /* A slight press, on buttons only: rows stay still so long lists never shimmer. */
+  .btn:active:not(:disabled),
+  .icon-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: var(--primary-solid);
+    color: var(--on-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--primary-solid-pressed);
+  }
+  .btn-secondary {
+    background: var(--canvas);
+    color: var(--ink);
+    border-color: var(--hairline-strong);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--hover);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--charcoal);
+    border-radius: var(--radius-sm);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--hover);
+  }
+  .btn-danger {
+    background: var(--danger-solid);
+    color: #fff;
+  }
+  .btn-danger:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    color: var(--steel);
+    flex-shrink: 0;
+    transition:
+      background-color var(--dur-fast) var(--ease),
+      color var(--dur-fast) var(--ease),
+      transform var(--dur-fast) var(--ease);
+  }
+  .icon-btn:hover:not(:disabled) {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .icon-btn[aria-pressed='true'] {
+    background: var(--active);
+    color: var(--ink);
+  }
+  .icon-btn-sm {
+    width: 24px;
+    height: 24px;
+  }
+  @media (pointer: coarse) {
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+    }
+    .icon-btn-sm {
+      width: 40px;
+      height: 40px;
+    }
+    /* Small controls keep their look but get a finger-sized hit area. */
+    .tap {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .tap-sm {
+      min-height: 40px;
+      min-width: 40px;
+    }
+    .btn {
+      height: 44px;
+    }
+  }
+  .input {
+    width: 100%;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--hairline-strong);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 1px var(--danger);
+  }
+  @media (pointer: coarse) {
+    .input {
+      /* Avoid Safari zooming the whole workspace when the keyboard opens. */
+      font-size: 16px;
+      min-height: 44px;
+    }
+  }
+  /* One look for every dropdown. The native picker still opens, which is best on phones. */
+  select.input {
+    appearance: none;
+    padding-right: 28px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--steel) 50%),
+      linear-gradient(135deg, var(--steel) 50%, transparent 50%);
+    background-position:
+      calc(100% - 16px) 50%,
+      calc(100% - 11px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+  }
+  @media (pointer: coarse) {
+    /* Checkboxes and radios are ringed by their label, so the label is the target. */
+    input[type='checkbox'],
+    input[type='radio'] {
+      width: 20px;
+      height: 20px;
+    }
+    label:has(> input[type='checkbox']),
+    label:has(> input[type='radio']) {
+      min-height: 44px;
+    }
+  }
+  .popover {
+    background: var(--canvas);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-3);
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 30px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--charcoal);
+    font-size: 14px;
+    text-align: left;
+  }
+  .menu-item:hover,
+  .menu-item[data-active='true'] {
+    background: var(--hover);
+  }
+  .menu-item:focus-visible {
+    outline: none;
+    background: var(--active);
+  }
+  .menu-item[data-danger='true'] {
+    color: var(--danger);
+  }
+  @media (pointer: coarse) {
+    .menu-item {
+      min-height: 44px;
+    }
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fade-in var(--dur) var(--ease);
+  }
+  .animate-sheet {
+    animation: sheet-in 200ms var(--ease);
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.99);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
+}

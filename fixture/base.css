@@ -352,6 +352,8 @@ dialog::backdrop { background: var(--th-scrim); }
   /* the list: 26px rows on a 24px heading band, thin column rules, one strong keyboard-row colour */
   :root[data-density='compact'] table.data th { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: hsl(var(--th-text)); }
   :root[data-density='compact'] table.data :is(th + th, td + td) { border-left: 1px solid hsl(var(--th-rule)); }
+  /* On a text baseline these boxes sit higher or lower with each font, and the row grows past 26px. */
+  :root[data-density='compact'] table.data :is(.badge, .hit, .row-action) { vertical-align: middle; }
   :root[data-density='compact'] table.data .badge { height: 20px; }
   :root[data-density='compact'] table.data .hit { width: 24px; height: 24px; margin: 0; }
   :root[data-density='compact'] table.data .row-action { width: 24px; height: 24px; }

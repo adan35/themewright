@@ -2,14 +2,16 @@
 
 **Crafted themes. Exceptional experiences.**
 
-ThemeWright is an agent skill plus a small zero-dependency CLI for Claude Code. It turns one request, such as `ThemeWright: apply Glass and Aurora only`, into a complete, consistent theme implementation across an existing app. It ships six distinct design systems: **Glass, Soft UI, Aurora, Liquid Metal, Neubrutalism and Chonkpop**. Each comes with measured components, light and dark appearances, reduced-motion and forced-colors behaviour, and real browser verification. You can add your own themes without touching the core.
+ThemeWright is an agent skill plus a small zero-dependency CLI for Claude Code. It turns one request, such as `ThemeWright: apply Glass and Aurora only`, into a complete, consistent theme implementation across an existing app. It ships seven distinct design systems: **Glass, Soft UI, Aurora, Liquid Metal, Neubrutalism, Chonkpop and Excel**. Each comes with measured components, light and dark appearances, reduced-motion and forced-colors behaviour, and real browser verification. You can add your own themes without touching the core.
 
 ![Neubrutalism](docs/screenshots/neubrutalism-light-1440.png)
 
-| Glass | Soft UI | Aurora | Liquid Metal | Chonkpop |
-|---|---|---|---|---|
-| ![](docs/screenshots/glass-light-1440.png) | ![](docs/screenshots/soft-ui-light-1440.png) | ![](docs/screenshots/aurora-light-1440.png) | ![](docs/screenshots/liquid-metal-light-1440.png) | ![](docs/screenshots/chonkpop-light-1440.png) |
-| ![](docs/screenshots/glass-dark-1440.png) | ![](docs/screenshots/soft-ui-dark-1440.png) | ![](docs/screenshots/aurora-dark-1440.png) | ![](docs/screenshots/liquid-metal-dark-1440.png) | ![](docs/screenshots/chonkpop-dark-1440.png) |
+| Glass | Soft UI | Aurora | Liquid Metal | Chonkpop | Excel |
+|---|---|---|---|---|---|
+| ![](docs/screenshots/glass-light-1440.png) | ![](docs/screenshots/soft-ui-light-1440.png) | ![](docs/screenshots/aurora-light-1440.png) | ![](docs/screenshots/liquid-metal-light-1440.png) | ![](docs/screenshots/chonkpop-light-1440.png) | ![](docs/screenshots/excel-light-1440.png) |
+| ![](docs/screenshots/glass-dark-1440.png) | ![](docs/screenshots/soft-ui-dark-1440.png) | ![](docs/screenshots/aurora-dark-1440.png) | ![](docs/screenshots/liquid-metal-dark-1440.png) | ![](docs/screenshots/chonkpop-dark-1440.png) | ![](docs/screenshots/excel-dark-1440.png) |
+
+![Excel theme: an invoice table with a selected row](docs/screenshots/excel-table-light.png)
 
 All screenshots come from the bundled fixture app, rendered by `npm run e2e`.
 
@@ -117,12 +119,26 @@ Preferences are layered: toolkit defaults → personal (`~/.config/themewright/`
 
 The plugin also ships `keyboard-first` (`/keyboard-first`): an opt-in skill that makes an app usable without a mouse. It covers one key registry with user-changeable shortcuts, a key for every action, arrow keys between controls, type-anywhere search, Ctrl+Enter / Esc, PgUp/PgDn paging and visible key chips. It changes behaviour, so it only runs when you ask for it; ThemeWright itself never adds key handlers.
 
+## Sheet view (separate skill)
+
+![The sheet view with a filter open](docs/screenshots/sheet-view-light.png)
+
+The plugin also ships `sheet-view` (`/sheet-view`): the spreadsheet screen of the MyDocs app as one ready-made `<sheet-view>` element. It brings the grid, formula bar, toolbar, sheet tabs, column filters, colors, keyboard use, autosave and `.xlsx`/`.csv` files to any web app: plain HTML, React, Vue, Svelte, Angular, Electron, Tauri or Capacitor.
+
+```html
+<script type="module" src="sheet-view.js"></script>
+<sheet-view theme="auto" style="height: 70vh"></sheet-view>
+```
+
+Copy `skills/sheet-view/dist/` into your app, or ask for it: `/sheet-view on the orders page`. To try it, serve `skills/sheet-view/` with any static server and open `/examples/index.html`.
+
 ## Development
 
 ```bash
 npm test            # unit tests + scope evaluations (node:test, no deps)
 npm run validate    # theme registry
 npm i && npx playwright install chromium && npm run e2e   # fixture app: functional + visual/a11y
+npm run e2e:sheet   # sheet view: functional + a11y
 ```
 
 ## Troubleshooting

@@ -60,6 +60,11 @@ function tokenize(text) {
     .match(/[a-z0-9'&/-]+|[.,;:!?()"]/g) ?? []
 }
 
+// A theme name can also be a product ("the Excel export page", "export to Excel"): not a theme request then.
+const FILE_WORDS = new Set(['export', 'exports', 'import', 'imports', 'download', 'downloads', 'upload', 'uploads'])
+const isFileMention = (tokens, start, end) =>
+  FILE_WORDS.has(tokens[end]) || (['to', 'from', 'as', 'in'].includes(tokens[start - 1]) && FILE_WORDS.has(tokens[start - 2]))
+
 /** Finds theme mentions (longest alias first) as token spans. */
 function findMentions(tokens, registry) {
   const phrases = []
@@ -73,7 +78,7 @@ function findMentions(tokens, registry) {
       p.words.join('-') === tok[0])
     if (hit) {
       const len = hit.words.join('-') === tok[0] && hit.words.length > 1 ? 1 : hit.words.length
-      mentions.push({ id: hit.id, start: i, end: i + len })
+      if (!isFileMention(tokens, i, i + len)) mentions.push({ id: hit.id, start: i, end: i + len })
       i += len - 1
     }
   }

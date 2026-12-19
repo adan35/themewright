@@ -7,6 +7,7 @@
       "themes": [
         "aurora",
         "chonkpop",
+        "excel",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -19,6 +20,7 @@
       "themes": [
         "aurora",
         "chonkpop",
+        "excel",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -31,6 +33,7 @@
       "themes": [
         "aurora",
         "chonkpop",
+        "excel",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -121,6 +124,7 @@
       "themes": [
         "aurora",
         "chonkpop",
+        "excel",
         "liquid-metal",
         "neubrutalism",
         "soft-ui"
@@ -135,6 +139,7 @@
       "themes": [
         "aurora",
         "chonkpop",
+        "excel",
         "liquid-metal",
         "neubrutalism"
       ],
@@ -149,6 +154,7 @@
       "themes": [
         "aurora",
         "chonkpop",
+        "excel",
         "glass",
         "neubrutalism",
         "soft-ui"
@@ -162,6 +168,7 @@
       "action": "apply",
       "themes": [
         "chonkpop",
+        "excel",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -263,6 +270,7 @@
       "themes": [
         "aurora",
         "chonkpop",
+        "excel",
         "glass",
         "liquid-metal",
         "neubrutalism",
@@ -381,6 +389,7 @@
       "themes": [
         "aurora",
         "chonkpop",
+        "excel",
         "glass",
         "liquid-metal",
         "neubrutalism"
@@ -402,7 +411,7 @@
       "source": "held-out eval 2026-11-02"
     },
     {
-      "request": "make it feel like Aurora but don't actually add Aurora \u2014 just one theme",
+      "request": "make it feel like Aurora but don't actually add Aurora — just one theme",
       "action": "apply",
       "themes": [
         "neubrutalism"
@@ -431,6 +440,69 @@
       "excluded": [
         "glass",
         "aurora"
+      ]
+    },
+    {
+      "request": "ThemeWright: apply the Excel theme",
+      "action": "apply",
+      "themes": [
+        "excel"
+      ]
+    },
+    {
+      "request": "make my app look excel-like",
+      "action": "apply",
+      "themes": [
+        "excel"
+      ]
+    },
+    {
+      "request": "apply Glass to the Excel export page",
+      "action": "apply",
+      "themes": [
+        "glass"
+      ]
+    },
+    {
+      "request": "apply Aurora to the screens that export to Excel",
+      "action": "apply",
+      "themes": [
+        "aurora"
+      ]
+    },
+    {
+      "request": "add Glass to my spreadsheets app",
+      "action": "apply",
+      "themes": [
+        "glass"
+      ]
+    },
+    {
+      "request": "apply Aurora, keep the workbook import screen untouched",
+      "action": "apply",
+      "themes": [
+        "aurora"
+      ]
+    },
+    {
+      "request": "apply the Excel sheet theme",
+      "action": "apply",
+      "themes": [
+        "excel"
+      ]
+    },
+    {
+      "request": "apply Glass file by file",
+      "action": "apply",
+      "themes": [
+        "glass"
+      ]
+    },
+    {
+      "request": "make it open in Excel style",
+      "action": "apply",
+      "themes": [
+        "excel"
       ]
     }
   ]

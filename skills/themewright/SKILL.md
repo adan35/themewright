@@ -1,6 +1,6 @@
 ---
 name: themewright
-description: Create, apply, improve, audit or extend premium application themes (Glass, Soft UI / neumorphism, Aurora / mesh gradients, Liquid Metal / chrome, Neubrutalism, Chonkpop / playful pop-brutalism, or new ones) across an existing app, with measured components, responsive layouts, accessibility and real visual verification. Use when the user says "ThemeWright", asks to add or restyle app themes, make an app look premium with one of these styles, polish forms/tables across themes, audit themes, add a new theme, remember a theme preference, or resume a theme run.
+description: Create, apply, improve, audit or extend premium application themes (Glass, Soft UI / neumorphism, Aurora / mesh gradients, Liquid Metal / chrome, Neubrutalism, Chonkpop / playful pop-brutalism, Excel / spreadsheet look, or new ones) across an existing app, with measured components, responsive layouts, accessibility and real visual verification. Use when the user says "ThemeWright", asks to add or restyle app themes, make an app look premium with one of these styles, polish forms/tables across themes, audit themes, add a new theme, remember a theme preference, or resume a theme run.
 version: 0.5.0
 license: MIT
 ---
