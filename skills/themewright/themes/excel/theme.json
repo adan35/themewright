@@ -1,0 +1,90 @@
+{
+  "contract": 1,
+  "id": "excel",
+  "name": "Excel",
+  "version": "1.0.0",
+  "aliases": [
+    "ms excel",
+    "microsoft excel",
+    "excel-like",
+    "excel style",
+    "spreadsheet theme",
+    "spreadsheet style"
+  ],
+  "intent": "The worksheet as an app theme: white cells on quiet gray chrome, hairline gridlines in both directions, and one green that marks the title band, the main action and exactly what is selected.",
+  "characteristics": [
+    "Hairline gridlines between rows and columns; structure comes from lines, not from cards or shadows",
+    "Gray headings with centered, regular-weight text, like column letters",
+    "The selection is a 2px green outline with a small square fill handle and a pale green fill",
+    "A green title band across the top with white controls; everything below it is neutral",
+    "Flat, squared controls (2px corners); toggles look like pressed ribbon buttons, tabs like sheet tabs"
+  ],
+  "tokens": {
+    "palette": "Light: chrome #F3F3F3, cell #FFFFFF, heading #F0F0F0, gridline #D4D4D4, text #242424, green #107C41, selection fill #DDF1E5. Dark: chrome #1F1F1F, cell #292929, heading #333333, gridline #454545, text #F0F0F0, green #4CC38A, title band #0E5C32, selection fill #1D4A33.",
+    "semantic": "bg (chrome), surface (cell), surface-2, text, muted, border (fields), rule (gridline), accent (green), accent-text, select, select-bg, select-text, ring, danger, success, warning; theme extras xl-band, xl-head, xl-head-text, xl-grid",
+    "surfaces": "Chrome < cells. Only menus, dialogs and toasts float, with one soft shadow."
+  },
+  "typography": {
+    "display": "Aptos, Calibri, Carlito, Segoe UI; 600, no tracking, page title 24px",
+    "body": "Aptos Narrow, Aptos, Calibri, Carlito, Segoe UI; 14/20, 13px in compact. System fonts only, nothing is downloaded.",
+    "numerals": "Tabular figures, right-aligned; text left-aligned; headings centered"
+  },
+  "geometry": {
+    "radius": "2px controls and cells, 4px dialogs, 0 for the grid",
+    "border": "1px gridline (#D4D4D4) for structure, 1px #8A8A8A for fields, 2px green for the selection only",
+    "controlHeights": "26 compact, 32 dense, 40 default, 44 touch",
+    "elevation": "None at rest; floating layers 0 4px 14px black/0.18"
+  },
+  "components": {
+    "buttons": "Flat. Primary = green fill, white label. Secondary = white with a 1px gray border. Ghost = no frame, gray hover. Press darkens the edge, nothing moves.",
+    "inputs": "White box, 1px gray border, 2px corners, like the formula bar; focus = green frame.",
+    "tables": "The worksheet: gridlines both ways, gray centered headings, selected row outlined in green with the fill handle, headings get a green edge while something is selected. Status is colored text, not a pill.",
+    "charts": "Flat bars in the default chart blue and orange, light gridlines, no outline; green is not a series color.",
+    "overlays": "White panel, 1px gridline border, 4px corners, one soft shadow.",
+    "navigation": "Gray strip like the row headings; current item = white cell with a 3px green edge. Tabs = sheet tabs: green bold label over a 3px green line."
+  },
+  "states": {
+    "hover": "Gray fill (surface-2)",
+    "pressed": "Inner 1px edge; toggles stay pale green with a green frame",
+    "focus": "2px green outline; white on the green title band",
+    "selected": "Green outline + pale green fill + fill handle (tables), green edge or line (navigation, tabs)",
+    "disabled": "Muted, 55% opacity, no hover",
+    "error": "Danger border + icon + message"
+  },
+  "appearance": {
+    "strategy": "Style via [data-tw-theme=excel]; light/dark via the app's dark class.",
+    "light": "White cells on light gray",
+    "dark": "Dark gray cells; the green is lifted for text and outlines, and deepened for the title band"
+  },
+  "motion": {
+    "default": "80ms color changes; nothing moves or scales",
+    "reduced": "No transitions"
+  },
+  "accessibility": {
+    "contrast": "All text >= 4.5:1. Gridlines are decoration; field borders are >= 3:1",
+    "fallbacks": "Works without :has() (only the green heading edge is lost)",
+    "forcedColors": "Selection outline and current page use Highlight"
+  },
+  "performance": [
+    "No blur, gradients or shadows on the grid",
+    "Outline instead of per-cell borders for the selection, so selecting never changes layout"
+  ],
+  "antiPatterns": [
+    "Green everywhere: a green card, a green chart or green headings",
+    "Rounded pills, shadows or gaps between cells",
+    "Zebra stripes on top of gridlines",
+    "Copying Microsoft logos, icons or font files"
+  ],
+  "acceptance": [
+    "Every table shows gridlines in both directions and keeps its row height when a row is selected",
+    "The selected row is clear in grayscale (outline and handle, not only the fill)",
+    "Below the title band, green fills appear only on the main action and the selection; elsewhere green is at most a line or text (current place, links, positive status)",
+    "Compact rows are 26px or less"
+  ],
+  "evals": [
+    "Table 1440 compact with one selected row",
+    "Settings form 390: square fields, green focus frame",
+    "Dark: gridlines visible, title band dark green"
+  ],
+  "spec": "spec.md"
+}

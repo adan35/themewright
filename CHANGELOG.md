@@ -8,7 +8,11 @@ Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unre
 ### Added
 - New skill `sheet-view` (v0.1.0, `/sheet-view`): the Excel-like sheet view of MyDocs as one `<sheet-view>` element for any web app. Grid with frozen headers, formula bar and formulas, toolbar, sheet tabs with colors and a menu, column filters, sort, move and resize, cell colors, copy/paste, undo, autosave, `.xlsx`/`.csv`, light and dark. Ships the built bundle, its full source and tests, a demo page, and guides for frameworks, the API and the design.
 - `npm run e2e:sheet`: 27 browser checks of the sheet view on a page that tries to break it, with axe in light and dark.
+- Built-in theme **Excel** (contract 1, v1.0.0): the worksheet as an app theme. Gridlines in both directions, gray headings, a green title band, flat squared controls, and a green outline with a fill handle for the selection. Light and dark; an embedded `<sheet-view>` turns green with it. Fixture stylesheet `fixture/themes/excel.css`.
 - CI steps for the sheet view: component tests, a check that the bundle matches its source, and the browser checks.
+### Fixed
+- Fixture: compact table rows are 26px with every font. They grew to 27px on Linux in Neubrutalism and Chonkpop, which failed the e2e check in CI.
+- Requests: a theme name used as a file format ("the Excel export page", "export to Excel") no longer selects that theme.
 ### Changed
 - `THIRD_PARTY.md`: the sheet view bundle contains third-party code (React, zustand, fflate, Lucide, Tailwind CSS); its licence texts ship next to it.
 
