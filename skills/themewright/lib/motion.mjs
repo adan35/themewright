@@ -2,7 +2,7 @@
 // A control moved by a transform lands on a compositor layer, where Chrome gives up sub-pixel text
 // rendering and resamples the label: on a 100%-scaled screen every label went soft for as long as
 // the pointer stayed on a Chonkpop button. So a theme stylesheet may move only what holds no text.
-// Ported from ShopSyncer's chonkpop.test.ts (PR #677). Pure text analysis: no browser needed.
+// Ported from the test that guards the fix in a production point-of-sale app. Pure text analysis: no browser needed.
 
 /** What may move: carries no text meant to be read. Every selector of a rule must match one of these. */
 export const MAY_MOVE = [

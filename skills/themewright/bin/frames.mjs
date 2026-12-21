@@ -5,8 +5,10 @@
 // sub-pixel text rendering and resamples the label. On a 100%-scaled screen every label in a Chonkpop button went
 // soft for as long as the pointer stayed on it (reported on a till, 2026-12-20). verify.mjs cannot see that: it runs
 // headless, never hovers, and screenshots at rest. This tool hovers and presses real controls in a HEADED Chromium
-// at 100%, 125% and 150% scaling, captures the label in every frame it can while the state changes and after it has
-// settled, and fails when the label's edge sharpness drops below 85% of its frame at rest in any frame.
+// at 100%, 125% and 150% scaling and captures the label in every frame it can while the state changes and after it
+// has settled. Each frame is read against the same state with nothing moving (the control and its ancestors as they
+// are at rest, in the state's own colours): the label fails when its edge sharpness drops below 85% of that in any
+// frame, or when a transform, a filter or an opacity appears on it or on a parent on hover or press.
 //
 // It must be headed: headless does not reproduce the blur. Needs Playwright. Results are evidence, not proof.
 // Controls are pressed with the mouse, but the click is swallowed, so nothing is submitted, deleted or opened.
@@ -44,7 +46,8 @@ Usage: frames.mjs (--url <base> | --dir <static build>) [--themes chonkpop[,none
   [--channel chrome] [--keep-frames]
   Static scan only: frames.mjs --css a.css[,b.css] | --css-dir src/styles
   --scales  device scale factors, launched with --force-device-scale-factor (1 = 100%)
-  --min     a label fails when its edge sharpness in any frame is below this share of its frame at rest
+  --min     a label fails when its edge sharpness in any hovered or pressed frame is below this share of the same
+            state with nothing moving (the control at rest, in the state's own colours)
   --frames  frames captured at most per state while it changes; --slow 0.25 plays transitions at quarter speed so the
             frames land inside the move (the blur is in those frames: once the move ends, Chrome draws the text again)
   --toggle  also click aria-pressed toggles to measure them in their other state (nothing else is clicked)
@@ -56,7 +59,7 @@ const list = (s) => String(s).split(',').map((x) => x.trim()).filter(Boolean)
 const themes = list(o.themes), appearances = list(o.appearances), routes = list(o.routes), scales = list(o.scales).map(Number)
 const min = Number(o.min), maxFrames = Number(o.frames), slow = Number(o.slow), pad = 2
 const outDir = resolve(o.out)
-const pct = (x) => `${Math.round(x * 100)}%`
+const pct = (x) => (x === null || x === undefined ? 'n/a' : `${Math.round(x * 100)}%`)
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'control'
 
 const pw = o.url || o.dir ? (() => { for (const r of [createRequire(join(process.cwd(), 'noop.js')), createRequire(import.meta.url)]) try { return r('playwright') ?? r('@playwright/test') } catch {} return null })() : null
@@ -118,29 +121,14 @@ function gradientEnergy({ width, height, data }) {
   return g
 }
 
-/** Squared colour contrast of a crop, read from its own pixels: the median is what is behind the label, the far
- *  percentile is the label. For a label the page cannot describe (a gradient or an image behind it). */
-function pixelContrast({ width, height, data }) {
-  const n = width * height
-  let c = 0
-  for (let ch = 0; ch < 3; ch++) {
-    const sorted = new Uint8Array(n)
-    for (let i = 0; i < n; i++) sorted[i] = data[i * 4 + ch]
-    sorted.sort()
-    const bg = sorted[n >> 1], lo = sorted[Math.floor(n * 0.01)], hi = sorted[Math.min(n - 1, Math.floor(n * 0.99))]
-    c += ((hi - bg >= bg - lo ? hi : lo) - bg) ** 2
-  }
-  return c / 3
-}
-
 // ---------------------------------------------------------------- in the page
-// These functions are serialised and run in the page: they see nothing defined in this file, so the one helper they
-// share is installed on window first. It returns the boxes of the text nodes meant to be read inside a control
-// (never what is in an icon) and the element that gives them their colour.
+// These functions are serialised and run in the page: they see nothing defined in this file, so what they share is
+// installed on window first: the boxes of the text nodes meant to be read inside a control (never what is in an
+// icon), and the properties that can give a label a layer of its own.
 const INSTALL_LABEL = () => {
   window.__twLabel = (root) => {
     const parts = []
-    let text = '', colourOf = null
+    let text = ''
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const t = n.textContent.trim()
@@ -149,10 +137,21 @@ const INSTALL_LABEL = () => {
       range.selectNodeContents(n)
       for (const r of range.getClientRects()) if (r.width >= 2 && r.height >= 2) parts.push(r)
       text += t + ' '
-      colourOf ??= n.parentElement
     }
-    return parts.length ? { left: Math.min(...parts.map((r) => r.left)), top: Math.min(...parts.map((r) => r.top)), right: Math.max(...parts.map((r) => r.right)), bottom: Math.max(...parts.map((r) => r.bottom)), text: text.replace(/\s+/g, ' ').trim(), colourOf } : null
+    return parts.length ? { left: Math.min(...parts.map((r) => r.left)), top: Math.min(...parts.map((r) => r.top)), right: Math.max(...parts.map((r) => r.right)), bottom: Math.max(...parts.map((r) => r.bottom)), text: text.replace(/\s+/g, ' ').trim() } : null
   }
+  // [key in a computed style, property in CSS]
+  window.__twLayer = [['transform', 'transform'], ['translate', 'translate'], ['rotate', 'rotate'], ['scale', 'scale'], ['filter', 'filter'], ['opacity', 'opacity'], ['backdropFilter', 'backdrop-filter'], ['clipPath', 'clip-path'], ['perspective', 'perspective']]
+  // A label's edge energy depends on its colour (Chrome draws low-contrast text a little bolder), so every frame of a
+  // state has to be drawn in that state's final colours: in the frame that starts the state's transitions, those of
+  // colour end at once. What may move keeps its transition, slowed.
+  window.__twFinishColours = () => {
+    for (const a of document.getAnimations()) if (a instanceof CSSTransition && /color$|^background|^fill$|^stroke$|shadow$/.test(a.transitionProperty)) { try { a.finish() } catch {} }
+    return document.getAnimations().length
+  }
+  window.__twBegin = () => new Promise((done) => requestAnimationFrame(() => done(window.__twFinishColours())))
+  // Two animation frames: what was restyled has been painted by then.
+  window.__twPainted = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(true))))
 }
 
 // Every control on the page that has a label. Icon-only controls have nothing to read and are skipped.
@@ -191,43 +190,41 @@ const GEOMETRY = ({ id, pad }) => {
   const inside = { left: box.left + parseFloat(s.borderLeftWidth), top: box.top + parseFloat(s.borderTopWidth), right: box.right - parseFloat(s.borderRightWidth), bottom: box.bottom - parseFloat(s.borderBottomWidth) }
   const crop = { left: Math.max(label.left - pad, inside.left, 0), top: Math.max(label.top - pad, inside.top, 0), right: Math.min(label.right + pad, inside.right, innerWidth), bottom: Math.min(label.bottom + pad, inside.bottom, innerHeight) }
   if (crop.right - crop.left < 6 || crop.bottom - crop.top < 6) return { skip: 'label too small to measure' }
-  label.colourOf.setAttribute('data-tw-colour-of', '')
   // The pointer works in viewport coordinates; a screenshot clip is taken from the top of the document.
   return { cx, cy, crop: { left: crop.left + scrollX, top: crop.top + scrollY, right: crop.right + scrollX, bottom: crop.bottom + scrollY }, text: label.text.slice(0, 40), rest: box.left < 40 && box.top < 40 ? { x: innerWidth - 2, y: innerHeight - 2 } : { x: 1, y: 1 } }
 }
 
-// What could move or blur the control itself: compared between rest and the settled states. (Opacity is left out: a
-// label that merely changes opacity is not blurred, and one that fades shows up in the frames.)
-const MOTION = (id) => {
-  const s = getComputedStyle(document.querySelector(`[data-tw-frame="${id}"]`))
-  return { transform: s.transform, translate: s.translate, rotate: s.rotate, scale: s.scale, filter: s.filter }
+// What could carry the label onto a layer of its own, on the control and on each ancestor above it, as drawn now.
+// Opacity is in (text that fades is resampled like text that moves), and so are a parent's: a card that lifts under a
+// button takes the label with it.
+const SNAPSHOT = (id) => {
+  const out = []
+  for (let n = document.querySelector(`[data-tw-frame="${id}"]`); n && n !== document.documentElement; n = n.parentElement) {
+    const s = getComputedStyle(n)
+    out.push({ name: n.tagName.toLowerCase() + (typeof n.className === 'string' && n.className.trim() ? `.${n.className.trim().split(/\s+/)[0]}` : ''), ...Object.fromEntries(window.__twLayer.map(([p]) => [p, s[p]])) })
+  }
+  return out
 }
 
-// The colour of the label and of what is behind it, as drawn now (hover and press may change either). The label's
-// sharpness is divided by their squared contrast, so a label that changes colour is compared with its own rest frame.
-const COLOURS = (id) => {
-  const control = document.querySelector(`[data-tw-frame="${id}"]`)
-  const parse = (c) => {
-    const m = c.match(/^rgba?\(([^)]+)\)/)
-    if (m) { const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 } }
-    const s = c.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)/)
-    return s ? { r: s[1] * 255, g: s[2] * 255, b: s[3] * 255, a: Number(s[4] ?? 1) } : null
-  }
-  const textEl = control.matches('[data-tw-colour-of]') ? control : control.querySelector('[data-tw-colour-of]')
-  const layers = []
-  for (let n = textEl; n; n = n.parentElement) {
+// The state as it is, minus the motion: on the control and its ancestors, every layer property that differs from
+// rest is put back to its rest value, with no transition. Captured while hovered or pressed, that is the same label,
+// in the same colours and in the same place, with nothing moving: what the state's frames are read against.
+const STILL = ({ id, rest }) => {
+  let css = '', i = 0
+  for (let n = document.querySelector(`[data-tw-frame="${id}"]`); n && n !== document.documentElement; n = n.parentElement, i++) {
     const s = getComputedStyle(n)
-    if (s.backgroundImage !== 'none' || Number(s.opacity) < 0.99) return { contrast: null }
-    const c = parse(s.backgroundColor)
-    if (c && c.a > 0) { layers.push(c); if (c.a >= 1) break }
+    const back = window.__twLayer.filter(([p]) => s[p] !== (rest[i] ?? s)[p])
+    if (!back.length) continue
+    n.setAttribute('data-tw-still', String(i))
+    css += `[data-tw-still="${i}"] { ${back.map(([p, name]) => `${name}: ${rest[i][p]} !important`).join('; ')}; transition: none !important; }\n`
   }
-  let bg = { r: 255, g: 255, b: 255 }
-  for (const c of layers.reverse()) bg = { r: c.r * c.a + bg.r * (1 - c.a), g: c.g * c.a + bg.g * (1 - c.a), b: c.b * c.a + bg.b * (1 - c.a) }
-  let fg = textEl && parse(getComputedStyle(textEl).color)
-  if (!fg) return { contrast: null }
-  if (fg.a < 1) fg = { r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a) }
-  return { contrast: ((fg.r - bg.r) ** 2 + (fg.g - bg.g) ** 2 + (fg.b - bg.b) ** 2) / 3 }
+  const tag = document.createElement('style')
+  tag.id = 'tw-still'
+  tag.textContent = css
+  document.head.append(tag)
+  return css
 }
+const UNSTILL = () => { document.getElementById('tw-still')?.remove(); for (const n of document.querySelectorAll('[data-tw-still]')) n.removeAttribute('data-tw-still') }
 
 const NO_RUNNING = () => !document.getAnimations().some((a) => a.playState === 'running' && a.effect?.getTiming().iterations !== Infinity)
 
@@ -280,21 +277,30 @@ if (o.url || o.dir) {
         await cdp.send('Animation.setPlaybackRate', { playbackRate: slow })
         const settle = () => page.waitForFunction(NO_RUNNING, null, { timeout: 6000 }).catch(() => {})
         const el = (fn, arg) => page.evaluate(fn, arg)
-        // One frame of the label crop, with the colours it was drawn in. The page is frozen for the capture, so the
-        // colours read are those of the frame taken (halfway through a colour transition they would not match).
-        const grab = async (crop) => {
+        // A state begins: one animation frame later its colours are final (see __twBegin).
+        const begin = () => el(() => window.__twBegin())
+        // Two animation frames, but never longer than 400ms (a window that is not on screen runs them slowly).
+        const painted = () => Promise.race([el(() => window.__twPainted()), page.waitForTimeout(400)])
+        // One frame of the label crop. The page is frozen for the capture, so the frame is one instant of the state.
+        // Now and then Chromium hands back a region it has not painted yet (one flat colour, or part of the label):
+        // such a frame is taken again after two painted frames, and if it stays empty it is flagged, not read as a
+        // label without edges.
+        const grab = async (crop, floor = 0) => {
           const rate = (playbackRate) => cdp.send('Animation.setPlaybackRate', { playbackRate })
-          await rate(0)
-          let frame
-          try {
-            const { contrast } = await el(COLOURS, crop.id)
-            const clip = { x: crop.left, y: crop.top, width: crop.right - crop.left, height: crop.bottom - crop.top, scale: 1 }
-            if (!Object.values(clip).every(Number.isFinite) || clip.width <= 0 || clip.height <= 0) throw new Error(`cannot capture the label of control ${crop.id}: crop ${JSON.stringify(clip)}`)
-            const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', clip, captureBeyondViewport: false })
-            const png = Buffer.from(data, 'base64'), img = decodePng(png)
-            frame = { png, img, g: gradientEnergy(img), contrast }
-          } finally { await rate(slow) }
-          return frame
+          const clip = { x: crop.left, y: crop.top, width: crop.right - crop.left, height: crop.bottom - crop.top, scale: 1 }
+          if (!Object.values(clip).every(Number.isFinite) || clip.width <= 0 || clip.height <= 0) throw new Error(`cannot capture the label of control ${crop.id}: crop ${JSON.stringify(clip)}`)
+          for (let attempt = 0; ; attempt++) {
+            await rate(0)
+            let frame
+            try {
+              const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', clip, captureBeyondViewport: false })
+              const png = Buffer.from(data, 'base64'), img = decodePng(png)
+              frame = { png, img, g: gradientEnergy(img), empty: false }
+            } finally { await rate(slow) }
+            if (frame.g >= floor) return frame
+            if (attempt >= 2) return { ...frame, empty: true }
+            await painted()
+          }
         }
 
         const measure = async (control, state) => {
@@ -304,53 +310,105 @@ if (o.url || o.dir) {
           const row = { scale, theme, appearance, route, control: { ...control, text: geo.text ?? control.text }, state, name: `${String(control.id).padStart(2, '0')}-${slug(geo.text || control.text || control.name)}-${state}` }
           if (geo.skip) return { ...row, skipped: geo.skip }
           const crop = { id: control.id, ...geo.crop }
-          // Edge sharpness: gradient energy per unit of colour contrast, as a share of rest. The page gives the contrast
-          // when it can (label colour against what is behind it); over a gradient or image the crop's own pixels do.
-          const sharp = (f) => f.g / (f.contrast ?? pixelContrast(f.img))
+          const take = async (n, floor) => { const out = []; for (let i = 0; i < n; i++) out.push(await grab(crop, floor)); return out }
+          // How far a set of frames of one still picture disagree: near zero when nothing moves behind the label.
+          const spread = (frames) => { const mean = frames.reduce((a, f) => a + f.g, 0) / frames.length; return (Math.max(...frames.map((f) => f.g)) - Math.min(...frames.map((f) => f.g))) / Math.max(mean, 1) }
           // Frames come as fast as they can while the state changes (transitions play at --slow), then again once settled.
-          const burst = async () => { const frames = []; const t0 = Date.now(); do frames.push(await grab(crop)); while (frames.length < maxFrames && Date.now() - t0 < 900); return frames }
+          const burst = async (floor) => { const frames = []; const t0 = Date.now(); do frames.push(await grab(crop, floor)); while (frames.length < maxFrames && Date.now() - t0 < 900); return frames }
+          // Let go without a click: one that reaches the page would submit, open or delete something.
+          const release = async () => {
+            await page.evaluate(() => { window.__twSwallow = (e) => { e.preventDefault(); e.stopImmediatePropagation() }; window.addEventListener('click', window.__twSwallow, true) })
+            await page.mouse.up()
+            await page.evaluate(() => window.removeEventListener('click', window.__twSwallow, true))
+          }
           await page.mouse.move(geo.rest.x, geo.rest.y)
           await settle()
-          const rest = [await grab(crop), await grab(crop), await grab(crop)]
-          const restSharp = rest.map(sharp).reduce((a, b) => a + b, 0) / rest.length
-          const drift = (Math.max(...rest.map(sharp)) - Math.min(...rest.map(sharp))) / restSharp
-          // Something animates behind the label (a shimmer, a caret): rest is not one picture, so there is nothing to compare with.
-          if (drift > 0.05) return { ...row, skipped: `rest frames differ by ${pct(drift)} (something animates behind the label)` }
-          const motionRest = await el(MOTION, control.id)
+          let rest = await take(3)
+          // Frames of rest that disagree: either one came back before it was painted in full, or something animates.
+          if (spread(rest) > 0.05) { await painted(); rest = await take(3) }
+          const restG = rest.reduce((a, f) => a + f.g, 0) / rest.length
+          if (!restG) return { ...row, skipped: 'nothing is drawn in the label crop at rest' }
+          const floor = 0.02 * restG
+          if (spread(rest) > 0.05) return { ...row, skipped: `rest frames differ by ${pct(spread(rest))} (something animates behind the label)` }
+          const motionRest = await el(SNAPSHOT, control.id)
+          // Pass 1, the frames, in the order a pointer makes the states: hover, then press. Nothing is forced here, so
+          // the label is drawn as it would be for a user (which layer Chrome keeps it on depends on that history).
           await page.mouse.move(geo.cx, geo.cy)
-          const hovering = await burst()
+          await begin()
+          const hovering = await burst(floor)
           await settle()
-          const hoverStill = [await grab(crop), await grab(crop)]
-          const motionHover = await el(MOTION, control.id)
+          const hovered = await take(2, floor)
+          const motionHover = await el(SNAPSHOT, control.id)
           await page.mouse.down()
-          const pressing = await burst()
+          await begin()
+          const pressing = await burst(floor)
           await settle()
-          const pressStill = [await grab(crop), await grab(crop)]
-          const motionPress = await el(MOTION, control.id)
-          // Let go without a click: one that reaches the page would submit, open or delete something.
-          await page.evaluate(() => { window.__twSwallow = (e) => { e.preventDefault(); e.stopImmediatePropagation() }; window.addEventListener('click', window.__twSwallow, true) })
-          await page.mouse.up()
-          await page.evaluate(() => window.removeEventListener('click', window.__twSwallow, true))
-          const lowest = (groups) => groups.flatMap(([phase, frames]) => frames.map((f) => ({ png: f.png, phase, ratio: sharp(f) / restSharp }))).reduce((a, b) => (b.ratio < a.ratio ? b : a))
-          if (o.verbose) for (const [phase, frames] of [['rest', rest], ['hovering', hovering], ['hovered', hoverStill], ['pressing', pressing], ['pressed', pressStill]]) for (const [i, f] of frames.entries()) console.log(`    ${row.name} ${phase.padEnd(9)} #${i} sharpness ${pct(sharp(f) / restSharp)} (gradient ${f.g}, contrast ${Math.round(f.contrast ?? 0)})`)
-          const hover = lowest([['hovering', hovering], ['hovered', hoverStill]]), press = lowest([['pressing', pressing], ['pressed', pressStill]])
-          const changes = (m) => Object.keys(m).filter((k) => m[k] !== motionRest[k])
-          const hoverMoves = changes(motionHover), pressMoves = changes(motionPress)
-          const failed = hover.ratio < min || press.ratio < min || hoverMoves.length || pressMoves.length
-          const r = { ...row, restSharp, hover: hover.ratio, press: press.ratio, hoverPhase: hover.phase, pressPhase: press.phase, hoverMoves, pressMoves }
+          const pressed = await take(2, floor)
+          const motionPress = await el(SNAPSHOT, control.id)
+          await release()
+          // Pass 2, the references: each state again, settled, with nothing moving. On the control and its ancestors
+          // every layer property is put back to its rest value, so this is the same label, in the same colours and in
+          // the same place, drawn the way text is drawn when nothing rides a layer. The frames are read against it.
+          // Three frames are taken and the two that agree are the reference (one may have come back before it was
+          // painted in full); when none agree, something animates behind the label and the sharpness is not judged.
+          const reference = async () => {
+            await settle()
+            await el(STILL, { id: control.id, rest: motionRest })
+            await settle()
+            await painted()
+            const [a, b, c] = await take(3, floor)
+            await el(UNSTILL)
+            await settle()
+            const pairs = [[a, b], [a, c], [b, c]].map(([x, y]) => ({ png: x.png, g: (x.g + y.g) / 2, drift: Math.abs(x.g - y.g) / Math.max((x.g + y.g) / 2, 1) })).sort((p, q) => p.drift - q.drift)
+            return { ...pairs[0], empty: a.empty && b.empty && c.empty }
+          }
+          const hoverRef = await reference()
+          await page.mouse.down()
+          await begin()
+          const pressRef = await reference()
+          await release()
+          // Edge sharpness: the squared gradient energy of the label crop, as a share of the same state with nothing
+          // moving. Where that state cannot be captured, the sharpness is not judged and the row says why.
+          const read = (ref, groups, verb) => {
+            const all = groups.flatMap(([phase, frames]) => frames.map((f) => ({ png: f.png, phase, ratio: ref.g && !ref.empty && ref.drift <= 0.05 ? f.g / ref.g : null })))
+            const lowest = all.reduce((a, b) => (b.ratio !== null && (a.ratio === null || b.ratio < a.ratio) ? b : a))
+            if (ref.empty) return { ...lowest, gone: true, why: `the label leaves its crop while ${verb} (the control or the layout moved, or the label is hidden)` }
+            if (ref.drift > 0.05) return { ...lowest, why: `something animates behind the label while ${verb}, so its sharpness is not judged` }
+            return lowest
+          }
+          const hover = read(hoverRef, [['hovering', hovering], ['hovered', hovered]], 'hovered'), press = read(pressRef, [['pressing', pressing], ['pressed', pressed]], 'pressed')
+          const changes = (now) => now.flatMap((cur, i) => Object.keys(cur).filter((k) => k !== 'name' && cur[k] !== motionRest[i]?.[k]).map((k) => ({ k: k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), where: i ? `a parent's (${cur.name}) ` : '', from: motionRest[i]?.[k], to: cur[k] })))
+          // A transform or a filter on something that holds text is the rule itself. The other layer effects (a backdrop
+          // filter, a clip path, a perspective) are reported, and the sharpness reading says whether they cost anything.
+          const RULE = ['transform', 'translate', 'rotate', 'scale', 'filter', 'opacity']
+          const hoverChanges = changes(motionHover), pressChanges = changes(motionPress)
+          const moves = (list, verb) => list.filter((c) => RULE.includes(c.k)).map((c) => `${c.where}${c.k} changes on ${verb} (${c.from} → ${c.to})`)
+          const notes = (list, verb) => list.filter((c) => !RULE.includes(c.k)).map((c) => `${c.where}${c.k} changes on ${verb} (${c.from} → ${c.to})`)
+          const hoverMoves = moves(hoverChanges, 'hover'), pressMoves = moves(pressChanges, 'press')
+          const remarks = [...notes(hoverChanges, 'hover'), ...notes(pressChanges, 'press'), ...[hover, press].flatMap((x) => (x.why && !x.gone ? [x.why] : []))]
+          const soft = (x) => x.ratio === null || x.ratio >= min ? null : x.ratio < 0.05 ? `the label is gone from its frame while ${x.phase} (${pct(x.ratio)} of the state at rest: hidden, moved out of the crop, or not painted)` : `label sharpness drops to ${pct(x.ratio)} of the state at rest while ${x.phase}`
+          const gone = [hover, press].filter((x) => x.gone).map((x) => x.why)
+          const failed = hoverMoves.length + pressMoves.length + gone.length > 0 || Boolean(soft(hover)) || Boolean(soft(press))
+          const r = { ...row, restG, hover: hover.ratio, press: press.ratio, hoverPhase: hover.phase, pressPhase: press.phase, hoverMoves, pressMoves, remarks, gone }
           if (failed || o['keep-frames']) {
             const frames = join(outDir, tag)
             mkdirSync(frames, { recursive: true })
             writeFileSync(join(frames, `${row.name}-rest.png`), rest[0].png)
             writeFileSync(join(frames, `${row.name}-hover-lowest.png`), hover.png)
+            writeFileSync(join(frames, `${row.name}-hover-at-rest.png`), hoverRef.png)
             writeFileSync(join(frames, `${row.name}-press-lowest.png`), press.png)
+            writeFileSync(join(frames, `${row.name}-press-at-rest.png`), pressRef.png)
             r.frames = frames
           }
+          if (o.verbose) {
+            const show = (phase, frames, ref) => { for (const [i, f] of frames.entries()) console.log(`    ${row.name} ${phase.padEnd(9)} #${i} sharpness ${ref.g && !ref.empty && ref.drift <= 0.05 ? pct(f.g / ref.g) : 'n/a'} (gradient ${f.g}${f.empty ? ', empty' : ''})`) }
+            show('rest', rest, { g: restG })
+            show('hovering', hovering, hoverRef); show('hovered', hovered, hoverRef)
+            show('pressing', pressing, pressRef); show('pressed', pressed, pressRef)
+            console.log(`    ${row.name} reference: hover ${Math.round(hoverRef.g)} (drift ${pct(hoverRef.drift)}${hoverRef.empty ? ', EMPTY' : ''}), press ${Math.round(pressRef.g)} (drift ${pct(pressRef.drift)}${pressRef.empty ? ', EMPTY' : ''}); rest ${Math.round(restG)}, floor ${Math.round(floor)}`)
+          }
           const what = `"${row.control.text}" (${control.name})${state === 'flipped' ? ', toggled' : ''}`
-          if (hover.ratio < min) liveProblems.push(`${where}: ${what} label sharpness drops to ${pct(hover.ratio)} of rest while ${hover.phase}`)
-          if (press.ratio < min) liveProblems.push(`${where}: ${what} label sharpness drops to ${pct(press.ratio)} of rest while ${press.phase}`)
-          for (const k of hoverMoves) liveProblems.push(`${where}: ${what} ${k} changes on hover (${motionRest[k]} → ${motionHover[k]})`)
-          for (const k of pressMoves) liveProblems.push(`${where}: ${what} ${k} changes on press (${motionRest[k]} → ${motionPress[k]})`)
+          for (const p of [...hoverMoves, ...pressMoves, ...gone, ...[soft(hover), soft(press)].filter(Boolean)]) liveProblems.push(`${where}: ${what} ${p}`)
           return r
         }
 
@@ -383,19 +441,19 @@ const problems = [...staticProblems, ...liveProblems]
 const judged = results.filter((r) => !r.skipped)
 mkdirSync(outDir, { recursive: true })
 writeFileSync(join(outDir, 'report.json'), JSON.stringify({ url: server.url, headed: Boolean(o.url || o.dir), min, slow, scales, startedAt, staticScan: staticProblems, results, problems }, null, 2))
-const ok = (r) => r.hover >= min && r.press >= min && !r.hoverMoves.length && !r.pressMoves.length
+const ok = (r) => (r.hover ?? 1) >= min && (r.press ?? 1) >= min && !r.hoverMoves.length && !r.pressMoves.length && !r.gone.length
 const cells = (r) => {
-  if (r.skipped) return ['-', '-', '-', '-', `skipped: ${r.skipped}`]
-  const changes = [...r.hoverMoves.map((k) => `${k} on hover`), ...r.pressMoves.map((k) => `${k} on press`)].join(', ')
-  return [Math.round(r.restSharp), pct(r.hover), pct(r.press), changes || 'none', ok(r) ? 'ok' : 'FAIL']
+  if (r.skipped) return ['-', '-', `skipped: ${r.skipped}`]
+  const changes = [...r.hoverMoves, ...r.pressMoves, ...r.remarks].join('; ')
+  return [pct(r.hover), pct(r.press), changes || 'none', ok(r) ? 'ok' : 'FAIL']
 }
 const live = Boolean(o.url || o.dir)
 const md = [
   `# Label sharpness across frames`, ``,
-  live ? `URL: ${server.url}  ·  headed Chromium  ·  scales ${scales.map((s) => `${Math.round(s * 100)}%`).join(', ')}  ·  transitions at ${slow}× speed  ·  fail below ${pct(min)} of rest  ·  ${judged.length} judged, ${results.length - judged.length} skipped` : `Static scan of ${scanned.length} stylesheet(s): fails on any rule that moves something that may hold text`, ``,
-  ...(live ? [`| where | control | label | state | rest | hover min | press min | what changes | verdict |`, `|---|---|---|---|---|---|---|---|---|`, ...results.map((r) => `| ${Math.round(r.scale * 100)}% ${r.theme}/${r.appearance} | ${r.control.name}${r.control.selected ? ' (selected)' : ''} | ${r.control.text} | ${r.state} | ${cells(r).join(' | ')} |`), ``] : []),
+  live ? `URL: ${server.url}  ·  headed Chromium  ·  scales ${scales.map((s) => `${Math.round(s * 100)}%`).join(', ')}  ·  transitions at ${slow}× speed  ·  fail below ${pct(min)} of the state at rest  ·  ${judged.length} judged, ${results.length - judged.length} skipped` : `Static scan of ${scanned.length} stylesheet(s): fails on any rule that moves something that may hold text`, ``,
+  ...(live ? [`| where | control | label | state | hover min | press min | what changes | verdict |`, `|---|---|---|---|---|---|---|---|`, ...results.map((r) => `| ${Math.round(r.scale * 100)}% ${r.theme}/${r.appearance} | ${r.control.name}${r.control.selected ? ' (selected)' : ''} | ${r.control.text} | ${r.state} | ${cells(r).join(' | ')} |`), ``] : []),
   problems.length ? `## Problems (${problems.length})\n${problems.map((p) => `- ${p}`).join('\n')}` : '## No problems found by this check', ``,
-  live ? `Edge sharpness is the squared gradient energy of the label crop over the red, green and blue channels, divided by the squared colour contrast of the label (from the page, or from the crop's own pixels over a gradient or image), as a share of its frame at rest. Chrome drops sub-pixel text rendering on a layer that moves or is filtered, and the loss shows in those channels; headless does not reproduce it. Evidence, not proof: look at the saved frames.` : `Allowed to move: the switch knob, a tick or other \`::before\` / \`::after\` decoration, an icon, an image, and a floating layer as it opens. \`lib/motion.mjs\` has the exact list.`,
+  live ? `Edge sharpness is the squared gradient energy of the label's crop over the red, green and blue channels. Every hovered or pressed frame is read against the same state with nothing moving: the control and its ancestors as they are at rest, in the state's own colours (colour transitions end at once, so no frame is caught halfway through a colour change). Chrome drops sub-pixel text rendering on a layer that moves, fades or is filtered, and the loss shows in those channels; headless does not reproduce it. Evidence, not proof: look at the saved frames.` : `Allowed to move: the switch knob, a tick or other \`::before\` / \`::after\` decoration, an icon, an image, and a floating layer as it opens. \`lib/motion.mjs\` has the exact list.`,
 ].join('\n')
 writeFileSync(join(outDir, 'report.md'), md + '\n')
 console.log(live ? `\n${judged.length} control(s) judged at ${scales.length} scale(s), ${problems.length} problem(s). Report: ${join(outDir, 'report.md')}` : `\nStatic scan of ${scanned.length} stylesheet(s): ${staticProblems.length} problem(s). Report: ${join(outDir, 'report.md')}`)

@@ -7,8 +7,8 @@ import { movingRules, rules, selectorsOf } from '../skills/themewright/lib/motio
 
 // A control moved by a transform lands on a compositor layer, where Chrome gives up sub-pixel text rendering and
 // resamples the label: on a 100%-scaled screen every label in a Chonkpop button went soft for as long as the pointer
-// stayed on it (reported on a till, 2026-12-20; fixed in ShopSyncer PR #677). So nothing that holds text may move,
-// and what cancels the app's own motion must stay. Ported from ShopSyncer's chonkpop.test.ts. This reads the
+// stayed on it (reported on a till in a production point-of-sale app). So nothing that holds text may move,
+// and what cancels the app's own motion must stay. Ported from the test that guards the fix there. This reads the
 // stylesheets as text; the live counterpart is bin/frames.mjs (headed Chrome, real hover and press).
 
 const THEMES = fileURLToPath(new URL('../fixture/themes/', import.meta.url))
