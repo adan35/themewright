@@ -31,6 +31,7 @@
   --th-btn-secondary-border: 1px solid hsl(222 20% 76%);
   --th-btn-shadow: 0 1px 2px hsl(222 40% 20% / .1);
   --th-btn-shadow-hover: 0 4px 14px hsl(222 60% 40% / .2);
+  --th-press: none; /* the app's own 1px press would move the label: the shadow goes instead */
   --th-shadow: inset 0 1px 0 hsl(0 0% 100% / .7), 0 1px 2px hsl(222 40% 20% / .06), 0 8px 24px hsl(222 40% 20% / .08);
   --th-shadow-lg: inset 0 1px 0 hsl(0 0% 100% / .7), 0 24px 60px hsl(222 40% 15% / .22);
   --th-nav-active-bg: hsl(0 0% 100% / .85);
@@ -107,4 +108,6 @@
 }
 :root[data-tw-theme='glass'][data-tw-lite] { --th-blur: none; --th-pane-chrome: hsl(220 30% 97%); --th-pane-card: hsl(0 0% 100% / .94); --th-pane-data: hsl(0 0% 100%); --th-pane-float: hsl(0 0% 100%); }
 :root[data-tw-theme='glass'][data-tw-lite].dark { --th-pane-chrome: hsl(222 22% 12%); --th-pane-card: hsl(222 22% 14% / .96); --th-pane-data: hsl(222 22% 13%); --th-pane-float: hsl(222 22% 15%); }
+/* The app brightens a hovered primary button with a filter. A filter drops sub-pixel text rendering, so hover is the shadow alone. */
+:root[data-tw-theme='glass'] .btn-primary:hover:not(:disabled) { filter: none; }
 @media (forced-colors: active) { :root[data-tw-theme='glass'] { --th-blur: none; --th-backdrop: Canvas; } }

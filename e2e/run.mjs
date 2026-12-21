@@ -195,19 +195,62 @@ await test('Liquid Metal: sculpture hidden in forced colors and at phone width',
   await c2.close()
 })
 
-await test('Neubrutalism: press moves the button into its shadow; reduced motion does not', async () => {
-  for (const reducedMotion of ['no-preference', 'reduce']) {
-    const { ctx, p } = await page({ reducedMotion }, () => localStorage.setItem('themewright.theme', 'neubrutalism'))
+// A transform on a pressed button puts its label on a compositor layer, where Chrome gives up sub-pixel text rendering:
+// both themes now show the press in the shadow alone. (bin/frames.mjs measures the blur itself, in a headed browser.)
+await test('Neubrutalism and Chonkpop: press removes the shadow and the button stays exactly where it was, in normal and reduced motion', async () => {
+  const flat = (shadow) => shadow === 'none' || / 0px 0px 0px 0px$/.test(shadow)
+  for (const theme of ['neubrutalism', 'chonkpop']) for (const reducedMotion of ['no-preference', 'reduce']) {
+    const { ctx, p } = await page({ reducedMotion }, () => localStorage.setItem('themewright.theme', theme))
     await p.goto(url, { waitUntil: 'networkidle' })
     const b = await p.$('#open-drawer')
-    const box = await b.boundingBox()
-    await p.mouse.move(box.x + 10, box.y + 10)
+    const rest = await b.evaluate((el) => ({ ...el.getBoundingClientRect().toJSON(), shadow: getComputedStyle(el).boxShadow }))
+    assert.ok(!flat(rest.shadow), `${theme}: the button casts a shadow at rest`)
+    await p.mouse.move(rest.x + rest.width / 2, rest.y + rest.height / 2)
     await p.mouse.down()
     await p.waitForTimeout(150)
-    const t = await b.evaluate((el) => getComputedStyle(el).transform)
+    const pressed = await b.evaluate((el) => ({ ...el.getBoundingClientRect().toJSON(), shadow: getComputedStyle(el).boxShadow, transform: getComputedStyle(el).transform }))
     await p.mouse.up()
-    if (reducedMotion === 'reduce') assert.equal(t, 'none')
-    else assert.match(t, /matrix\(1, 0, 0, 1, 3, 3\)/)
+    const where = `${theme} (${reducedMotion})`
+    assert.equal(pressed.transform, 'none', `${where}: the button moves while pressed`)
+    assert.ok(flat(pressed.shadow), `${where}: the shadow should be gone while pressed, saw "${pressed.shadow}"`)
+    assert.equal(Math.round(pressed.x), Math.round(rest.x), `${where}: the button moves sideways`)
+    assert.equal(Math.round(pressed.y), Math.round(rest.y), `${where}: the button moves down`)
+    await ctx.close()
+  }
+})
+
+// The pressed toggle the review caught: Chonkpop laid its grey press wash under the white label of a toggle that was on (1.7:1).
+await test('Chonkpop: a toggle that is on keeps 4.5:1 while hovered and held down, in light and dark', async () => {
+  const read = (toggle) => toggle.evaluate((el) => {
+    const parse = (c) => { const p = c.match(/rgba?\(([^)]+)\)/)[1].split(/[\s,/]+/).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 } }
+    const over = (t, b) => ({ r: t.r * t.a + b.r * (1 - t.a), g: t.g * t.a + b.g * (1 - t.a), b: t.b * t.a + b.b * (1 - t.a), a: 1 })
+    const lum = (c) => [c.r, c.g, c.b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0)
+    const s = getComputedStyle(el)
+    const bg = over(parse(s.backgroundColor), parse(getComputedStyle(el.parentElement).backgroundColor))
+    const fg = over(parse(s.color), bg)
+    const [hi, lo] = [lum(fg), lum(bg)].sort((x, y) => y - x)
+    return { ratio: (hi + 0.05) / (lo + 0.05), transform: s.transform }
+  })
+  for (const appearance of ['light', 'dark']) {
+    const { ctx, p } = await page({}, { content: `localStorage.setItem('themewright.theme', 'chonkpop'); if (${appearance === 'dark'}) localStorage.setItem('fixture.appearance', 'dark')` })
+    await p.goto(url, { waitUntil: 'networkidle' })
+    assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), appearance === 'dark')
+    const toggle = await p.$('button.seg-item[aria-pressed="true"]')
+    const box = await toggle.boundingBox()
+    const rest = await read(toggle)
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await p.waitForTimeout(200)
+    const hovered = await read(toggle)
+    await p.mouse.down()
+    await p.waitForTimeout(200)
+    const pressed = await read(toggle)
+    await p.evaluate(() => window.addEventListener('click', (e) => e.stopImmediatePropagation(), { capture: true, once: true }))
+    await p.mouse.up()
+    for (const [state, s] of [['at rest', rest], ['hovered', hovered], ['held down', pressed]]) {
+      assert.ok(s.ratio >= 4.5, `${appearance}, ${state}: the label reads ${s.ratio.toFixed(2)}:1`)
+      assert.equal(s.transform, 'none', `${appearance}, ${state}: the toggle moves`)
+    }
+    assert.equal(await p.getAttribute('button.seg-item[aria-pressed="true"]', 'textContent'), 'All')
     await ctx.close()
   }
 })

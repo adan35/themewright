@@ -37,8 +37,8 @@ Navigation, headers, sidebars, page layouts · buttons, links, icon actions, too
 - **Keyboard:** every action reachable; logical order; dialogs trap and return focus; Esc closes overlays; arrow keys in menus, tabs, radios.
 - **Focus:** visible on every control in every theme, ≥ 3:1 against adjacent colours, implemented with `outline` (box-shadow themes can hide box-shadow rings).
 - **Semantics:** real buttons/links/labels; `aria-invalid` + `aria-describedby` on errors; table headers; chart has a text or table alternative.
-- **Contrast:** WCAG 2.2 AA — 4.5:1 text, 3:1 large text, 3:1 control boundaries and focus indicators. Measure against the worst-case background (translucent and gradient themes).
-- **Motion:** 120–240ms UI transitions; ambient motion ≥ 60s loops, transform/opacity only, pausable and persisted; `prefers-reduced-motion` stops it.
+- **Contrast:** WCAG 2.2 AA — 4.5:1 text, 3:1 large text, 3:1 control boundaries and focus indicators. Measure against the worst-case background (translucent and gradient themes), in each state and in every combination of selected, hover and pressed (a toggle that is on, held down).
+- **Motion:** 120–240ms UI transitions; ambient motion ≥ 60s loops, transform/opacity only, pausable and persisted; `prefers-reduced-motion` stops it. Text never rides a moving layer. No transform, transform transition, filter or animated opacity on anything that holds text meant to be read, on hover, press or focus. Chrome drops sub-pixel text rendering there and resamples the label; it reads as blur, worst at 100% screen scaling. Icons, images and knobs may move. (`bin/frames.mjs` measures it.)
 - **Forced colors:** `@media (forced-colors: active)` keeps borders, focus and selection visible; decorative layers hidden.
 - **First paint:** the boot script applies every appearance axis (theme, light/dark, density, brand) before paint; no flash on reload.
 - **Browser surfaces:** selection and caret in the accent; slim scrollbars on fine pointers; `color-scheme` matches the appearance.

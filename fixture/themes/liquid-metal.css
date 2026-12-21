@@ -83,7 +83,8 @@
   --th-nav-active-text: hsl(220 15% 96%);
   --th-row-selected: hsl(210 40% 74% / .1);
 }
-:root[data-tw-theme='liquid-metal'] .btn-primary:hover { filter: brightness(1.04); background: var(--mt-chrome); background-size: 100% 130%; background-position: 0 30%; }
+/* Hover shifts the chrome; a brightness filter would drop sub-pixel text rendering. */
+:root[data-tw-theme='liquid-metal'] .btn-primary:hover { filter: none; background: var(--mt-chrome); background-size: 100% 130%; background-position: 0 30%; }
 :root[data-tw-theme='liquid-metal'] .btn-primary:active:not(:disabled) { background: var(--mt-chrome-pressed); }
 :root[data-tw-theme='liquid-metal'] .nav a[aria-current='page'] { box-shadow: var(--mt-bevel); position: relative; }
 :root[data-tw-theme='liquid-metal'] .nav a[aria-current='page']::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: var(--mt-chrome); }

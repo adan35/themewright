@@ -5,15 +5,27 @@ ThemeWright follows [Semantic Versioning](https://semver.org). Each theme also c
 Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unreleased** in every PR.
 
 ## [Unreleased]
+
+## [0.6.0] - 2026-12-22
 ### Added
 - New skill `sheet-view` (v0.1.0, `/sheet-view`): the Excel-like sheet view of MyDocs as one `<sheet-view>` element for any web app. Grid with frozen headers, formula bar and formulas, toolbar, sheet tabs with colors and a menu, column filters, sort, move and resize, cell colors, copy/paste, undo, autosave, `.xlsx`/`.csv`, light and dark. Ships the built bundle, its full source and tests, a demo page, and guides for frameworks, the API and the design.
 - `npm run e2e:sheet`: 27 browser checks of the sheet view on a page that tries to break it, with axe in light and dark.
 - Built-in theme **Excel** (contract 1, v1.0.0): the worksheet as an app theme. Gridlines in both directions, gray headings, a green title band, flat squared controls, and a green outline with a fill handle for the selection. Light and dark; an embedded `<sheet-view>` turns green with it. Fixture stylesheet `fixture/themes/excel.css`.
 - CI steps for the sheet view: component tests, a check that the bundle matches its source, and the browser checks.
+- `bin/frames.mjs`: the live check for "text never rides a moving layer". It hovers and presses every control that has a label in a **headed** Chromium at 100%, 125% and 150% scaling and fails when a label's edge sharpness drops below 85% of its frame at rest in any frame, or when a transform or filter appears on hover or press. Headless does not reproduce the blur, so it is not in CI: `npm run e2e:frames` runs it on the fixture, and `--css` / `--css-dir` adds the static scan. Clicks are swallowed.
+- `lib/motion.mjs` and `test/chonkpop.test.mjs`: the static half of the check, run by `npm test`. No theme stylesheet may move anything that holds text (a transform, a transform transition, `transition: all`, a keyframe animation or a token that holds a transform function) outside the switch knob, a tick, an icon, an image or a floating layer as it opens, and every theme must cancel the app's own press on its buttons. Ported from ShopSyncer's `chonkpop.test.ts` (PR #677).
+- Chonkpop and Neubrutalism `theme.json`: a `combined` state. Every combination of selected, hover and pressed keeps 4.5:1.
 ### Fixed
+- **Chonkpop 1.2.0: labels no longer blur on hover and press.** The recipe slid buttons 2px on hover and the full shadow offset on press. A transform puts the label on a compositor layer, where Chrome gives up sub-pixel text rendering: in a production point-of-sale app every label in a button, clickable card and till tile went soft for as long as the pointer stayed on it, worst at 100% screen scaling. Hover and press now read from the shadow alone (it shortens to 2px, then goes) and the control never moves; the spring is kept only for the switch knob and for how dialogs and menus open. Ghost buttons get a press wash.
+- **Chonkpop: a toggle that is on keeps its label while held down.** States were only defined one at a time, so nothing covered selected + pressed: a ghost button's press wash would land under the white label of an on toggle (1.7:1). An on toggle stays blurple at 96% while pressed and its frame fades.
+- **Neubrutalism 1.3.0: the press no longer travels into the shadow** (the same mechanism as Chonkpop). The shadow goes and the button stays put; ghost buttons get a press wash.
+- Fixture: Glass and Aurora inherit the app's own 1px press on buttons; they now cancel it (`--th-press: none`) like the other themes.
 - Fixture: compact table rows are 26px with every font. They grew to 27px on Linux in Neubrutalism and Chonkpop, which failed the e2e check in CI.
 - Requests: a theme name used as a file format ("the Excel export page", "export to Excel") no longer selects that theme.
 ### Changed
+- Rule for every theme (`quality-contract.md` Motion and Contrast, `polish-checklist.md` Motion, `app-patterns.md` §4–5): text never rides a moving layer. No transform, transform transition, filter or animated opacity on anything that holds text meant to be read, on hover, press or focus; press feedback is colour and shadow; a linked stat tile shows hover in its shadow or border, never in a lift. The contract's contrast rule now covers every combination of selected, hover and pressed.
+- `references/verification.md`: three steps the harness could not make before: a static motion scan, the headed label-sharpness check, and listing the app's own hover lifts and press shrinks on text controls to cancel them under the theme (the part the first Chonkpop fix missed).
+- Chonkpop `theme.json`: the acceptance line now reads "Hover and press read from the shadow alone while transform stays none on the control".
 - `THIRD_PARTY.md`: the sheet view bundle contains third-party code (React, zustand, fflate, Lucide, Tailwind CSS); its licence texts ship next to it.
 
 ## [0.5.0] - 2026-12-16

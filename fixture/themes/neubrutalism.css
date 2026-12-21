@@ -1,4 +1,5 @@
-/* Neubrutalism (ThemeWright spec v1.0.0). Paper / Ink. Hard frames + offset shadows on what you act on; quiet data. */
+/* Neubrutalism (ThemeWright spec v1.3.0). Paper / Ink. Hard frames + offset shadows on what you act on; quiet data.
+   Press removes the shadow; nothing that holds text moves. */
 :root[data-tw-theme='neubrutalism'] {
   --nb-ink: 30 10% 8%;
   --nb-shadow: 30 10% 8%;
@@ -28,7 +29,7 @@
   --th-btn-shadow: 3px 3px 0 hsl(var(--nb-shadow));
   --th-btn-shadow-hover: 4px 4px 0 hsl(var(--nb-shadow));
   --th-btn-shadow-pressed: 0 0 0 hsl(var(--nb-shadow));
-  --th-press: translate(3px, 3px);
+  --th-press: none; /* the app's own 1px press is cancelled: the shadow goes instead, the button stays */
   --th-shadow-sm: 2px 2px 0 hsl(var(--nb-shadow));
   --th-shadow: 3px 3px 0 hsl(var(--nb-shadow));
   --th-shadow-lg: 6px 6px 0 hsl(var(--nb-shadow));
@@ -83,6 +84,13 @@
 :root[data-tw-theme='neubrutalism'] .kpi:first-child h2, :root[data-tw-theme='neubrutalism'] .kpi:first-child .delta { color: inherit; }
 :root[data-tw-theme='neubrutalism'] .state.empty { border-style: dashed; box-shadow: none; }
 :root[data-tw-theme='neubrutalism'] .state.error { box-shadow: 3px 3px 0 hsl(var(--th-danger)); }
+/* Buttons: nothing travels. The app's own motion is cancelled here: its 1px press (--th-press above), its transform
+   and filter transitions, and the brightness filter it lays on a hovered primary button. Press removes the shadow;
+   a ghost button, which has none, takes a wash. */
+:root[data-tw-theme='neubrutalism'] .btn { transition: box-shadow var(--th-dur) var(--th-ease), background-color var(--th-dur) var(--th-ease), color var(--th-dur) var(--th-ease), border-color var(--th-dur) var(--th-ease); }
+:root[data-tw-theme='neubrutalism'] .btn-primary:hover:not(:disabled) { filter: none; }
+:root[data-tw-theme='neubrutalism'] .btn:active:not(:disabled) { transform: none; }
+:root[data-tw-theme='neubrutalism'] .btn-ghost:active:not(:disabled) { transform: none; background: hsl(var(--nb-ink) / .08); }
 :root[data-tw-theme='neubrutalism'] .btn-ghost:hover { box-shadow: inset 0 0 0 2px hsl(var(--nb-ink)); background: transparent; }
 :root[data-tw-theme='neubrutalism'] .btn:disabled { border-style: dashed; opacity: .6; }
 :root[data-tw-theme='neubrutalism'] .badge { border: 1.5px solid currentColor; background: hsl(var(--th-surface)); height: 22px; }
@@ -104,5 +112,5 @@
 /* Dark: hard black shadow vanishes on ink, so frames carry the depth and shadows become a darker well */
 :root[data-tw-theme='neubrutalism'].dark { --nb-shadow: 42 14% 52%; }
 :root[data-tw-theme='neubrutalism'].dark .kpi:first-child { --nb-shadow: 228 100% 82%; }
-@media (prefers-reduced-motion: reduce) { :root[data-tw-theme='neubrutalism'] .btn:active:not(:disabled) { transform: none; box-shadow: var(--th-btn-shadow); } }
+@media (prefers-reduced-motion: reduce) { :root[data-tw-theme='neubrutalism'] .btn:active:not(:disabled) { transform: none; } }
 @media (forced-colors: active) { :root[data-tw-theme='neubrutalism'] * { box-shadow: none !important; } }

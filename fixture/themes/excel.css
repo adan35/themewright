@@ -2,6 +2,7 @@
    a green title band, squared flat controls, a green outline with a fill handle for the selection. */
 :root[data-tw-theme='excel'] {
   --xl-band: 147 77% 27.5%;
+  --xl-accent-hover: 147 77% 31.5%; /* the primary button's hover: a lighter green, never a brightness filter */
   --xl-head: 0 0% 94.1%;
   --xl-head-text: 0 0% 26.7%;
   --xl-grid: 0 0% 83.1%;
@@ -52,6 +53,7 @@
   --th-dur: 80ms;
 }
 :root[data-tw-theme='excel'].dark {
+  --xl-accent-hover: 151 50% 57.5%;
   --xl-band: 148 74% 20.8%;
   --xl-head: 0 0% 20%;
   --xl-head-text: 0 0% 81.6%;
@@ -81,6 +83,8 @@
 :root[data-tw-theme='excel'] .topbar { background: hsl(var(--xl-band)); color: hsl(0 0% 100%); border-bottom: 0; --th-ring: 0 0% 100%; }
 :root[data-tw-theme='excel'] .topbar .btn-ghost { color: inherit; }
 :root[data-tw-theme='excel'] .topbar .btn-ghost:hover { background: hsl(0 0% 0% / .2); }
+/* The app brightens a hovered primary button with a filter. A filter drops sub-pixel text rendering, so the fill lightens instead. */
+:root[data-tw-theme='excel'] .btn-primary:hover:not(:disabled) { filter: none; background: hsl(var(--xl-accent-hover)); }
 :root[data-tw-theme='excel'] .topbar :is(.search input, .field) { color: hsl(var(--th-text)); border-color: transparent; }
 :root[data-tw-theme='excel'].dark .topbar :is(.search input, .field) { border-color: hsl(0 0% 100% / .6); }
 :root[data-tw-theme='excel'] .sidebar { background: hsl(var(--xl-head)); }

@@ -62,6 +62,10 @@ Fix the CSS ones. Swapping a control (`<datalist>`, `type="number"`) changes beh
 
 ## Motion
 - [ ] Press doesn't jitter neighbours (Soft: sink only, no scale).
+- [ ] Text never rides a moving layer. No transform, transform transition, filter or animated opacity on anything that holds text meant to be read, on hover, press or focus. Chrome drops sub-pixel text rendering there and resamples the label; it reads as blur, worst at 100% screen scaling. Icons, images and knobs may move. Chonkpop slid its buttons 2px on hover and Neubrutalism's press travelled into the shadow, so every label went soft for as long as the pointer stayed on it; both now read from the shadow alone.
+- [ ] The app's own motion is cancelled under the theme or kept on purpose, matched by class name so later additions are covered: hover lifts (cards, stat tiles, panels, and lifts that wait on a parent row's hover), press shrinks (`scale(.97)`), transform and filter transitions, a brightness filter on a hovered button.
+- [ ] Every combination of selected, hover and pressed keeps 4.5:1. Chonkpop laid its grey press wash under the white label of a toggle that was on: 1.7:1.
+- [ ] `bin/frames.mjs` run in a headed Chrome at 100%, 125% and 150%: no label's edge sharpness drops below 85% of rest in any frame (headless does not reproduce the blur).
 - [ ] A spinning/rotating icon doesn't twirl on mount (sort arrow).
 - [ ] Rows that flashed never replay the entrance animation.
 - [ ] Ambient motion stops on hidden tab, reduced motion, user pause and low-power devices.
