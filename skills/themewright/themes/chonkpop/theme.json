@@ -44,7 +44,7 @@
     "selected": "Blurple fill + white text on nav and segments, blurple tint + check on rows; never colour alone",
     "disabled": "Dashed frame at 50% ink, no shadow, muted text, cursor not-allowed",
     "error": "Danger frame, danger icon and message under the field",
-    "combined": "Every combination of selected, hover and pressed keeps 4.5:1: a toggle that is on stays blurple under its white label while hovered and held down (it lightens to 96% and loses its inner frame); the ghost press wash skips it"
+    "combined": "Every combination of selected, hover and pressed keeps 4.5:1: a toggle that is on stays blurple under its white label while hovered and held down (it lightens to 96% and its frame fades); the ghost press wash skips it"
   },
   "appearance": {
     "strategy": "Style is independent of light/dark: [data-tw-theme=chonkpop] sets the style, the app's dark class picks Paper or Deep Purple.",

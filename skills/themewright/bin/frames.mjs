@@ -64,7 +64,8 @@ if ((o.url || o.dir) && !pw) { console.error('frames.mjs needs Playwright: npm i
 
 // ---------------------------------------------------------------- static scan: the same rule as test/chonkpop.test.mjs
 const staticProblems = []
-for (const file of [...o.css.flatMap(list), ...(o['css-dir'] ? readdirSync(o['css-dir']).filter((f) => f.endsWith('.css')).map((f) => join(o['css-dir'], f)) : [])]) {
+const scanned = [...o.css.flatMap(list), ...(o['css-dir'] ? readdirSync(o['css-dir']).filter((f) => f.endsWith('.css')).map((f) => join(o['css-dir'], f)) : [])]
+for (const file of scanned) {
   for (const m of movingRules(readFileSync(file, 'utf8'))) staticProblems.push(`${file}: ${m.scope ? `${m.scope} / ` : ''}${m.selector} moves (${m.why})`)
 }
 
@@ -115,6 +116,21 @@ function gradientEnergy({ width, height, data }) {
     }
   }
   return g
+}
+
+/** Squared colour contrast of a crop, read from its own pixels: the median is what is behind the label, the far
+ *  percentile is the label. For a label the page cannot describe (a gradient or an image behind it). */
+function pixelContrast({ width, height, data }) {
+  const n = width * height
+  let c = 0
+  for (let ch = 0; ch < 3; ch++) {
+    const sorted = new Uint8Array(n)
+    for (let i = 0; i < n; i++) sorted[i] = data[i * 4 + ch]
+    sorted.sort()
+    const bg = sorted[n >> 1], lo = sorted[Math.floor(n * 0.01)], hi = sorted[Math.min(n - 1, Math.floor(n * 0.99))]
+    c += ((hi - bg >= bg - lo ? hi : lo) - bg) ** 2
+  }
+  return c / 3
 }
 
 // ---------------------------------------------------------------- in the page
@@ -275,8 +291,8 @@ if (o.url || o.dir) {
             const clip = { x: crop.left, y: crop.top, width: crop.right - crop.left, height: crop.bottom - crop.top, scale: 1 }
             if (!Object.values(clip).every(Number.isFinite) || clip.width <= 0 || clip.height <= 0) throw new Error(`cannot capture the label of control ${crop.id}: crop ${JSON.stringify(clip)}`)
             const { data } = await cdp.send('Page.captureScreenshot', { format: 'png', clip, captureBeyondViewport: false })
-            const png = Buffer.from(data, 'base64')
-            frame = { png, g: gradientEnergy(decodePng(png)), contrast }
+            const png = Buffer.from(data, 'base64'), img = decodePng(png)
+            frame = { png, img, g: gradientEnergy(img), contrast }
           } finally { await rate(slow) }
           return frame
         }
@@ -288,7 +304,9 @@ if (o.url || o.dir) {
           const row = { scale, theme, appearance, route, control: { ...control, text: geo.text ?? control.text }, state, name: `${String(control.id).padStart(2, '0')}-${slug(geo.text || control.text || control.name)}-${state}` }
           if (geo.skip) return { ...row, skipped: geo.skip }
           const crop = { id: control.id, ...geo.crop }
-          const sharp = (f) => f.g / (f.contrast ?? 1)
+          // Edge sharpness: gradient energy per unit of colour contrast, as a share of rest. The page gives the contrast
+          // when it can (label colour against what is behind it); over a gradient or image the crop's own pixels do.
+          const sharp = (f) => f.g / (f.contrast ?? pixelContrast(f.img))
           // Frames come as fast as they can while the state changes (transitions play at --slow), then again once settled.
           const burst = async () => { const frames = []; const t0 = Date.now(); do frames.push(await grab(crop)); while (frames.length < maxFrames && Date.now() - t0 < 900); return frames }
           await page.mouse.move(geo.rest.x, geo.rest.y)
@@ -364,20 +382,21 @@ if (o.url || o.dir) {
 const problems = [...staticProblems, ...liveProblems]
 const judged = results.filter((r) => !r.skipped)
 mkdirSync(outDir, { recursive: true })
-writeFileSync(join(outDir, 'report.json'), JSON.stringify({ url: server.url, headed: true, min, slow, scales, startedAt, staticScan: staticProblems, results, problems }, null, 2))
+writeFileSync(join(outDir, 'report.json'), JSON.stringify({ url: server.url, headed: Boolean(o.url || o.dir), min, slow, scales, startedAt, staticScan: staticProblems, results, problems }, null, 2))
 const ok = (r) => r.hover >= min && r.press >= min && !r.hoverMoves.length && !r.pressMoves.length
 const cells = (r) => {
   if (r.skipped) return ['-', '-', '-', '-', `skipped: ${r.skipped}`]
   const changes = [...r.hoverMoves.map((k) => `${k} on hover`), ...r.pressMoves.map((k) => `${k} on press`)].join(', ')
   return [Math.round(r.restSharp), pct(r.hover), pct(r.press), changes || 'none', ok(r) ? 'ok' : 'FAIL']
 }
+const live = Boolean(o.url || o.dir)
 const md = [
-  `# Label sharpness across frames`, ``, `URL: ${server.url}  ·  headed Chromium  ·  scales ${scales.map((s) => `${Math.round(s * 100)}%`).join(', ')}  ·  transitions at ${slow}× speed  ·  fail below ${pct(min)} of rest  ·  ${judged.length} judged, ${results.length - judged.length} skipped`, ``,
-  `| where | control | label | state | rest | hover min | press min | what changes | verdict |`, `|---|---|---|---|---|---|---|---|---|`,
-  ...results.map((r) => `| ${Math.round(r.scale * 100)}% ${r.theme}/${r.appearance} | ${r.control.name}${r.control.selected ? ' (selected)' : ''} | ${r.control.text} | ${r.state} | ${cells(r).join(' | ')} |`),
-  ``, problems.length ? `## Problems (${problems.length})\n${problems.map((p) => `- ${p}`).join('\n')}` : '## No problems found by this check', ``,
-  `Edge sharpness is the squared gradient energy of the label crop over the red, green and blue channels, divided by the squared colour contrast of the label, as a share of its frame at rest. Chrome drops sub-pixel text rendering on a layer that moves or is filtered, and the loss shows in those channels; headless does not reproduce it. Evidence, not proof: look at the saved frames.`,
+  `# Label sharpness across frames`, ``,
+  live ? `URL: ${server.url}  ·  headed Chromium  ·  scales ${scales.map((s) => `${Math.round(s * 100)}%`).join(', ')}  ·  transitions at ${slow}× speed  ·  fail below ${pct(min)} of rest  ·  ${judged.length} judged, ${results.length - judged.length} skipped` : `Static scan of ${scanned.length} stylesheet(s): fails on any rule that moves something that may hold text`, ``,
+  ...(live ? [`| where | control | label | state | rest | hover min | press min | what changes | verdict |`, `|---|---|---|---|---|---|---|---|---|`, ...results.map((r) => `| ${Math.round(r.scale * 100)}% ${r.theme}/${r.appearance} | ${r.control.name}${r.control.selected ? ' (selected)' : ''} | ${r.control.text} | ${r.state} | ${cells(r).join(' | ')} |`), ``] : []),
+  problems.length ? `## Problems (${problems.length})\n${problems.map((p) => `- ${p}`).join('\n')}` : '## No problems found by this check', ``,
+  live ? `Edge sharpness is the squared gradient energy of the label crop over the red, green and blue channels, divided by the squared colour contrast of the label (from the page, or from the crop's own pixels over a gradient or image), as a share of its frame at rest. Chrome drops sub-pixel text rendering on a layer that moves or is filtered, and the loss shows in those channels; headless does not reproduce it. Evidence, not proof: look at the saved frames.` : `Allowed to move: the switch knob, a tick or other \`::before\` / \`::after\` decoration, an icon, an image, and a floating layer as it opens. \`lib/motion.mjs\` has the exact list.`,
 ].join('\n')
 writeFileSync(join(outDir, 'report.md'), md + '\n')
-console.log(o.url || o.dir ? `\n${judged.length} control(s) judged at ${scales.length} scale(s), ${problems.length} problem(s). Report: ${join(outDir, 'report.md')}` : `\nStatic scan: ${staticProblems.length} problem(s). Report: ${join(outDir, 'report.md')}`)
+console.log(live ? `\n${judged.length} control(s) judged at ${scales.length} scale(s), ${problems.length} problem(s). Report: ${join(outDir, 'report.md')}` : `\nStatic scan of ${scanned.length} stylesheet(s): ${staticProblems.length} problem(s). Report: ${join(outDir, 'report.md')}`)
 process.exit(problems.length ? 1 : 0)

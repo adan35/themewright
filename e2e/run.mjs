@@ -200,7 +200,8 @@ await test('Liquid Metal: sculpture hidden in forced colors and at phone width',
 await test('Neubrutalism and Chonkpop: press removes the shadow and the button stays exactly where it was, in normal and reduced motion', async () => {
   const flat = (shadow) => shadow === 'none' || / 0px 0px 0px 0px$/.test(shadow)
   for (const theme of ['neubrutalism', 'chonkpop']) for (const reducedMotion of ['no-preference', 'reduce']) {
-    const { ctx, p } = await page({ reducedMotion }, () => localStorage.setItem('themewright.theme', theme))
+    // An init script is serialised into the page: it cannot see `theme` here, so the name goes into its source.
+    const { ctx, p } = await page({ reducedMotion }, { content: `localStorage.setItem('themewright.theme', '${theme}')` })
     await p.goto(url, { waitUntil: 'networkidle' })
     const b = await p.$('#open-drawer')
     const rest = await b.evaluate((el) => ({ ...el.getBoundingClientRect().toJSON(), shadow: getComputedStyle(el).boxShadow }))
@@ -236,6 +237,7 @@ await test('Chonkpop: a toggle that is on keeps 4.5:1 while hovered and held dow
     await p.goto(url, { waitUntil: 'networkidle' })
     assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), appearance === 'dark')
     const toggle = await p.$('button.seg-item[aria-pressed="true"]')
+    await toggle.scrollIntoViewIfNeeded()
     const box = await toggle.boundingBox()
     const rest = await read(toggle)
     await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
@@ -250,7 +252,7 @@ await test('Chonkpop: a toggle that is on keeps 4.5:1 while hovered and held dow
       assert.ok(s.ratio >= 4.5, `${appearance}, ${state}: the label reads ${s.ratio.toFixed(2)}:1`)
       assert.equal(s.transform, 'none', `${appearance}, ${state}: the toggle moves`)
     }
-    assert.equal(await p.getAttribute('button.seg-item[aria-pressed="true"]', 'textContent'), 'All')
+    assert.equal(await p.textContent('button.seg-item[aria-pressed="true"]'), 'All')
     await ctx.close()
   }
 })
