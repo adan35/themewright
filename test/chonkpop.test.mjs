@@ -33,8 +33,9 @@ test("every theme stylesheet cancels the app's own motion on buttons", () => {
     const sets = all.filter((rule) => value(rule, '--th-press') !== undefined)
     assert.ok(sets.length, `${id}.css never sets --th-press, so its buttons keep the app's 1px press`)
     for (const rule of sets) assert.equal(value(rule, '--th-press'), 'none', where(rule))
-    // It also brightens a hovered primary button with `filter: brightness(1.06)`, which drops sub-pixel text rendering
-    // for as long as the pointer stays. The theme turns that filter off, and never sets one of its own.
+    // It also brightens a hovered primary button with `filter: brightness(1.06)`, which draws the label on a filtered
+    // layer (Soft UI, Excel and Liquid Metal measured 72–83% of their sharpness at rest there). The theme turns that
+    // filter off, and never sets one of its own.
     const filters = all.filter((rule) => rule.selector.includes('.btn-primary') && rule.selector.includes(':hover')).map((rule) => value(rule, 'filter')).filter((f) => f !== undefined)
     assert.ok(filters.includes('none'), `${id}.css never turns off the app's filter on a hovered primary button`)
     assert.ok(filters.every((f) => f === 'none'), `${id}.css filters a hovered primary button: ${filters.find((f) => f !== 'none')}`)

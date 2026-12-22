@@ -21,7 +21,7 @@ import { mkdirSync, writeFileSync, readFileSync, readdirSync, mkdtempSync, rmSyn
 import { join, resolve, extname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { createServer } from 'node:http'
-import { inflateSync } from 'node:zlib'
+import { inflateSync, deflateSync } from 'node:zlib'
 import { createRequire } from 'node:module'
 import { movingRules } from '../lib/motion.mjs'
 
@@ -49,7 +49,8 @@ Usage: frames.mjs (--url <base> | --dir <static build>) [--themes chonkpop[,none
   --min     a label fails when its edge sharpness in any hovered or pressed frame is below this share of the same
             state with nothing moving (the control at rest, in the state's own colours)
   --frames  frames captured at most per state while it changes; --slow 0.25 plays transitions at quarter speed so the
-            frames land inside the move (the blur is in those frames: once the move ends, Chrome draws the text again)
+            frames land inside the move (a label on a moving layer stays grayscale after the move too, for as long as
+            the pointer is there: the settled frames are taken as well)
   --toggle  also click aria-pressed toggles to measure them in their other state (nothing else is clicked)
   --verbose print the sharpness of every frame`)
   process.exit(o.help ? 0 : 1)
@@ -68,6 +69,7 @@ if ((o.url || o.dir) && !pw) { console.error('frames.mjs needs Playwright: npm i
 // ---------------------------------------------------------------- static scan: the same rule as test/chonkpop.test.mjs
 const staticProblems = []
 const scanned = [...o.css.flatMap(list), ...(o['css-dir'] ? readdirSync(o['css-dir']).filter((f) => f.endsWith('.css')).map((f) => join(o['css-dir'], f)) : [])]
+for (const file of scanned) if (!existsSync(file)) { console.error(`frames.mjs: no stylesheet at ${file}`); process.exit(3) }
 for (const file of scanned) {
   for (const m of movingRules(readFileSync(file, 'utf8'))) staticProblems.push(`${file}: ${m.scope ? `${m.scope} / ` : ''}${m.selector} moves (${m.why})`)
 }
@@ -119,6 +121,26 @@ function gradientEnergy({ width, height, data }) {
     }
   }
   return g
+}
+
+/** A rectangle cut out of an image (in its own pixels). */
+function cut({ width, height, data }, x, y, w, h) {
+  x = Math.max(0, x); y = Math.max(0, y); w = Math.min(w, width - x); h = Math.min(h, height - y)
+  if (w <= 0 || h <= 0) return null
+  const out = new Uint8Array(w * h * 4)
+  for (let row = 0; row < h; row++) out.set(data.subarray(((y + row) * width + x) * 4, ((y + row) * width + x + w) * 4), row * w * 4)
+  return { width: w, height: h, data: out }
+}
+
+/** An RGBA image as a PNG: for the frames that are kept as evidence. */
+function encodePng({ width, height, data }) {
+  const crc32 = (buf) => { let h = 0xffffffff; for (const b of buf) { h ^= b; for (let k = 0; k < 8; k++) h = (h >>> 1) ^ (0xedb88320 & -(h & 1)) } return (h ^ 0xffffffff) >>> 0 }
+  const chunk = (type, body) => { const len = Buffer.alloc(4); len.writeUInt32BE(body.length); const td = Buffer.concat([Buffer.from(type, 'latin1'), body]); const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td)); return Buffer.concat([len, td, crc]) }
+  const raw = Buffer.alloc((width * 4 + 1) * height)
+  for (let y = 0; y < height; y++) { raw[y * (width * 4 + 1)] = 0; Buffer.from(data.buffer, data.byteOffset + y * width * 4, width * 4).copy(raw, y * (width * 4 + 1) + 1) }
+  const ihdr = Buffer.alloc(13)
+  ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4); ihdr[8] = 8; ihdr[9] = 6
+  return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))])
 }
 
 // ---------------------------------------------------------------- in the page
@@ -226,6 +248,18 @@ const STILL = ({ id, rest }) => {
 }
 const UNSTILL = () => { document.getElementById('tw-still')?.remove(); for (const n of document.querySelectorAll('[data-tw-still]')) n.removeAttribute('data-tw-still') }
 
+// Where the control and its label are, in document coordinates, next to the crop: why a crop that came back empty
+// is empty. `inside` when the label is verifiably still in the crop (then the capture is what failed).
+const WHERE = ({ id, crop }) => {
+  const el = document.querySelector(`[data-tw-frame="${id}"]`), box = el.getBoundingClientRect(), label = window.__twLabel(el)
+  const at = (x, y) => `${Math.round(x)},${Math.round(y)}`
+  if (box.top < 0 || box.bottom > innerHeight || box.left < 0 || box.right > innerWidth) return { inside: false, where: `the control is outside the viewport while scrolled to ${at(scrollX, scrollY)} (it is at ${at(box.left, box.top)} in a ${innerWidth}x${innerHeight} viewport)` }
+  if (!label) return { inside: false, where: 'the control has no text now' }
+  const l = { left: label.left + scrollX, top: label.top + scrollY, right: label.right + scrollX, bottom: label.bottom + scrollY }
+  const inside = l.right > crop.left && l.left < crop.right && l.bottom > crop.top && l.top < crop.bottom
+  return { inside, where: inside ? `the label is inside the crop (label at ${at(l.left, l.top)}, crop at ${at(crop.left, crop.top)})` : `the label is at ${at(l.left, l.top)} and the crop at ${at(crop.left, crop.top)}: the layout moved` }
+}
+
 const NO_RUNNING = () => !document.getAnimations().some((a) => a.playState === 'running' && a.effect?.getTiming().iterations !== Infinity)
 
 // ---------------------------------------------------------------- live run
@@ -282,13 +316,22 @@ if (o.url || o.dir) {
         // Two animation frames, but never longer than 400ms (a window that is not on screen runs them slowly).
         const painted = () => Promise.race([el(() => window.__twPainted()), page.waitForTimeout(400)])
         // One frame of the label crop. The page is frozen for the capture, so the frame is one instant of the state.
-        // Now and then Chromium hands back a region it has not painted yet (one flat colour, or part of the label):
-        // such a frame is taken again after two painted frames, and if it stays empty it is flagged, not read as a
-        // label without edges.
+        // Now and then, at 150%, Chromium hands a clipped readback back before it has painted the region (one flat
+        // colour): such a frame is taken again after two painted frames, then once more as part of the whole viewport,
+        // and if it stays empty it is flagged rather than read as a label without edges.
         const grab = async (crop, floor = 0) => {
           const rate = (playbackRate) => cdp.send('Animation.setPlaybackRate', { playbackRate })
           const clip = { x: crop.left, y: crop.top, width: crop.right - crop.left, height: crop.bottom - crop.top, scale: 1 }
           if (!Object.values(clip).every(Number.isFinite) || clip.width <= 0 || clip.height <= 0) throw new Error(`cannot capture the label of control ${crop.id}: crop ${JSON.stringify(clip)}`)
+          const whole = async () => {
+            await rate(0)
+            try {
+              const { data } = await cdp.send('Page.captureScreenshot', { format: 'png' })
+              const [sx, sy] = await page.evaluate(() => [scrollX, scrollY])
+              const img = cut(decodePng(Buffer.from(data, 'base64')), Math.round((crop.left - sx) * scale), Math.round((crop.top - sy) * scale), Math.round((crop.right - crop.left) * scale), Math.round((crop.bottom - crop.top) * scale))
+              return img && { png: encodePng(img), img, g: gradientEnergy(img), empty: false }
+            } catch { return null } finally { await rate(slow) }
+          }
           for (let attempt = 0; ; attempt++) {
             await rate(0)
             let frame
@@ -298,8 +341,9 @@ if (o.url || o.dir) {
               frame = { png, img, g: gradientEnergy(img), empty: false }
             } finally { await rate(slow) }
             if (frame.g >= floor) return frame
-            if (attempt >= 2) return { ...frame, empty: true }
-            await painted()
+            if (attempt < 2) { await painted(); continue }
+            const again = await whole()
+            return again && again.g >= floor ? again : { ...frame, empty: true }
           }
         }
 
@@ -351,30 +395,46 @@ if (o.url || o.dir) {
           // the same place, drawn the way text is drawn when nothing rides a layer. The frames are read against it.
           // Three frames are taken and the two that agree are the reference (one may have come back before it was
           // painted in full); when none agree, something animates behind the label and the sharpness is not judged.
-          const reference = async () => {
+          const reference = async (verb) => {
             await settle()
             await el(STILL, { id: control.id, rest: motionRest })
             await settle()
             await painted()
             const [a, b, c] = await take(3, floor)
+            const place = await el(WHERE, { id: control.id, crop })
             await el(UNSTILL)
             await settle()
             const pairs = [[a, b], [a, c], [b, c]].map(([x, y]) => ({ png: x.png, g: (x.g + y.g) / 2, drift: Math.abs(x.g - y.g) / Math.max((x.g + y.g) / 2, 1) })).sort((p, q) => p.drift - q.drift)
-            return { ...pairs[0], empty: a.empty && b.empty && c.empty }
+            const ref = { ...pairs[0], empty: a.empty && b.empty && c.empty }
+            if (o.verbose) console.log(`    ${row.name} while ${verb}: ${place.where}`)
+            // Nothing in the crop. If the label is verifiably still inside it, the capture is what failed (Chromium did
+            // not paint it): that is not evidence about the theme, so the state is not judged. A control that has left
+            // the viewport, or whose label has moved away, is. Either way a picture of the viewport is kept.
+            if (ref.empty) {
+              const dir = join(outDir, tag)
+              mkdirSync(dir, { recursive: true })
+              const shot = join(dir, `${row.name}-${verb}-viewport.png`)
+              writeFileSync(shot, Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png' })).data, 'base64'))
+              ref.gone = !place.inside
+              ref.why = place.inside ? `the capture came back empty while ${verb} although the label is in its crop, so the sharpness is not judged (${shot})` : `${place.where} (${shot})`
+            }
+            return ref
           }
-          const hoverRef = await reference()
+          const hoverRef = await reference('hovered')
           await page.mouse.down()
           await begin()
-          const pressRef = await reference()
+          const pressRef = await reference('pressed')
           await release()
           // Edge sharpness: the squared gradient energy of the label crop, as a share of the same state with nothing
           // moving. Where that state cannot be captured, the sharpness is not judged and the row says why.
           const read = (ref, groups, verb) => {
-            const all = groups.flatMap(([phase, frames]) => frames.map((f) => ({ png: f.png, phase, ratio: ref.g && !ref.empty && ref.drift <= 0.05 ? f.g / ref.g : null })))
+            const all = groups.flatMap(([phase, frames]) => frames.map((f) => ({ png: f.png, phase, empty: f.empty, ratio: ref.g && !ref.empty && ref.drift <= 0.05 && !f.empty ? f.g / ref.g : null })))
             const lowest = all.reduce((a, b) => (b.ratio !== null && (a.ratio === null || b.ratio < a.ratio) ? b : a))
-            if (ref.empty) return { ...lowest, gone: true, why: `the label leaves its crop while ${verb} (the control or the layout moved, or the label is hidden)` }
-            if (ref.drift > 0.05) return { ...lowest, why: `something animates behind the label while ${verb}, so its sharpness is not judged` }
-            return lowest
+            const blanks = all.filter((f) => f.empty).length
+            // A frame that came back empty is evidence only when they all did: then the label is in none of them.
+            if (ref.g && !ref.empty && ref.drift <= 0.05 && blanks === all.length) return { ...lowest, gone: true, why: `the label is in none of its frames while ${verb} (hidden, or moved out of the crop)` }
+            if (ref.empty || ref.drift > 0.05) return { ...lowest, gone: Boolean(ref.gone), why: ref.why ?? `something animates behind the label while ${verb}, so its sharpness is not judged` }
+            return { ...lowest, blanks }
           }
           const hover = read(hoverRef, [['hovering', hovering], ['hovered', hovered]], 'hovered'), press = read(pressRef, [['pressing', pressing], ['pressed', pressed]], 'pressed')
           const changes = (now) => now.flatMap((cur, i) => Object.keys(cur).filter((k) => k !== 'name' && cur[k] !== motionRest[i]?.[k]).map((k) => ({ k: k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), where: i ? `a parent's (${cur.name}) ` : '', from: motionRest[i]?.[k], to: cur[k] })))
@@ -385,7 +445,7 @@ if (o.url || o.dir) {
           const moves = (list, verb) => list.filter((c) => RULE.includes(c.k)).map((c) => `${c.where}${c.k} changes on ${verb} (${c.from} → ${c.to})`)
           const notes = (list, verb) => list.filter((c) => !RULE.includes(c.k)).map((c) => `${c.where}${c.k} changes on ${verb} (${c.from} → ${c.to})`)
           const hoverMoves = moves(hoverChanges, 'hover'), pressMoves = moves(pressChanges, 'press')
-          const remarks = [...notes(hoverChanges, 'hover'), ...notes(pressChanges, 'press'), ...[hover, press].flatMap((x) => (x.why && !x.gone ? [x.why] : []))]
+          const remarks = [...notes(hoverChanges, 'hover'), ...notes(pressChanges, 'press'), ...[hover, press].flatMap((x) => [...(x.why && !x.gone ? [x.why] : []), ...(x.blanks ? [`${x.blanks} frame(s) while ${x.phase} came back empty and were not judged`] : [])])]
           const soft = (x) => x.ratio === null || x.ratio >= min ? null : x.ratio < 0.05 ? `the label is gone from its frame while ${x.phase} (${pct(x.ratio)} of the state at rest: hidden, moved out of the crop, or not painted)` : `label sharpness drops to ${pct(x.ratio)} of the state at rest while ${x.phase}`
           const gone = [hover, press].filter((x) => x.gone).map((x) => x.why)
           const failed = hoverMoves.length + pressMoves.length + gone.length > 0 || Boolean(soft(hover)) || Boolean(soft(press))
