@@ -1,11 +1,21 @@
-/* Chonkpop (ThemeWright spec v1.2.0). Paper / Deep Purple. Pill controls, 3px black frames,
-   solid offset shadows, pink action, blurple selection. Hover and press read from the shadow:
-   nothing that holds text moves. */
+/* Chonkpop (ThemeWright spec v1.3.0). Paper / Deep Purple. Pill controls, 3px black frames,
+   solid offset shadows, pink action, blurple selection. A button is a key: hover sinks it halfway
+   into its shadow, press all the way; the shadow stays where it is. */
+/* The two faces are the theme. Without them titles fall back to whatever the system has (OFL, see fonts/OFL.txt). */
+@font-face { font-family: 'Bowlby One'; src: url('../fonts/bowlby-one.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Rubik'; src: url('../fonts/rubik.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
 :root[data-tw-theme='chonkpop'] {
   --cp-ink: 0 0% 0%;
   --cp-shadow: 0 0% 0%;
   --cp-blurple: 252 100% 65%;
   --cp-yellow: 45 99% 49%;
+  --cp-blurple-deep: 257 69% 50%; /* a held toggle */
+  --cp-lime: 80 82% 51%;
+  --cp-rose: 5 100% 87%;
+  --cp-well: 0 0% 85%;
+  --cp-lift: 4px; /* how tall a button stands */
+  --cp-half: 2px; /* how far hover sinks it */
+  --cp-spring: cubic-bezier(.34, 1.7, .5, 1);
   --th-bg: 0 0% 94%;
   --th-surface: 0 0% 100%;
   --th-surface-2: 0 0% 90%;
@@ -22,9 +32,11 @@
   --th-success: 95 75% 24%;
   --th-warning: 30 95% 34%;
   --th-ring: 252 100% 60%;
-  --th-chart-1: 321 100% 65%;
-  --th-chart-2: 252 100% 65%;
+  --th-chart-1: 252 100% 65%;
+  --th-chart-2: 321 100% 65%;
 
+  --th-pane-chrome: hsl(var(--th-bg)); /* top bar and sidebar are paper, like the page */
+  --th-field-shadow: inset 0 3px 0 hsl(var(--cp-well)); /* fields are pressed into the page */
   --th-card-border: 3px solid hsl(var(--cp-ink));
   --th-float-border: 3px solid hsl(var(--cp-ink));
   --th-field-border: 3px solid hsl(var(--cp-ink));
@@ -34,7 +46,7 @@
   --th-btn-shadow: 4px 4px 0 hsl(var(--cp-shadow));
   --th-btn-shadow-hover: 2px 2px 0 hsl(var(--cp-shadow));
   --th-btn-shadow-pressed: 0 0 0 hsl(var(--cp-shadow));
-  --th-press: none; /* the app's own 1px press is cancelled: the shadow goes instead, the button stays */
+  --th-press: none; /* the app's own 1px press is a transform: cancelled, see Buttons */
   --th-shadow-sm: 3px 3px 0 hsl(var(--cp-shadow));
   --th-shadow: 6px 6px 0 hsl(var(--cp-shadow));
   --th-shadow-lg: 8px 8px 0 hsl(var(--cp-shadow));
@@ -43,7 +55,7 @@
   --th-nav-active-border: 3px solid hsl(var(--cp-ink));
   --th-seg-bg: hsl(var(--th-surface));
   --th-seg-active-bg: hsl(var(--th-select-bg));
-  --th-seg-active-shadow: inset 0 0 0 3px hsl(var(--cp-ink));
+  --th-seg-active-shadow: none;
   --th-row-selected: hsl(var(--cp-blurple) / .18);
   --th-scrim: hsl(0 0% 10% / .5);
   --th-radius-sm: 12px;
@@ -62,6 +74,7 @@
   --cp-shadow: 252 100% 65%;
   --cp-blurple: 252 100% 70%;
   --cp-yellow: 45 99% 52%;
+  --cp-well: 259 40% 7%;
   --th-bg: 259 35% 11%;
   --th-surface: 262 30% 16%;
   --th-surface-2: 262 26% 22%;
@@ -76,59 +89,87 @@
   --th-success: 80 82% 55%;
   --th-warning: 45 99% 55%;
   --th-ring: 45 99% 55%;
-  --th-chart-1: 321 100% 68%;
-  --th-chart-2: 252 100% 70%;
+  --th-chart-1: 252 100% 70%;
+  --th-chart-2: 321 100% 68%;
   --th-row-selected: hsl(252 100% 70% / .22);
   --th-scrim: hsl(259 40% 4% / .7);
 }
 
 /* Type: poster face for titles and figures only; uppercase UI labels */
-:root[data-tw-theme='chonkpop'] h1 { text-transform: uppercase; font-size: 34px; line-height: .95; }
-:root[data-tw-theme='chonkpop'] .kpi .figure { line-height: 1; }
+:root[data-tw-theme='chonkpop'] h1 { text-transform: uppercase; font-size: 40px; line-height: .9; }
+@media (max-width: 640px) { :root[data-tw-theme='chonkpop'] h1 { font-size: 28px; } :root[data-tw-theme='chonkpop'] .kpi .figure { font-size: 16px; } }
+:root[data-tw-theme='chonkpop'][data-density='compact'] h1 { font-size: 16px; }
+:root[data-tw-theme='chonkpop'] .kpi .figure { line-height: 1; letter-spacing: 0; }
 :root[data-tw-theme='chonkpop'] h2 { font: 700 15px/1.3 var(--th-font-body); text-transform: uppercase; letter-spacing: .04em; }
 :root[data-tw-theme='chonkpop'] .btn, :root[data-tw-theme='chonkpop'] .seg-item, :root[data-tw-theme='chonkpop'] .badge { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 :root[data-tw-theme='chonkpop'] :focus-visible { outline-width: 3px; }
 
-/* Buttons: nothing travels. A transform puts the label on a compositor layer, where Chrome drops sub-pixel text
-   rendering and resamples it (soft for as long as the pointer stays). Hover shortens the shadow to 2px, press
-   removes it. The app's own motion is cancelled here: its 1px press (--th-press above), its transform and filter
-   transitions, and the brightness filter it lays on a hovered primary button. */
-:root[data-tw-theme='chonkpop'] .btn { transition: box-shadow 120ms ease-out, background-color var(--th-dur) var(--th-ease), color var(--th-dur) var(--th-ease), border-color var(--th-dur) var(--th-ease); }
-:root[data-tw-theme='chonkpop'] .btn-primary:hover:not(:disabled), :root[data-tw-theme='chonkpop'] .btn-secondary:hover:not(:disabled) { transform: none; filter: none; }
+/* Buttons are keys, as on sentry.io: the face sinks into a shadow that stays put. Only --cp-sink changes with the state.
+   The face moves by `top` / `left`, not by a transform: layout keeps the label on whole pixels and off a compositor
+   layer, so it stays sharp. The ::before keeps the pointer on the button after the face has moved from under it. */
+:root[data-tw-theme='chonkpop'] .btn {
+  --cp-sink: 0px; position: relative; top: var(--cp-sink); left: var(--cp-sink);
+  transition: top 300ms var(--cp-spring), left 300ms var(--cp-spring), box-shadow 300ms var(--cp-spring), background-color var(--th-dur) var(--th-ease), color var(--th-dur) var(--th-ease);
+}
+:root[data-tw-theme='chonkpop'] .btn:not(.btn-ghost) { box-shadow: calc(var(--cp-lift) - var(--cp-sink)) calc(var(--cp-lift) - var(--cp-sink)) 0 hsl(var(--cp-shadow)); }
+:root[data-tw-theme='chonkpop'] .btn:not(.btn-ghost, :disabled):hover { --cp-sink: var(--cp-half); }
+:root[data-tw-theme='chonkpop'] .btn:not(.btn-ghost, :disabled):active, :root[data-tw-theme='chonkpop'] .btn:not(.btn-ghost):is([aria-expanded='true'], [aria-pressed='true'], [aria-current='page']) { --cp-sink: var(--cp-lift); }
+:root[data-tw-theme='chonkpop'] .btn:not(.btn-ghost, :disabled):is(:hover, :active)::before { content: ''; position: absolute; inset: calc(-3px - var(--cp-sink)) -3px -3px calc(-3px - var(--cp-sink)); border-radius: inherit; }
+:root[data-tw-theme='chonkpop'] .btn-primary:hover:not(:disabled) { filter: none; }
 :root[data-tw-theme='chonkpop'] .btn:active:not(:disabled) { transform: none; }
+:root[data-tw-theme='chonkpop'][data-density='compact'] { --cp-lift: 3px; --cp-half: 1px; }
+:root[data-tw-theme='chonkpop'][data-density='compact'] :is(.field, .search input) { border-radius: 8px; }
 :root[data-tw-theme='chonkpop'] .btn-secondary { color: hsl(0 0% 10%); }
 :root[data-tw-theme='chonkpop'] .btn-secondary:hover { background: hsl(var(--cp-yellow)); }
-:root[data-tw-theme='chonkpop'] .btn-ghost:hover { background: hsl(var(--th-surface-2)); }
-/* A ghost button has no shadow to press into: a wash shows the press. Not on a toggle that shows as on (its label is
+/* A ghost button lies flat: no frame, no shadow, a wash. */
+:root[data-tw-theme='chonkpop'] .btn-ghost { border-color: transparent; }
+:root[data-tw-theme='chonkpop'] .btn-ghost:hover:not(:disabled) { background: hsl(var(--th-surface-2)); }
+/* Not on a toggle that shows as on (its label is
    white): a grey wash under white is 1.7:1. */
 :root[data-tw-theme='chonkpop'] .btn-ghost:active:not(:disabled, [aria-pressed='true'], [aria-selected='true']) { transform: none; background: hsl(var(--th-text) / .14); }
-:root[data-tw-theme='chonkpop'] .btn:disabled { border-style: dashed; opacity: .55; }
-:root[data-tw-theme='chonkpop'] .field { border-radius: 12px; }
+:root[data-tw-theme='chonkpop'] .btn:disabled { --cp-sink: var(--cp-lift); opacity: .6; } /* a disabled key is already down */
+:root[data-tw-theme='chonkpop'] .field, :root[data-tw-theme='chonkpop'] .search input { border-radius: 12px; }
 
 /* Calm data: one frame, rules, blurple selected row */
 :root[data-tw-theme='chonkpop'] .card { box-shadow: var(--th-shadow); }
 :root[data-tw-theme='chonkpop'] table.data th { border-bottom: 3px solid hsl(var(--cp-ink)); color: hsl(var(--th-text)); text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; font-weight: 700; }
-:root[data-tw-theme='chonkpop'] .kpi:first-child { background: hsl(var(--th-accent)); color: hsl(0 0% 10%); box-shadow: var(--th-shadow-lg); }
+/* The lead figure sits on sentry.io's deep purple. Not pink: pink is the one action. */
+:root[data-tw-theme='chonkpop'] .kpi:first-child { background: hsl(259 35% 11%); color: hsl(0 0% 100%); box-shadow: var(--th-shadow-lg); }
+:root[data-tw-theme='chonkpop'].dark .kpi:first-child { background: hsl(264 53% 22%); }
 :root[data-tw-theme='chonkpop'] .kpi:first-child h2, :root[data-tw-theme='chonkpop'] .kpi:first-child .delta { color: inherit; }
 :root[data-tw-theme='chonkpop'] .state.empty { border-style: dashed; box-shadow: none; }
-:root[data-tw-theme='chonkpop'] .state.error { box-shadow: 6px 6px 0 hsl(var(--th-danger)); }
-:root[data-tw-theme='chonkpop'] .badge { border: 2px solid currentColor; background: hsl(var(--th-surface)); border-radius: 999px; height: 22px; font-size: 11px; }
+:root[data-tw-theme='chonkpop'] .state.error { border-color: hsl(var(--th-danger)); box-shadow: 6px 6px 0 hsl(var(--th-danger)); }
+:root[data-tw-theme='chonkpop'] .badge { border: 2px solid hsl(0 0% 0%); color: hsl(0 0% 10%); background: hsl(0 0% 90%); height: 24px; font-size: 11px; }
+:root[data-tw-theme='chonkpop'] .badge.paid { background: hsl(var(--cp-lime)); }
+:root[data-tw-theme='chonkpop'] .badge.due { background: hsl(var(--cp-yellow)); }
+:root[data-tw-theme='chonkpop'] .badge.overdue { background: hsl(var(--cp-rose)); }
+/* Pages are a selection, so blurple; pink stays with the action. */
+:root[data-tw-theme='chonkpop'] .pager-buttons { gap: 10px; }
+:root[data-tw-theme='chonkpop'] .page-actions, :root[data-tw-theme='chonkpop'] .form-actions, :root[data-tw-theme='chonkpop'] .dialog-actions { gap: 14px; }
+:root[data-tw-theme='chonkpop'] .pager-buttons .btn { background: hsl(var(--th-surface)); color: hsl(var(--th-text)); }
+:root[data-tw-theme='chonkpop'] .pager-buttons .btn[aria-current='page'] { background: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)); }
 
-/* Segments, tabs, switch: pills. A segment or toggle that is on is blurple with a white label: a segment gets an inner
-   frame (it has no border), a button keeps its own. Held down it keeps the blurple fill under the white label, so the
-   contrast holds (4.5:1 or better in light and dark), and its frame fades. It never moves. */
+/* Segments, tabs, switch: pills. What is on is blurple with a white label, and darkens while held: white keeps 4.5:1. */
 :root[data-tw-theme='chonkpop'] .seg { padding: 3px; gap: 2px; border: 3px solid hsl(var(--cp-ink)); border-radius: 999px; }
 :root[data-tw-theme='chonkpop'] .seg-item { border-radius: 999px; height: 30px; }
 :root[data-tw-theme='chonkpop'] .seg-item[aria-selected='true'], :root[data-tw-theme='chonkpop'] .seg-item[aria-pressed='true'] { color: hsl(var(--th-select-text)); }
 :root[data-tw-theme='chonkpop'] .btn:is([aria-pressed='true'], [aria-selected='true']) { background-color: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)); }
-:root[data-tw-theme='chonkpop'] :is(.btn, .seg-item):is([aria-pressed='true'], [aria-selected='true']):active:not(:disabled) { transform: none; background-color: hsl(var(--th-select-bg) / .96); border-color: hsl(var(--cp-ink) / .35); box-shadow: none; }
+:root[data-tw-theme='chonkpop'] :is(.btn, .seg-item):is([aria-pressed='true'], [aria-selected='true']):active:not(:disabled) { transform: none; background-color: hsl(var(--cp-blurple-deep)); }
 :root[data-tw-theme='chonkpop'] .tabs { border-bottom: 3px solid hsl(var(--cp-ink)); }
 :root[data-tw-theme='chonkpop'] .tab[aria-selected='true'] { border-bottom-width: 4px; border-bottom-color: hsl(var(--cp-blurple)); }
 :root[data-tw-theme='chonkpop'] .switch-track { border: 3px solid hsl(var(--cp-ink)); width: 44px; height: 26px; }
-/* The spring survives on the knob (it carries no text) and on how dialogs and menus open. */
-:root[data-tw-theme='chonkpop'] .switch-track::after { border: 2px solid hsl(var(--cp-ink)); box-shadow: none; top: 1px; left: 1px; transition: translate 300ms cubic-bezier(.34, 1.7, .5, 1); }
-:root[data-tw-theme='chonkpop'] .switch input:checked + .switch-track { border-color: hsl(var(--cp-ink)); }
-:root[data-tw-theme='chonkpop'] .choice input, :root[data-tw-theme='chonkpop'] .check input, :root[data-tw-theme='chonkpop'] td input[type=checkbox] { accent-color: hsl(var(--cp-blurple)); }
+/* The knob is a raised key in a sunken track, and says its state with a mark: cross for off, tick for on. */
+:root[data-tw-theme='chonkpop'] .switch-track { background: hsl(var(--th-surface-2)); box-shadow: inset 0 3px 0 hsl(var(--cp-well)); }
+:root[data-tw-theme='chonkpop'] .switch-track::after { width: 26px; height: 26px; top: -3px; left: -3px; border: 3px solid hsl(var(--cp-ink)); background: hsl(0 0% 100%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23555' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: none; transition: translate 300ms var(--cp-spring); }
+:root[data-tw-theme='chonkpop'] .switch input:checked + .switch-track { background: hsl(var(--th-select-bg)); border-color: hsl(var(--cp-ink)); box-shadow: inset 0 3px 0 hsl(var(--cp-blurple-deep)); }
+:root[data-tw-theme='chonkpop'] .switch input:checked + .switch-track::after { translate: 18px 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23724eff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.3 6 11.7 13 4.3'/%3E%3C/svg%3E"); }
+/* Checkbox and radio: 20px, framed, sunken; on = blurple with a white mark. */
+:root[data-tw-theme='chonkpop'] :is(.choice, .check, td) input:is([type='checkbox'], [type='radio']) { appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: 3px solid hsl(var(--cp-ink)); border-radius: 6px; background: hsl(var(--th-surface)) center / 14px no-repeat; box-shadow: inset 0 2px 0 hsl(var(--cp-well)); cursor: pointer; }
+:root[data-tw-theme='chonkpop'] :is(.choice, .check, td) input[type='radio'] { border-radius: 50%; }
+:root[data-tw-theme='chonkpop'] :is(.choice, .check, td) input:is(:checked, :indeterminate) { background-color: hsl(var(--th-select-bg)); box-shadow: none; }
+:root[data-tw-theme='chonkpop'] :is(.choice, .check, td) input[type='checkbox']:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.3 6 11.7 13 4.3'/%3E%3C/svg%3E"); }
+:root[data-tw-theme='chonkpop'] :is(.choice, .check, td) input[type='checkbox']:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8h9'/%3E%3C/svg%3E"); }
+:root[data-tw-theme='chonkpop'] :is(.choice, .check, td) input[type='radio']:checked { background-image: radial-gradient(circle, hsl(0 0% 100%) 3.5px, transparent 4px); background-size: auto; }
 
 /* Pink is a fill, never text on paper: text uses of the accent go to ink with a blurple underline */
 :root[data-tw-theme='chonkpop'] .chart-data summary { color: hsl(var(--th-text)); text-decoration: underline 2px hsl(var(--cp-blurple)); text-underline-offset: .2em; }
@@ -136,20 +177,34 @@
 :root[data-tw-theme='chonkpop'] .swatch { border: 2px solid hsl(var(--cp-ink)); }
 
 /* Chrome */
+:root[data-tw-theme='chonkpop'] .chart-data summary:hover { color: hsl(var(--th-select-text)); background: hsl(var(--th-select-bg)); }
 :root[data-tw-theme='chonkpop'] .topbar { border-bottom-width: 3px; }
 :root[data-tw-theme='chonkpop'] .sidebar { border-right-width: 3px; }
 :root[data-tw-theme='chonkpop'] .nav a[aria-current='page'] { border-radius: 999px; }
 :root[data-tw-theme='chonkpop'] .brand-mark { box-shadow: 3px 3px 0 hsl(var(--cp-shadow)); border-radius: 999px; }
-:root[data-tw-theme='chonkpop'] .toast { box-shadow: 6px 6px 0 hsl(var(--th-success)); }
+:root[data-tw-theme='chonkpop'] .toast { align-items: center; border-radius: 16px; box-shadow: 6px 6px 0 hsl(var(--th-success)); }
+/* The status sits in a filled, framed tile, never in a stripe. */
+:root[data-tw-theme='chonkpop'] .toast .t-icon { width: 34px; height: 34px; padding: 5px; border: 3px solid hsl(0 0% 0%); border-radius: 12px; background: hsl(var(--cp-lime)); color: hsl(0 0% 0%); stroke-width: 3; }
+/* --th-radius is a pill, for buttons. Boxes that hold more than one line take a box radius. */
+:root[data-tw-theme='chonkpop'] :is(.menu, .tooltip) { border-radius: 12px; box-shadow: var(--th-shadow); }
+:root[data-tw-theme='chonkpop'] .tooltip { box-shadow: 4px 4px 0 hsl(var(--cp-shadow)); }
+:root[data-tw-theme='chonkpop'] .table-wrap { border-radius: 0; }
+:root[data-tw-theme='chonkpop'] table.data .hit { vertical-align: middle; }
+:root[data-tw-theme='chonkpop'] .menu button { border-radius: 8px; }
+:root[data-tw-theme='chonkpop'] .menu button:is(:hover, :focus-visible) { background: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)) !important; }
+:root[data-tw-theme='chonkpop'] .dialog h2 { font: 400 24px/1 var(--th-font-display); letter-spacing: 0; }
 :root[data-tw-theme='chonkpop'] .field:hover { border-color: hsl(var(--cp-ink)); }
-:root[data-tw-theme='chonkpop'] dialog[open], :root[data-tw-theme='chonkpop'] .menu:not([hidden]) { animation: cp-spring-in 300ms cubic-bezier(.34, 1.7, .5, 1); }
+:root[data-tw-theme='chonkpop'] dialog[open], :root[data-tw-theme='chonkpop'] .menu:not([hidden]) { animation: cp-spring-in 300ms var(--cp-spring); }
 @keyframes cp-spring-in { from { scale: .96; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-tw-theme='chonkpop'] { --th-dur: 0ms; }
-  /* Hover and press still read from the shadow, instantly; nothing travels. */
+  /* The key still goes down, at once and without the overshoot. */
   :root[data-tw-theme='chonkpop'] .btn { transition: none; }
   :root[data-tw-theme='chonkpop'] .switch-track::after { transition: none; }
   :root[data-tw-theme='chonkpop'] dialog[open], :root[data-tw-theme='chonkpop'] .menu:not([hidden]) { animation: none; }
 }
-@media (forced-colors: active) { :root[data-tw-theme='chonkpop'] * { box-shadow: none !important; } }
+@media (forced-colors: active) { :root[data-tw-theme='chonkpop'] * { box-shadow: none !important; }
+  :root[data-tw-theme='chonkpop'] .btn { top: 0; left: 0; }
+  :root[data-tw-theme='chonkpop'] :is(.choice, .check, td) input:is([type='checkbox'], [type='radio']) { appearance: auto; }
+}

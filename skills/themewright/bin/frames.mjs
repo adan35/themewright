@@ -213,7 +213,7 @@ const GEOMETRY = ({ id, pad }) => {
   const crop = { left: Math.max(label.left - pad, inside.left, 0), top: Math.max(label.top - pad, inside.top, 0), right: Math.min(label.right + pad, inside.right, innerWidth), bottom: Math.min(label.bottom + pad, inside.bottom, innerHeight) }
   if (crop.right - crop.left < 6 || crop.bottom - crop.top < 6) return { skip: 'label too small to measure' }
   // The pointer works in viewport coordinates; a screenshot clip is taken from the top of the document.
-  return { cx, cy, crop: { left: crop.left + scrollX, top: crop.top + scrollY, right: crop.right + scrollX, bottom: crop.bottom + scrollY }, text: label.text.slice(0, 40), rest: box.left < 40 && box.top < 40 ? { x: innerWidth - 2, y: innerHeight - 2 } : { x: 1, y: 1 } }
+  return { cx, cy, crop: { left: crop.left + scrollX, top: crop.top + scrollY, right: crop.right + scrollX, bottom: crop.bottom + scrollY, labelLeft: label.left + scrollX, labelTop: label.top + scrollY }, text: label.text.slice(0, 40), rest: box.left < 40 && box.top < 40 ? { x: innerWidth - 2, y: innerHeight - 2 } : { x: 1, y: 1 } }
 }
 
 // What could carry the label onto a layer of its own, on the control and on each ancestor above it, as drawn now.
@@ -319,8 +319,17 @@ if (o.url || o.dir) {
         // Now and then, at 150%, Chromium hands a clipped readback back before it has painted the region (one flat
         // colour): such a frame is taken again after two painted frames, then once more as part of the whole viewport,
         // and if it stays empty it is flagged rather than read as a label without edges.
-        const grab = async (crop, floor = 0) => {
+        // A button that sinks a few pixels by layout takes its label with it: the crop follows (up to 8px, in whole
+        // device pixels), or the button's own frame would slide into it and be read as a change in sharpness.
+        const grab = async (atRest, floor = 0) => {
           const rate = (playbackRate) => cdp.send('Animation.setPlaybackRate', { playbackRate })
+          await rate(0)
+          const [dx, dy] = await el(({ id, labelLeft, labelTop }) => {
+            const l = window.__twLabel(document.querySelector(`[data-tw-frame="${id}"]`))
+            const d = l ? [l.left + scrollX - labelLeft, l.top + scrollY - labelTop] : [0, 0]
+            return d.some((v) => Math.abs(v) > 8) ? [0, 0] : d.map((v) => Math.round(v * devicePixelRatio) / devicePixelRatio)
+          }, atRest)
+          const crop = { ...atRest, left: atRest.left + dx, right: atRest.right + dx, top: atRest.top + dy, bottom: atRest.bottom + dy }
           const clip = { x: crop.left, y: crop.top, width: crop.right - crop.left, height: crop.bottom - crop.top, scale: 1 }
           if (!Object.values(clip).every(Number.isFinite) || clip.width <= 0 || clip.height <= 0) throw new Error(`cannot capture the label of control ${crop.id}: crop ${JSON.stringify(clip)}`)
           const whole = async () => {
@@ -347,6 +356,17 @@ if (o.url || o.dir) {
           }
         }
 
+        // Newer Chromium (seen on 159) drops :hover and :active when a screenshot is taken, so every frame after the
+        // first would show the control at rest and any theme would pass. The state is pinned while it is measured.
+        await cdp.send('DOM.enable')
+        await cdp.send('CSS.enable')
+        const pin = async (id, ...forcedPseudoClasses) => {
+          const { root } = await cdp.send('DOM.getDocument', { depth: 0 })
+          const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: `[data-tw-frame="${id}"]` })
+          await cdp.send('CSS.forcePseudoState', { nodeId, forcedPseudoClasses })
+        }
+        const holds = (id, state) => el(([i, s]) => document.querySelector(`[data-tw-frame="${i}"]`).matches(s), [id, state])
+
         const measure = async (control, state) => {
           await page.evaluate((i) => document.querySelector(`[data-tw-frame="${i}"]`).scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }), control.id)
           await settle()
@@ -361,6 +381,7 @@ if (o.url || o.dir) {
           const burst = async (floor) => { const frames = []; const t0 = Date.now(); do frames.push(await grab(crop, floor)); while (frames.length < maxFrames && Date.now() - t0 < 900); return frames }
           // Let go without a click: one that reaches the page would submit, open or delete something.
           const release = async () => {
+            await pin(control.id)
             await page.evaluate(() => { window.__twSwallow = (e) => { e.preventDefault(); e.stopImmediatePropagation() }; window.addEventListener('click', window.__twSwallow, true) })
             await page.mouse.up()
             await page.evaluate(() => window.removeEventListener('click', window.__twSwallow, true))
@@ -378,18 +399,25 @@ if (o.url || o.dir) {
           // Pass 1, the frames, in the order a pointer makes the states: hover, then press. Nothing is forced here, so
           // the label is drawn as it would be for a user (which layer Chrome keeps it on depends on that history).
           await page.mouse.move(geo.cx, geo.cy)
+          await pin(control.id, 'hover')
           await begin()
           const hovering = await burst(floor)
           await settle()
           const hovered = await take(2, floor)
           const motionHover = await el(SNAPSHOT, control.id)
+          const heldHover = await holds(control.id, ':hover')
           await page.mouse.down()
+          await pin(control.id, 'hover', 'active')
           await begin()
           const pressing = await burst(floor)
           await settle()
           const pressed = await take(2, floor)
           const motionPress = await el(SNAPSHOT, control.id)
+          const heldPress = await holds(control.id, ':hover:active')
           await release()
+          if (!heldHover || !heldPress) throw new Error(`${where}: ${control.name} lost its ${heldHover ? 'pressed' : 'hovered'} state while it was captured, so nothing was measured`)
+          await page.mouse.move(geo.cx, geo.cy)
+          await pin(control.id, 'hover')
           // Pass 2, the references: each state again, settled, with nothing moving. On the control and its ancestors
           // every layer property is put back to its rest value, so this is the same label, in the same colours and in
           // the same place, drawn the way text is drawn when nothing rides a layer. The frames are read against it.
@@ -422,6 +450,7 @@ if (o.url || o.dir) {
           }
           const hoverRef = await reference('hovered')
           await page.mouse.down()
+          await pin(control.id, 'hover', 'active')
           await begin()
           const pressRef = await reference('pressed')
           await release()

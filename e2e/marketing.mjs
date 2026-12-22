@@ -91,6 +91,16 @@ await test('reduced motion: nothing follows, leans or zaps', async () => {
   await ctx.close()
 })
 
+await test('copy: a second click does not leave the button reading "Copied"', async () => {
+  const { ctx, p } = await open()
+  await p.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async () => {} } }))
+  await p.click('[data-copy]'); await p.click('[data-copy]')
+  assert.equal(await p.textContent('[data-copy]'), 'Copied')
+  await p.waitForTimeout(1900)
+  assert.equal(await p.textContent('[data-copy]'), 'Copy')
+  await ctx.close()
+})
+
 await browser.close()
 console.log(failed ? `\n${failed} check(s) failed` : '\nAll lively checks passed')
 process.exit(failed ? 1 : 0)

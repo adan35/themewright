@@ -7,8 +7,8 @@ import { movingRules, rules, selectorsOf } from '../skills/themewright/lib/motio
 
 // A control moved by a transform lands on a compositor layer, where Chrome gives up sub-pixel text rendering and
 // resamples the label: on a 100%-scaled screen every label in a Chonkpop button went soft for as long as the pointer
-// stayed on it (reported on a till in a production point-of-sale app). So nothing that holds text may move,
-// and what cancels the app's own motion must stay. Ported from the test that guards the fix there. This reads the
+// stayed on it (reported on a till in a production point-of-sale app). So nothing that holds text may move
+// by a transform, and what cancels the app's own motion must stay. Ported from the test that guards the fix there. This reads the
 // stylesheets as text; the live counterpart is bin/frames.mjs (headed Chrome, real hover and press).
 
 const THEMES = fileURLToPath(new URL('../fixture/themes/', import.meta.url))
@@ -42,27 +42,16 @@ test("every theme stylesheet cancels the app's own motion on buttons", () => {
   }
 })
 
-test("chonkpop: hover and press leave every button where it is", () => {
+test('chonkpop: a button sinks into its shadow by layout, never by a transform', () => {
   const all = chonkpop()
-  // The app's rule is `.btn:active { transform: var(--th-press) }`: every :active rule on a button says none.
-  const pressing = all.filter((rule) => rule.selector.includes('.btn') && rule.selector.includes(':active'))
-  assert.ok(pressing.length, 'no :active rule for buttons')
-  for (const rule of pressing) assert.equal(value(rule, 'transform'), 'none', where(rule))
-  for (const rule of all.filter((rule) => rule.selector.includes('.btn-primary') && rule.selector.includes(':hover'))) assert.equal(value(rule, 'transform'), 'none', where(rule))
-  // The app lists transform and filter in the button's transition. The theme sets that transition itself, without them.
-  const transitions = all.filter((rule) => rule.selector.endsWith(' .btn') && Object.keys(rule.declarations).some((p) => p.startsWith('transition')))
-  assert.ok(transitions.length, 'the theme must set the transition of .btn itself')
-  const listed = transitions.flatMap((rule) => Object.entries(rule.declarations).filter(([p]) => p.startsWith('transition')).map(([, v]) => v))
-  assert.doesNotMatch(listed.join(' '), /\b(transform|translate|rotate|scale|filter|all)\b/)
-})
-
-test('chonkpop: the spring is kept only where no text rides it', () => {
-  // The overshooting curve belongs to the switch knob and to how dialogs and menus open, nowhere else.
-  const spring = chonkpop().filter((rule) => Object.values(rule.declarations).some((v) => /cubic-bezier\(\.34,\s*1\.7/.test(v)))
-  assert.ok(spring.length >= 2, 'the knob and the overlays should still spring')
-  for (const rule of spring) {
-    for (const selector of selectorsOf(rule.selector)) assert.match(selector, /\.switch-track::after$|\bdialog\[open\]$|\.menu:not\(\[hidden\]\)$/, where(rule))
-  }
+  const sinks = (state) => all.filter((rule) => rule.selector.includes('.btn') && rule.selector.includes(state) && value(rule, '--cp-sink')).map((rule) => value(rule, '--cp-sink'))
+  assert.deepEqual(sinks(':hover'), ['var(--cp-half)'], 'hover goes halfway')
+  assert.deepEqual(sinks(':active'), ['var(--cp-lift)'], 'press goes all the way')
+  const btn = all.find((rule) => rule.selector.endsWith(' .btn') && value(rule, '--cp-sink') !== undefined)
+  assert.equal(value(btn, 'top'), 'var(--cp-sink)')
+  assert.equal(value(btn, 'left'), 'var(--cp-sink)')
+  assert.doesNotMatch(value(btn, 'transition'), /\b(transform|translate|rotate|scale|filter|all)\b/)
+  for (const rule of all.filter((rule) => rule.selector.includes('.btn') && rule.selector.includes(':active'))) assert.ok([undefined, 'none'].includes(value(rule, 'transform')), where(rule))
 })
 
 test('chonkpop: a toggle that is on stays readable while it is hovered and held down', () => {
@@ -81,11 +70,10 @@ test('chonkpop: a toggle that is on stays readable while it is hovered and held 
   assert.ok(pressing.length, 'no press rule for toggles that are on')
   for (const rule of pressing) {
     assert.equal(value(rule, 'transform'), 'none', where(rule))
-    assert.match(value(rule, 'background-color') ?? '', /--th-select-bg/, `${where(rule)} must keep the blurple fill`)
+    assert.equal(value(rule, 'background-color'), 'hsl(var(--cp-blurple-deep))', where(rule))
   }
 
-  // And that fill, at the alpha it keeps while held, still carries the white label at 4.5:1 in light and dark.
-  const alpha = Number(/\/\s*(\.\d+)\)/.exec(pressing.map((rule) => value(rule, 'background-color')).find((v) => /--th-select-bg/.test(v)))[1])
+  // And that fill still carries the white label at 4.5:1 in light and dark.
   const LIGHT = ":root[data-tw-theme='chonkpop']"
   const DARK = ":root[data-tw-theme='chonkpop'].dark"
   const block = (selector) => all.find((rule) => rule.selector === selector).declarations
@@ -104,16 +92,11 @@ test('chonkpop: a toggle that is on stays readable while it is hovered and held 
   }
   const lum = ([r, g, b]) => [r, g, b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
   const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05)
-  // Worst case is what sits behind the toggle: the segment group (surface) and, for a ghost button, the canvas.
   for (const [appearance, selector] of [['light', LIGHT], ['dark', DARK]]) {
     const declarations = block(selector)
-    const fill = rgb(token(declarations, '--th-select-bg'))
-    const text = rgb(token(declarations, '--th-select-text'))
-    for (const behind of ['--th-surface', '--th-bg']) {
-      const base = rgb(token(declarations, behind))
-      const held = fill.map((v, i) => v * alpha + base[i] * (1 - alpha))
-      const contrast = ratio(text, held)
-      assert.ok(contrast >= 4.5, `${appearance}: white on the held toggle over ${behind} is ${contrast.toFixed(2)}:1`)
+    for (const fill of ['--th-select-bg', '--cp-blurple-deep']) {
+      const contrast = ratio(rgb(token(declarations, '--th-select-text')), rgb(token(declarations, fill)))
+      assert.ok(contrast >= 4.5, `${appearance}: white on ${fill} is ${contrast.toFixed(2)}:1`)
     }
   }
 })

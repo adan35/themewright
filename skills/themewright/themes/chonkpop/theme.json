@@ -2,16 +2,16 @@
   "contract": 1,
   "id": "chonkpop",
   "name": "Chonkpop",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "aliases": ["chonk-pop", "chonk", "pop-brutalism", "playful-brutalism", "sentry-style", "bouncy-brutalism"],
-  "intent": "Loud, playful and springy: neo-brutalist frames and hard shadows, but with pill controls, hot-pink actions, blurple highlights, chunky poster headings, shadows that shorten under the pointer, and an overshooting spring kept for the switch knob and for how dialogs and menus open. Studied from the sentry.io marketing site (Dec 2026); it reproduces the feel, never the brand.",
+  "intent": "Loud, playful and springy: neo-brutalist frames and hard shadows, but with pill buttons that sink into their shadow like keys, hot-pink actions, blurple highlights, chunky poster headings and an overshooting spring. Studied from sentry.io and the source of Sentry's component library (Dec 2026); it reproduces the feel, never the brand.",
   "characteristics": [
     "Grey paper canvas (#EFEFEF) with true-black 3-4px frames and solid black offset shadows",
     "Hot pink for the one primary action, blurple for selection, links and focus, yellow as the second action",
     "Pill-shaped buttons and chips; cards 16px radius; fields 12px",
     "Chunky poster display face in UPPERCASE for page titles and big numbers, rounded geometric sans for text",
-    "Hover and press read from the shadow alone: it shortens to 2px, then goes; nothing that holds text moves",
-    "Spring with overshoot (cubic-bezier(.34,1.7,.5,1)) only on the switch knob and on how dialogs and menus open"
+    "Buttons are keys: hover sinks the face halfway into its shadow, press all the way, and the shadow stays put; fields are pressed into the page",
+    "Spring with overshoot (cubic-bezier(.34,1.7,.5,1)) on the button face, the switch knob and how dialogs and menus open"
   ],
   "tokens": {
     "palette": "Paper 0 0% 94% canvas, ink 0 0% 10% text, black 0 0% 0% frames and shadows, pink 321 100% 65% primary, blurple 252 100% 65% selection/links/focus, yellow 45 99% 49% second action, lime 80 82% 51% success fill; semantic red 352 78% 44%, green 95 75% 24%, amber 30 95% 34%. Dark: deep purple 259 35% 11% canvas, violet 262 30% 16% surface, lilac-white 260 25% 90% frames, blurple shadows.",
@@ -30,21 +30,21 @@
     "elevation": "Solid offset shadows 3px (small controls), 4px (buttons), 6px (cards), 8px (dialogs, menus); x = y, no blur, always bottom-right"
   },
   "components": {
-    "buttons": "Pill. Primary = pink fill, ink label, 3px black frame, 4px shadow; secondary = yellow fill; tertiary = surface fill; ghost = no frame, grey wash on hover. Hover shortens the shadow to 2px, press removes it; the button never moves.",
-    "inputs": "Surface fill, 3px black frame, 12px radius, no shadow at rest; focus adds a 3px blurple outline outside the frame; errors swap frame to danger plus icon and message.",
+    "buttons": "Pill. Primary = pink fill, ink label, 3px black frame, 4px shadow; secondary = yellow fill; tertiary = surface fill; ghost = no frame, no shadow, grey wash on hover. Hover sinks the face 2px, press 4px, by top/left with the shadow shortening by the same amount; open, on and disabled buttons stay down.",
+    "inputs": "Surface fill, 3px black frame, 12px radius, a 3px inset shadow along the top edge (sunken); focus adds a 3px blurple outline outside the frame; errors swap frame to danger plus icon and message.",
     "tables": "One framed card around the scroller, 1px rules, UPPERCASE 11px 700 headings on surface-2 with a 3px black bottom rule; selected row = blurple tint with a check; hover = light grey wash.",
-    "charts": "Flat fills with 2px black outlines: pink first series, blurple second, yellow third; black axis; tooltip = small framed card with 4px shadow.",
+    "charts": "Flat fills with 2px black outlines: blurple first series, pink second, then yellow, lime, orange; black axis; tooltip = small framed card with 4px shadow.",
     "overlays": "Dialogs: 24px radius, 3px frame, 8px shadow, scrim ink at 50%, open with a spring scale from .96. Menus: 12px radius, 3px frame, 6px shadow, items turn blurple with white text on hover.",
     "navigation": "Sidebar on canvas; active item = blurple pill with white text and 3px black frame; top bar on canvas with a 3px black bottom rule; tabs = pill segment group, active segment blurple."
   },
   "states": {
-    "hover": "Shadow of buttons and clickable cards shortens to 2px (120ms ease-out) and nothing moves; flat items get a grey-200 wash; links fill blurple with white text",
-    "pressed": "Shadow is gone and the control stays exactly where it was; ghost buttons take a darker wash instead",
+    "hover": "Buttons and clickable cards sink halfway into their shadow (300ms spring); flat items get a grey-200 wash; links fill blurple with white text",
+    "pressed": "The face sits fully down with no shadow left; ghost buttons take a darker wash instead",
     "focus": "3px blurple outline at 2px offset outside the black frame (yellow in dark), never removed",
     "selected": "Blurple fill + white text on nav and segments, blurple tint + check on rows; never colour alone",
-    "disabled": "Dashed frame at 50% ink, no shadow, muted text, cursor not-allowed",
+    "disabled": "Already down: no shadow, 60% opacity, solid frame, cursor not-allowed",
     "error": "Danger frame, danger icon and message under the field",
-    "combined": "Every combination of selected, hover and pressed keeps 4.5:1: a toggle that is on stays blurple under its white label while hovered and held down (it lightens to 96% and its frame fades); the ghost press wash skips it"
+    "combined": "Every combination of selected, hover and pressed keeps 4.5:1: a toggle that is on stays blurple under its white label and darkens while held; the ghost press wash skips it"
   },
   "appearance": {
     "strategy": "Style is independent of light/dark: [data-tw-theme=chonkpop] sets the style, the app's dark class picks Paper or Deep Purple.",
@@ -52,8 +52,8 @@
     "dark": "Deep purple canvas, lilac-white frames, blurple offset shadows so depth still reads; pink primary keeps ink label; focus ring turns yellow"
   },
   "motion": {
-    "default": "Colours change in 150ms ease and shadows in 120ms ease-out; the spring cubic-bezier(.34,1.7,.5,1) at 300ms is used only by the switch knob and for how menus and dialogs open (scale .96 to 1); no control moves on hover, press or focus",
-    "reduced": "No translate or scale: the knob and overlays appear in place; hover and press still change the shadow, instantly"
+    "default": "The spring cubic-bezier(.34,1.7,.5,1) at 300ms drives the button face (top/left and box-shadow together), the switch knob, and how menus and dialogs open (scale .96 to 1); colours change in 150ms ease",
+    "reduced": "No springs: buttons still go down, instantly; the knob and overlays appear in place"
   },
   "accessibility": {
     "contrast": "Ink on paper 15:1; ink on pink 7:1; ink on yellow 10:1; white on blurple 4.9:1; pink and blurple are never used as text colour on paper",
@@ -62,30 +62,34 @@
   },
   "performance": [
     "No blur, filters, gradients or infinite animation loops in the app theme",
-    "Shadows are single hard box-shadows; hover and press animate box-shadow and colour only, nothing that holds text transforms"
+    "Shadows are single hard box-shadows; the press animates top, left and box-shadow of one button, never a transform, so its label stays off a compositor layer"
   ],
   "antiPatterns": [
     "Pink or blurple used as text colour on paper (fails contrast)",
     "More than one pink button per view",
     "Shadows inside tables, on badges or on helper text",
-    "Moving a control that holds text on hover, press or focus (transform, filter or opacity): Chrome drops sub-pixel text rendering and the label blurs, worst at 100% screen scaling",
+    "Moving a button with transform, filter or opacity: the label can land on a compositor layer and blur. Move it with top/left",
     "Bouncy motion on data that updates often (table rows, counters)",
     "Display face in body copy, table cells or form labels",
-    "Using Sentry's name, logo, mascots, illustrations or copy"
+    "Using Sentry's name, logo, mascots, illustrations or copy",
+    "A press that only removes the shadow: the face has to go down into it",
+    "Pink on stat cards, switches or the current page: pink is the action, blurple is the selection",
+    "Naming the fonts without loading them: titles fall back to Impact or Arial"
   ],
   "acceptance": [
     "Exactly one pink primary action is identifiable within one second on every screen",
     "All shadows point bottom-right, solid, using only the defined offsets",
-    "Hover and press read from the shadow alone while transform stays none on the control",
+    "Hover sinks a button 2px and press 4px while its shadow stays where it is, and transform stays none",
     "Tables read calmly: one frame, 1px rules, blurple selected row with a check",
     "Focus visible on every control in light and dark",
-    "Dark appearance keeps frames and blurple shadows readable on deep purple"
+    "Dark appearance keeps frames and blurple shadows readable on deep purple",
+    "Bowlby One and Rubik are loaded, not only named"
   ],
   "evals": [
     "Dashboard at 1440px: one pink action, blurple selection, calm table, chunky page title",
     "Form at 360px: full-width fields, 44px targets, error under the field",
     "Dialog in dark: frame and blurple shadow visible against deep purple",
-    "Toggle that is on, hovered and held down, in light and dark: blurple stays under a white label at 4.5:1 or better, nothing moves"
+    "Toggle that is on, hovered and held down, in light and dark: blurple stays under a white label at 4.5:1 or better"
   ],
   "references": ["marketing/README.md", "marketing/tokens.css", "marketing/lively.js", "marketing/starter.html", "marketing/motion.md", "marketing/components.md", "marketing/typography-icons.md"],
   "spec": "spec.md"

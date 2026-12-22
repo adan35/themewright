@@ -21,6 +21,7 @@
   @keyframes fill { to { fill: var(--c-pink); } }
   .logo:hover svg { animation: bonk .5s var(--ease-zap); }
   @keyframes bonk { 40% { scale: .88 1.1; rotate: -6deg; } }
+  header .cta { margin-left: auto; }
   .hero { display: grid; grid-template-columns: 1fr minmax(14rem, 22rem); gap: 2rem; align-items: start; }
   .hero p { font: 500 1.125rem/1.4 var(--font-sans); margin: 0 0 1.5rem; }
   .cta-row { display: flex; flex-wrap: wrap; gap: 1rem; }
@@ -141,11 +142,11 @@
   <section class="wrap fx-timeline">
     <h2 class="h2-chonk fx fx-drop-in" style="margin-bottom:3rem">Two lines to install</h2>
     <div class="code-head"><button type="button" data-copy="#install-code">Copy</button></div>
-    <div class="codeblock"><pre class="codeblock__face"><code id="install-code" style="background:none;padding:0;font-weight:500"><span class="tok-k">import</span> { init } <span class="tok-k">from</span> <span class="tok-s">"glitchy"</span>;
+    <div class="codeblock"><pre class="codeblock__face" tabindex="0" aria-label="Install code"><code id="install-code" style="background:none;padding:0;font-weight:500"><span class="tok-k">import</span> { init } <span class="tok-k">from</span> <span class="tok-s">"glitchy"</span>;
 <span class="tok-f">init</span>({ dsn: <span class="tok-s">"https://key@glitchy.dev/1"</span>, sampleRate: <span class="tok-n">1.0</span> }); <span class="tok-c">// done</span></code></pre></div>
   </section>
 
-  <section class="dark">
+  <section class="dark on-dark">
     <div class="wrap fx-timeline">
       <h2 class="h2-chonk fx fx-fade-up">Bugs hate<br><span>this one trick</span></h2>
       <div class="cta-row" style="margin-top:2.5rem">

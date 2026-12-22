@@ -224,23 +224,32 @@
 
   // ---- chart (SVG, keyboard-focusable bars with tooltip)
   var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], a = [182, 154, 201, 176, 248, 312, 129], b = [160, 171, 188, 150, 230, 280, 141]
-  var W = 560, H = 240, pad = { l: 40, r: 8, t: 8, b: 28 }, max = 350
-  var x = function (i) { return pad.l + i * ((W - pad.l - pad.r) / days.length) }, bw = (W - pad.l - pad.r) / days.length
-  var y = function (v) { return pad.t + (H - pad.t - pad.b) * (1 - v / max) }
-  var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="false"><g class="grid">'
-  ;[0, 100, 200, 300].forEach(function (v) { svg += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' })
-  svg += '</g><g class="axis">'
-  ;[0, 100, 200, 300].forEach(function (v) { svg += '<text x="' + (pad.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + 'k</text>' })
-  days.forEach(function (d, i) { svg += '<text x="' + (x(i) + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + d + '</text>' })
-  svg += '</g>'
-  days.forEach(function (d, i) {
-    var w = bw * 0.32
-    svg += '<rect class="bar2" x="' + (x(i) + bw * 0.16) + '" y="' + y(b[i]) + '" width="' + w + '" height="' + (y(0) - y(b[i])) + '" rx="3" data-tip="' + d + ' last week: ' + b[i] + ',000.00"/>'
-    svg += '<rect class="bar1" x="' + (x(i) + bw * 0.52) + '" y="' + y(a[i]) + '" width="' + w + '" height="' + (y(0) - y(a[i])) + '" rx="3" data-tip="' + d + ' this week: ' + a[i] + ',000.00"/>'
-  })
-  svg += '</svg>'
+  var W, H, bw, pad = { l: 40, r: 8, t: 8, b: 28 }, max = 350
   var chart = $('#chart'), tip = $('#chart-tip')
-  chart.innerHTML = svg
+  var x = function (i) { return pad.l + i * bw }
+  var y = function (v) { return pad.t + (H - pad.t - pad.b) * (1 - v / max) }
+  // Drawn at the size it is shown at: a stretched viewBox squashes the axis labels.
+  function draw() {
+    W = chart.clientWidth; H = chart.clientHeight; bw = (W - pad.l - pad.r) / days.length
+    if (bw <= 0) return
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="false"><g class="grid">'
+    ;[0, 100, 200, 300].forEach(function (v) { svg += '<line x1="' + pad.l + '" x2="' + (W - pad.r) + '" y1="' + y(v) + '" y2="' + y(v) + '"/>' })
+    svg += '</g><g class="axis">'
+    ;[0, 100, 200, 300].forEach(function (v) { svg += '<text x="' + (pad.l - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + 'k</text>' })
+    days.forEach(function (d, i) { svg += '<text x="' + (x(i) + bw / 2) + '" y="' + (H - 8) + '" text-anchor="middle">' + d + '</text>' })
+    svg += '</g>'
+    days.forEach(function (d, i) {
+      var w = bw * 0.32
+      svg += '<rect class="bar2" x="' + (x(i) + bw * 0.16) + '" y="' + y(b[i]) + '" width="' + w + '" height="' + (y(0) - y(b[i])) + '" rx="3" data-tip="' + d + ' last week: ' + b[i] + ',000.00"/>'
+      svg += '<rect class="bar1" x="' + (x(i) + bw * 0.52) + '" y="' + y(a[i]) + '" width="' + w + '" height="' + (y(0) - y(a[i])) + '" rx="3" data-tip="' + d + ' this week: ' + a[i] + ',000.00"/>'
+    })
+    svg += '</svg>'
+    chart.innerHTML = svg
+    $$('rect', chart).forEach(function (el) {
+      el.addEventListener('mouseenter', function () { showTip(el) })
+      el.addEventListener('mouseleave', function () { tip.hidden = true })
+    })
+  }
   $('#chart-rows').innerHTML = days.map(function (d, i) { return '<tr><td>' + d + '</td><td class="num">' + a[i] + ',000.00</td><td class="num">' + b[i] + ',000.00</td></tr>' }).join('')
   function showTip(el) {
     var r = el.getBoundingClientRect(), c = chart.parentElement.getBoundingClientRect()
@@ -250,8 +259,5 @@
     tip.style.top = (r.top - c.top - tip.offsetHeight - 8) + 'px'
   }
   chart.parentElement.style.position = 'relative'
-  $$('rect', chart).forEach(function (el) {
-    el.addEventListener('mouseenter', function () { showTip(el) })
-    el.addEventListener('mouseleave', function () { tip.hidden = true })
-  })
+  new ResizeObserver(draw).observe(chart)
 })()

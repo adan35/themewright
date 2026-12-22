@@ -195,29 +195,42 @@ await test('Liquid Metal: sculpture hidden in forced colors and at phone width',
   await c2.close()
 })
 
-// A transform on a pressed button puts its label on a compositor layer, where Chrome gives up sub-pixel text rendering:
-// both themes now show the press in the shadow alone. (bin/frames.mjs measures the blur itself, in a headed browser.)
-await test('Neubrutalism and Chonkpop: press removes the shadow and the button stays exactly where it was, in normal and reduced motion', async () => {
-  const flat = (shadow) => shadow === 'none' || / 0px 0px 0px 0px$/.test(shadow)
-  for (const theme of ['neubrutalism', 'chonkpop']) for (const reducedMotion of ['no-preference', 'reduce']) {
+// Neither theme moves a label by a transform (it can blur: bin/frames.mjs measures it). Neubrutalism's button stays and
+// loses its shadow; Chonkpop's goes down into a shadow that stays where it is, as on sentry.io.
+await test('Neubrutalism and Chonkpop: hover and press, in normal and reduced motion', async () => {
+  const read = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return { x: r.x, y: r.y, shadow: parseFloat(s.boxShadow.match(/(-?[\d.]+)px/)?.[1] ?? 0), transform: s.transform, hover: el.matches(':hover') } }
+  for (const [theme, half, full] of [['neubrutalism', 0, 0], ['chonkpop', 2, 4]]) for (const reducedMotion of ['no-preference', 'reduce']) {
     // An init script is serialised into the page: it cannot see `theme` here, so the name goes into its source.
     const { ctx, p } = await page({ reducedMotion }, { content: `localStorage.setItem('themewright.theme', '${theme}')` })
     await p.goto(url, { waitUntil: 'networkidle' })
-    const b = await p.$('#open-drawer')
-    const rest = await b.evaluate((el) => ({ ...el.getBoundingClientRect().toJSON(), shadow: getComputedStyle(el).boxShadow }))
-    assert.ok(!flat(rest.shadow), `${theme}: the button casts a shadow at rest`)
-    await p.mouse.move(rest.x + rest.width / 2, rest.y + rest.height / 2)
+    const b = await p.$('#open-drawer'), box = await b.boundingBox(), where = `${theme} (${reducedMotion})`
+    const rest = await b.evaluate(read)
+    assert.ok(rest.shadow > 0, `${where}: a shadow at rest`)
+    // One pixel inside the top edge: the face moves out from under the pointer there, and hover must hold.
+    await p.mouse.move(box.x + box.width / 2, box.y + 1)
+    await p.waitForTimeout(400)
+    const hovered = await b.evaluate(read)
     await p.mouse.down()
-    await p.waitForTimeout(150)
-    const pressed = await b.evaluate((el) => ({ ...el.getBoundingClientRect().toJSON(), shadow: getComputedStyle(el).boxShadow, transform: getComputedStyle(el).transform }))
+    await p.waitForTimeout(400)
+    const pressed = await b.evaluate(read)
     await p.mouse.up()
-    const where = `${theme} (${reducedMotion})`
-    assert.equal(pressed.transform, 'none', `${where}: the button moves while pressed`)
-    assert.ok(flat(pressed.shadow), `${where}: the shadow should be gone while pressed, saw "${pressed.shadow}"`)
-    assert.equal(Math.round(pressed.x), Math.round(rest.x), `${where}: the button moves sideways`)
-    assert.equal(Math.round(pressed.y), Math.round(rest.y), `${where}: the button moves down`)
+    for (const [state, s, sink] of [['hovered', hovered, half], ['pressed', pressed, full]]) {
+      assert.equal(s.transform, 'none', `${where}, ${state}: moved by a transform`)
+      assert.ok(s.hover, `${where}, ${state}: the pointer lost the button`)
+      assert.deepEqual([s.x - rest.x, s.y - rest.y], [sink, sink], `${where}, ${state}`)
+      if (sink) assert.equal(s.shadow + sink, rest.shadow, `${where}, ${state}: the shadow must stay where it is`)
+    }
+    assert.equal(pressed.shadow, 0, `${where}: no shadow is left while pressed`)
     await ctx.close()
   }
+})
+
+await test('Chonkpop: its fonts are loaded, not only named', async () => {
+  const { ctx, p } = await page({}, () => localStorage.setItem('themewright.theme', 'chonkpop'))
+  await p.goto(url, { waitUntil: 'networkidle' })
+  const loaded = await p.evaluate(() => document.fonts.ready.then(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')).sort()))
+  assert.deepEqual(loaded, ['Bowlby One', 'Rubik'])
+  await ctx.close()
 })
 
 // The pressed toggle the review caught: Chonkpop laid its grey press wash under the white label of a toggle that was on (1.7:1).

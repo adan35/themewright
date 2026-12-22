@@ -39,4 +39,4 @@ Container: `max-width: 90rem; padding-inline: clamp(1rem, 4vw, 3rem)`. Section s
 Original, maximalist, cartoon: thick black outlines (3–4px), flat fills from the accent palette, small halftone/"stippled dot" textures, isometric pixel-ish platforms, playful creatures and devices. Characters may overlap text and break container edges. Never reuse Sentry's bug mascots or scenes — commission/draw your own.
 
 ## Dark section rules
-bg `--c-deep-purple`, text white, borders stay black only if on a lighter card; on dark bg use white 3px borders and white offset shadows (`.5rem .5rem 0 #fff`) or blurple.
+bg `--c-deep-purple`, text white, borders stay black only if on a lighter card; on dark bg use white 3px borders and white offset shadows (`.5rem .5rem 0 #fff`) or blurple. Put `.on-dark` on the section: it turns the shadow of every `.cta` and `.press-shadow` inside it white.

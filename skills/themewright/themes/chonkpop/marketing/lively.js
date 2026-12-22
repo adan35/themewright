@@ -169,6 +169,7 @@
   function copy() {
     for (const btn of $$('[data-copy]')) {
       btn.addEventListener('click', async () => {
+        if (btn.dataset.copied) return // a second click would save "Copied" as the label for good
         const src = document.querySelector(btn.dataset.copy)
         try { await navigator.clipboard.writeText(src?.innerText ?? '') } catch { return }
         btn.dataset.copied = 'true'
