@@ -2,7 +2,7 @@
   "contract": 1,
   "id": "neubrutalism",
   "name": "Neubrutalism",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "aliases": ["neo-brutalism", "neobrutalism", "neu-brutalism", "brutalist", "brutal"],
   "intent": "Confident, honest and tactile: opaque fills, hard ink outlines and crisp offset shadows that make every control feel like a physical object, while dense data stays quiet and readable.",
   "characteristics": [
@@ -29,7 +29,7 @@
     "elevation": "Offset shadows 2px (small controls), 3px (buttons, cards), 6px (dialogs, menus, focal tiles); x = y, no blur"
   },
   "components": {
-    "buttons": "Primary = accent fill + ink frame + 3px shadow; secondary = surface fill + ink frame; ghost = no frame until hover. Press moves the button into its shadow.",
+    "buttons": "Primary = accent fill + ink frame + 3px shadow; secondary = surface fill + ink frame; ghost = no frame until hover. Press removes the shadow; the button stays exactly where it was.",
     "inputs": "Surface fill, 2px ink frame, no shadow at rest; focus adds the accent ring outside the frame; errors swap frame to danger plus an icon and message.",
     "tables": "One ink frame around the table, quiet 1px row rules, yellow selected rows with a check, no per-row shadows, sticky header with a 2px bottom rule.",
     "charts": "Flat fills with 2px ink outline on bars, no gradients, ink axis, legend chips framed like badges, tooltip = small framed card with 3px shadow.",
@@ -38,11 +38,12 @@
   },
   "states": {
     "hover": "Surface tint (warm 45 70% 88%) or shadow grows 1px; never colour-only change on primary",
-    "pressed": "translate(shadow, shadow) and shadow 0 within 80ms",
+    "pressed": "Shadow 0 within 80ms; transform stays none on the button, only ghost buttons take a wash",
     "focus": "2px accent outline at 2px offset, outside the ink frame, never removed",
     "selected": "Acid-yellow fill + ink text + an icon or check; not colour alone",
     "disabled": "Dashed or 50% ink frame, no shadow, muted text, cursor not-allowed",
-    "error": "Danger frame, danger icon and message text below the field"
+    "error": "Danger frame, danger icon and message text below the field",
+    "combined": "Every combination of selected, hover and pressed keeps 4.5:1: yellow with ink text stays yellow with ink text under the pointer and held down; only the shadow changes"
   },
   "appearance": {
     "strategy": "Theme style is independent of light/dark: [data-tw-theme=neubrutalism] sets the style, the app's own dark class picks Paper or Ink.",
@@ -50,8 +51,8 @@
     "dark": "Ink canvas; frames turn bone (42 20% 80%), shadows become a darker well (40 6% 3%) plus a 1px bone frame so depth still reads; accent lightens to keep 4.5:1"
   },
   "motion": {
-    "default": "Short mechanical presses (80-120ms, ease-out), no floating or bouncing",
-    "reduced": "No translate on press; state change is instant"
+    "default": "Short mechanical state changes (80-120ms, ease-out) in shadow and colour; nothing that holds text moves on hover, press or focus; no floating or bouncing",
+    "reduced": "Nothing translates; shadow and colour state changes are instant"
   },
   "accessibility": {
     "contrast": "Body text >= 7:1 on paper, accent text and button labels >= 4.5:1, ink frames >= 3:1 against canvas",
@@ -67,7 +68,8 @@
     "Mixed shadow directions or blurred shadows",
     "Rainbow of accents; more than one accent competing for action",
     "Thick coloured side stripes on toasts or cards as the only signal",
-    "Rotated or wobbly elements in operational screens"
+    "Rotated or wobbly elements in operational screens",
+    "Sliding a control that holds text on press or hover (it used to travel into its shadow): the label blurs, worst at 100% screen scaling"
   ],
   "acceptance": [
     "All shadows point the same direction and use only the defined offsets",

@@ -187,8 +187,7 @@ main:focus { outline: none; }
 .grid-2 > .card { display: flex; flex-direction: column; }
 .grid-2 > .card > form { flex: 1; align-content: start; grid-template-rows: none; }
 .grid-2 > .card .form-actions { margin-top: auto; }
-.grid-2 > .card > .chart { flex: 1; display: flex; min-height: 240px; }
-.grid-2 > .card > .chart svg { flex: 1; height: auto; }
+.grid-2 > .card > .chart { flex: 1; }
 
 /* ---------------------------------------------------------------- buttons */
 .btn {
@@ -255,8 +254,8 @@ select.field { appearance: none; padding-right: 36px; background-image: linear-g
 .swatch { width: 10px; height: 10px; border-radius: 3px; }
 .swatch.s1 { background: hsl(var(--th-chart-1)); }
 .swatch.s2 { background: hsl(var(--th-chart-2)); }
-.chart { position: relative; }
-.chart svg { width: 100%; height: 240px; display: block; overflow: visible; }
+.chart { position: relative; min-height: 240px; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .chart .grid line { stroke: hsl(var(--th-rule)); stroke-width: 1; }
 .chart .axis text { fill: hsl(var(--th-muted)); font-size: 12px; font-family: var(--th-font-body); stroke: none; }
 .chart .bar1 { fill: hsl(var(--th-chart-1)); stroke: none; }

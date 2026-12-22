@@ -26,4 +26,4 @@ The rest of ThemeWright bundles **no** third-party code or skill content. It onl
 | axe-core (Deque) | devDependency for verification only | MPL-2.0 |
 | Playwright (Microsoft) | devDependency for verification only | Apache-2.0 |
 
-Font names (Inter, Archivo, Manrope, Nunito Sans, Charter) appear only as CSS font-family preferences with system fallbacks; no font files are shipped.
+Font names (Inter, Archivo, Manrope, Nunito Sans, Charter) appear only as CSS font-family preferences with system fallbacks; no font files are shipped with the skill. The fixture app, which is not part of the plugin's themes, self-hosts Latin subsets of Bowlby One and Rubik (SIL Open Font License 1.1, texts in `fixture/fonts/OFL.txt`).

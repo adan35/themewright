@@ -30,6 +30,7 @@
   --th-btn-secondary-border: 1px solid hsl(255 40% 70% / .55);
   --th-btn-shadow: 0 1px 2px hsl(255 50% 30% / .12), 0 6px 18px hsl(255 70% 55% / .18);
   --th-btn-shadow-hover: 0 2px 4px hsl(255 50% 30% / .14), 0 10px 26px hsl(255 70% 55% / .26);
+  --th-press: none; /* the app's own 1px press would move the label: the shadow goes instead */
   --th-shadow: 0 1px 2px hsl(255 40% 30% / .05), 0 10px 30px hsl(255 50% 45% / .08);
   --th-shadow-lg: 0 20px 50px hsl(255 50% 30% / .2);
   --th-nav-active-bg: hsl(255 80% 96%);
@@ -105,6 +106,8 @@
 :root[data-tw-theme='aurora'].dark .kpi:first-child .figure { background: linear-gradient(120deg, hsl(258 100% 82%), hsl(175 70% 66%)); -webkit-background-clip: text; background-clip: text; }
 :root[data-tw-theme='aurora'] .brand-mark { background: var(--th-btn-primary-bg); }
 :root[data-tw-theme='aurora'] .pager-buttons .btn[aria-current='page'] { border: 0; }
+/* The app brightens a hovered primary button with a filter. A filter drops sub-pixel text rendering, so hover is the shadow alone. */
+:root[data-tw-theme='aurora'] .btn-primary:hover:not(:disabled) { filter: none; }
 @media (forced-colors: active) {
   :root[data-tw-theme='aurora'] body::before { display: none; }
   :root[data-tw-theme='aurora'] .kpi:first-child .figure { color: CanvasText; background: none; }

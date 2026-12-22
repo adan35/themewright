@@ -1,12 +1,12 @@
-# Chonkpop — implementation spec (v1.1.0)
+# Chonkpop — implementation spec (v1.3.0)
 
 Load this when implementing or improving Chonkpop. `theme.json` is the summary; this file is the build sheet.
-Values were measured from the computed CSS of sentry.io (Dec 2026). Copy the feel, never the brand: no Sentry name, logo, mascots, illustrations, copy, or their proprietary WonkyChonk font.
+Look and colours were measured from the computed CSS of sentry.io (Dec 2026). How controls behave (which states sink, what is flat, series order) was checked against the source of Sentry's own component library, `static/packages/scraps` in getsentry/sentry (Dec 2026). Copy the feel, never the brand: no Sentry name, logo, mascots, illustrations, copy, or their proprietary WonkyChonk font.
 
 ## Design intent
-Neubrutalism's honest frames and hard shadows, made playful. Controls are fat pills that physically sink into their shadow and spring back. One hot-pink action per screen, blurple for "this is selected / this is where you are", yellow for the second action. Chunky poster type is a seasoning for titles and big numbers, never for data.
+Neubrutalism's honest frames and hard shadows, made playful. Buttons are keys: fat pills that sink halfway into their hard shadow under the pointer and all the way when pressed, while the shadow stays where it is. One hot-pink action per screen, blurple for "this is selected / this is where you are", yellow for the second action. Chunky poster type is a seasoning for titles and big numbers, never for data.
 
-How it differs from Neubrutalism: pill controls instead of 6px boxes, 3px frames instead of 2px, bigger shadows (4/6/8px), pink + blurple instead of blue + yellow, spring motion with overshoot instead of short mechanical presses, poster display face instead of a heavy grotesque.
+How it differs from Neubrutalism: pill controls instead of 6px boxes, 3px frames instead of 2px, bigger shadows (4/6/8px), pink + blurple instead of blue + yellow, a spring with overshoot instead of short mechanical transitions, poster display face instead of a heavy grotesque, and buttons that travel into their shadow (Neubrutalism's stay put).
 
 ## Tokens (ThemeWright vocabulary, HSL triplets)
 | Token | Light (Paper) | Dark (Deep Purple) |
@@ -36,38 +36,55 @@ Geometry: frame 3px, radii 999px (buttons, chips, segments), 12px (fields), 16px
 Never nest a shadowed card inside a shadowed card; nested regions use `--th-surface-2` and a 1px rule.
 
 ## Typography
-Load: `Bowlby One` (display), `Rubik` 400/500/700/900 (UI), `IBM Plex Mono` 500 (IDs, code). All free.
-- Page title: display face, UPPERCASE, 40/36 desktop → 28/26 phone, `letter-spacing: 0`.
+Load: `Bowlby One` (display), `Rubik` 400/500/700/900 (UI), `IBM Plex Mono` 500 (IDs, code). All free (OFL). Naming them in `font-family` loads nothing: self-host the files (`@fontsource/bowlby-one`, `@fontsource-variable/rubik`) with `@font-face`, or link Google Fonts. Then check it: `[...document.fonts].some((f) => f.family.includes('Bowlby One') && f.status === 'loaded')`. Titles in Impact or Arial mean the font is missing.
+- Page title: display face, UPPERCASE, 40/36 desktop → 28/25 phone, `letter-spacing: 0`.
 - KPI numbers: display face, tabular.
 - Card title: Rubik 700 18/24 UPPERCASE.
 - Body: Rubik 16/24 comfortable, 14/20 compact.
 - Buttons, tabs, table headings, badges: Rubik 700 UPPERCASE, 0.05em tracking.
 
 ## Components
-- **Button**: pill, height 40 (36 compact, 44 touch), padding 0 18px, 3px black frame, 4px shadow. Primary pink, secondary yellow, tertiary white. Hover `translate(2px,2px)` + shadow 2px; active `translate(4px,4px)` + shadow 0; both on the spring. Icon-only = round.
-- **Input / select / date**: 3px frame, 12px radius, no shadow; focus = blurple outline 3px at 2px offset; error = danger frame + icon + message (`aria-describedby`).
-- **Checkbox / radio**: 20px, 3px frame; checked = blurple fill + white check. **Switch**: framed pill track; on = pink track; knob springs across.
-- **Tabs / filters**: one pill segment group with a 3px frame; active segment blurple, white text.
-- **Table**: framed card; heading row `--th-surface-2`, 11px 700 UPPERCASE, 3px black bottom rule; rows 1px `--th-rule`; hover grey wash; selected row blurple 18% tint + check (no side stripe); numbers right-aligned tabular.
-- **Chart**: pink / blurple / yellow fills with 2px black outlines, black axis, 1px rule gridlines.
+- **Button**: pill, height 40 (36 compact, 44 touch), padding 0 18px, 3px black frame, 4px shadow. Primary pink, secondary yellow, tertiary white (page numbers are tertiary). Hover: the face sinks 2px and 2px of shadow is left. Active: it sinks 4px, no shadow left. Open (`aria-expanded`), on (`aria-pressed`) and current buttons stay down. Disabled: already down, 60% opacity, same solid frame. Ghost buttons have no frame and no shadow: hover is the grey wash, press a darker one. Icon-only = round. Recipe under Motion.
+- **Input / select / date**: 3px frame, 12px radius, 3px inset shadow along the top edge (a field is pressed into the page, a button stands on it); focus = blurple outline 3px at 2px offset; error = danger frame + icon + message (`aria-describedby`).
+- **Checkbox / radio**: 20px, 3px frame, sunken; checked = blurple fill + white mark; indeterminate = white dash. **Switch**: sunken framed pill track; on = blurple track (it is a selection, not the action); the knob is a raised key that springs across and carries a cross when off, a tick when on.
+- **Tabs / filters**: one pill segment group with a 3px frame; active segment blurple, white text, no frame of its own. A toggle that is on (bold on, a pinned filter) looks the same. Held down it darkens to `257 69% 50%`, which keeps white above 4.5:1. Never lay the ghost press wash under a white label (grey under white is 1.7:1).
+- **Table**: framed card; heading row `--th-surface-2`, 11px 700 UPPERCASE, 3px black bottom rule; rows 1px `--th-rule`; hover grey wash; selected row blurple 18% tint + check (no side stripe); numbers right-aligned tabular. Pages: the current one is blurple and down, the rest white.
+- **Lead figure**: at most one stat card on deep purple (`259 35% 11%`; dark appearance `264 53% 22%`) with white text. Never pink: pink belongs to the action.
+- **Chart**: fills in the order blurple, pink, yellow, lime, orange, with 2px black outlines, black axis, 1px rule gridlines.
 - **Dialog**: scrim ink 50%; 24px radius; 8px shadow; title in display face; enters with scale .96 → 1 on the spring.
-- **Menu**: 12px radius, 6px shadow, items blurple + white on hover.
-- **Toast**: framed card with a 6px shadow in the status colour plus an icon; no side stripe.
-- **Badge / chip**: pill, 2px frame, no shadow, 12px 700 UPPERCASE.
+- **Menu**: 12px radius, 6px shadow, items blurple + white on hover. Menus, tooltips, toasts and table wrappers take a box radius: a pill radius cuts their corners off.
+- **Toast**: framed card with a 6px shadow in the status colour and the icon in a filled, framed tile; no side stripe.
+- **Badge / chip**: pill, 2px black frame, ink label, no shadow, 12px 700 UPPERCASE, filled by status: lime good, yellow waiting, rose (`5 100% 87%`) bad, grey neutral.
 - **Links**: ink text, 2px blurple underline; hover fills blurple, text white.
 - **Empty state**: dashed frame, short cheeky sentence, one pink action. **Error**: danger-framed card with retry.
 
 ## Compact
-Frames stay 3px on things you act on, but filter rows and table wrappers drop their shadow; row 28px, 13px text; button shadow 3px, press travel 3px; no display face inside the data area.
+Frames stay 3px on things you act on, but filter rows and table wrappers drop their shadow; row 28px, 13px text; button shadow 3px (sinks 1px hovered, 3px pressed); no display face inside the data area.
 
 ## Appearance
 `[data-tw-theme="chonkpop"]` sets style; `.dark` picks Deep Purple. Black frames and shadows vanish on deep purple, so frames turn lilac-white and shadows turn blurple; the focus ring turns yellow so it never matches the shadow.
 
 ## Motion
-Spring `cubic-bezier(.34,1.7,.5,1)` 300ms on transforms; colours 150ms ease. Dialogs/menus spring from scale .96. `prefers-reduced-motion: reduce` → no transforms, instant states.
+One spring, `cubic-bezier(.34,1.7,.5,1)` 300ms, for what moves: the button face, the switch knob, and the entrance of dialogs and menus (scale .96 → 1, opacity 0 → 1). Colours change in 150ms ease.
+
+The key press. The shadow must look nailed to the page, so position and shadow change together from one number:
+```css
+.btn { --sink: 0px; position: relative; top: var(--sink); left: var(--sink);
+  box-shadow: calc(4px - var(--sink)) calc(4px - var(--sink)) 0 #000;
+  transition: top .3s var(--spring), left .3s var(--spring), box-shadow .3s var(--spring); }
+.btn:hover { --sink: 2px } .btn:active, .btn[aria-expanded='true'], .btn:disabled { --sink: 4px }
+/* the pointer stays on the button after the face has moved from under it, or hover flickers at the top-left edge */
+.btn:hover::before { content: ''; position: absolute; inset: calc(-3px - var(--sink)) -3px -3px calc(-3px - var(--sink)); }
+```
+Move the face with `top` / `left`, not with `transform`, `filter` or `opacity`: those can put the label on a compositor layer, where Chrome may drop sub-pixel text rendering and the label reads as blur (reported on a 100%-scaled Windows till). Layout keeps it sharp, and one button is cheap to lay out. A button the app itself positions (`position: absolute` or `sticky`) keeps its place: give it `--sink: 0px` in every state and let the shadow alone show the press. Cancel the app's own press scale, hover lift and brightness filter under this theme.
+
+`prefers-reduced-motion: reduce` → no springs, no knob travel, no entrance; the button still goes down, instantly.
 
 ## Accessibility & fallbacks
 Pink and blurple are fills, never text on paper. Forced colors: drop shadows, frames → `CanvasText`, focus → `Highlight`. Focus is an outline, not a box-shadow.
+Every combination of selected, hover and pressed keeps 4.5:1. Check the ones people miss: a toggle that is on while it is hovered and while it is held down, in light and dark.
 
 ## Marketing pages
 For landing pages built in this style (hero, logo marquee, scroll-driven reveals, logo animation), use the kit in `marketing/`: `tokens.css` (tokens + press buttons + scroll fx), `lively.js` (mouse-follow, hover zap/peek, scroll-inertia wobble, sliding nav pill, header fold, drag-glide, copy), `starter.html`, and notes on motion, components, type and icons.
+
+Field lessons. v1.1 moved buttons with a transform, and labels in a point-of-sale app went soft under the pointer. v1.2 answered by not moving them at all, which lost the one gesture sentry.io is known for. v1.3 has both: the press is back, by layout. Also from the field: the grey ghost press wash under the white label of a toggle that was on read 1.7:1, so toggles that are on skip it. Check with `test/chonkpop.test.mjs`, `bin/frames.mjs` (headed Chrome) and `npm run e2e`. Shared patterns: `references/app-patterns.md`.

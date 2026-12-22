@@ -23,6 +23,7 @@ All screenshots come from the bundled fixture app, rendered by `npm run e2e`.
 | `skills/themewright/bin/themewright.mjs` | The deterministic half. It resolves scope, validates themes, scaffolds new themes, stores preferences and checkpoints, and wires everything idempotently. |
 | `skills/themewright/themes/<id>/` | Versioned theme specs (`theme.json` plus `spec.md`), loaded on demand. |
 | `skills/themewright/bin/verify.mjs` | Playwright harness. It runs every theme × light/dark × 360–1920 px and checks overflow, contrast (worst case over translucent and gradient layers), target size, keyboard focus, reduced motion and axe-core. |
+| `skills/themewright/bin/frames.mjs` | The check `verify.mjs` cannot make: it hovers and presses every labelled control in a **headed** Chromium at 100%, 125% and 150% scaling and fails when a label's edge sharpness drops below 85% of rest (each frame is read against the same state with nothing moving), or when a transform, a filter or an opacity appears on the control or a parent on hover or press. Headless does not reproduce the blur. It also scans stylesheets statically for rules that move something that may hold text. |
 | `.claude-plugin/` and `commands/` | Plugin wrapper that adds a `/themewright` command. |
 
 Scope never comes from keyword guessing. `TW plan` parses the request clause by clause, handling aliases, negation, comparisons and subsets. Then a resolver applies these rules:
@@ -83,6 +84,7 @@ TW run start "<request>" | TW resume
 TW integrate --html index.html --themes glass,aurora --manifest public/themes.json --initial none
 TW integrations                              # which optional design skills are on disk
 node skills/themewright/bin/verify.mjs --url http://localhost:5173 --themes glass,aurora
+node skills/themewright/bin/frames.mjs --url http://localhost:5173 --themes chonkpop --css src/styles/chonkpop.css   # headed: label sharpness on hover and press
 ```
 
 ## Adding or improving a theme
@@ -138,12 +140,14 @@ Copy `skills/sheet-view/dist/` into your app, or ask for it: `/sheet-view on the
 npm test            # unit tests + scope evaluations (node:test, no deps)
 npm run validate    # theme registry
 npm i && npx playwright install chromium && npm run e2e   # fixture app: functional + visual/a11y
+npm run e2e:frames   # fixture app, headed browser: label sharpness on hover and press at 100/125/150% (opens a window)
 npm run e2e:sheet   # sheet view: functional + a11y
 ```
 
 ## Troubleshooting
 
 - **`verify.mjs needs Playwright`**: run `npm i -D playwright && npx playwright install chromium` in the app, or run it from this repo.
+- **`frames.mjs` did not run**: it needs a headed browser and a display, because headless does not reproduce the blur. On a machine without one, report the label-sharpness check as not run.
 - **The plan looks wrong**: run `TW plan "<request>" --json`, then write the intent yourself and run `TW resolve --intent file.json`.
 - **A theme does not show at first paint**: check that the `themewright:boot` block sits in `<head>` before your CSS. Run `TW integrate` again; it is idempotent.
 - **A validation error on a project theme**: run `TW validate .themewright/themes/<id>`. It lists every problem.

@@ -105,4 +105,6 @@
 :root[data-tw-theme='soft-ui'] .state.empty { border: 1px dashed hsl(var(--th-border)); box-shadow: none; }
 :root[data-tw-theme='soft-ui'] .brand-mark { box-shadow: var(--sf-raise-sm); }
 :root[data-tw-theme='soft-ui'] .topbar, :root[data-tw-theme='soft-ui'] .sidebar { border-color: transparent; }
+/* The app brightens a hovered primary button with a filter. A filter drops sub-pixel text rendering, so hover is the shadow alone. */
+:root[data-tw-theme='soft-ui'] .btn-primary:hover:not(:disabled) { filter: none; }
 @media (forced-colors: active) { :root[data-tw-theme='soft-ui'] * { box-shadow: none !important; } }
