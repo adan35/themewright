@@ -1,4 +1,4 @@
-# Neubrutalism — implementation spec (v1.3.0)
+# Neubrutalism — implementation spec (v1.4.0)
 
 Load this when implementing or improving Neubrutalism. `theme.json` is the summary; this file is the build sheet.
 
@@ -19,7 +19,7 @@ Honest, tactile and confident. Controls look like cut-out paper objects with an 
 | `--th-accent` | 230 95% 52% | 228 100% 72% |
 | `--th-accent-text` | 0 0% 100% | 30 10% 8% |
 | `--th-select` | 50 100% 58% | 50 100% 58% |
-| `--th-danger` / `--th-success` / `--th-warning` | 4 80% 44% / 150 70% 26% / 38 95% 52% | 4 85% 64% / 150 55% 48% / 40 95% 58% |
+| `--th-danger` / `--th-success` / `--th-warning` | 4 80% 42% / 150 70% 26% / 38 95% 52% | 4 90% 72% / 150 55% 48% / 40 95% 58% |
 
 Geometry: `--th-border-w: 2px`, `--th-radius-sm: 6px`, `--th-radius: 8px`, `--th-radius-lg: 10px`, shadows `2px 2px 0`, `3px 3px 0`, `6px 6px 0` in `--th-shadow-color`.
 
@@ -78,3 +78,6 @@ Field lessons (v1.1): one yellow chip for the active tab (label + close as one c
 Field lessons (v1.2): the Compact section above; a list that starts near the top matters more than a tighter row; currency once in the heading; one pill style for row badges.
 
 Field lessons (v1.3): the press no longer travels. `translate(3px,3px)` on `:active` was the same mechanism that blurred every Chonkpop label in a production point-of-sale app (the Chonkpop spec's field lessons have the account): a transform puts the button on a compositor layer, where Chrome gives up sub-pixel text rendering. The shadow goes instead and the button stays put. Check it with `bin/frames.mjs` in a headed Chrome, and cancel the app's own press and hover lifts under this theme.
+
+## Overlay motion
+Overlays snap in over 90ms from 6px lower. Tokens `--th-enter-dur`, `--th-enter-ease`, `--th-enter-y`, `--th-enter-scale`; every theme leaves in 120ms. All themes side by side: `references/motion-signatures.md`.

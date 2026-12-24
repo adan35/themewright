@@ -71,6 +71,53 @@
   outline-offset: -2px;
   z-index: 1;
 }
+.sheet-ants {
+  --h: repeating-linear-gradient(90deg, var(--primary) 0 5px, var(--canvas) 5px 9px);
+  --v: repeating-linear-gradient(0deg, var(--primary) 0 5px, var(--canvas) 5px 9px);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+  background-image: var(--h), var(--v), var(--h), var(--v);
+  background-position: 0 0, 100% 0, 0 100%, 0 0;
+  background-size: 9px var(--t, 0px), var(--r, 0px) 9px, 9px var(--b, 0px), var(--l, 0px) 9px;
+  animation: sheet-ants 600ms linear infinite;
+}
+.sheet-ants.t { --t: 2px; }
+.sheet-ants.r { --r: 2px; }
+.sheet-ants.b { --b: 2px; }
+.sheet-ants.l { --l: 2px; }
+@keyframes sheet-ants {
+  to {
+    background-position: 9px 0, 100% 9px, -9px 100%, 0 -9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-ants { animation: none; }
+}
+.sheet-stat {
+  position: relative;
+  margin: 0 -6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  cursor: copy;
+}
+.sheet-stat:hover { background: var(--hover); }
+.sheet-stat:focus-visible { outline: 2px solid var(--focus); outline-offset: -1px; }
+.sheet-stat > span { color: var(--ink); }
+.sheet-stat > b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--primary-solid);
+  color: var(--on-primary, #fff);
+  font-weight: 500;
+}
 .sheet-cell.is-in-range {
   background: var(--primary-soft);
 }

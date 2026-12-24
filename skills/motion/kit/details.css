@@ -1,0 +1,213 @@
+/* Details: small interactions that make an interface feel finished. Pairs with details.js; no dependencies.
+   Colours come from ThemeWright tokens (--th-*, HSL triplets) when the page has them. Any other app sets the --d-* values.
+   Rules kept throughout: a label never rides a transform on hover or press; colour never carries meaning alone;
+   every effect has a calm version under prefers-reduced-motion. */
+:root {
+  --d-paper: hsl(var(--th-surface, 0 0% 100%));
+  --d-well: hsl(var(--th-surface-2, 240 8% 95%));
+  --d-ink: hsl(var(--th-text, 240 4% 11%));
+  --d-muted: hsl(var(--th-muted, 240 3% 38%));
+  --d-line: hsl(var(--th-rule, 240 6% 90%));
+  --d-edge: hsl(var(--th-border, 240 3% 56%));
+  --d-accent: hsl(var(--th-accent, 211 100% 40%));
+  --d-on-accent: hsl(var(--th-accent-text, 0 0% 100%));
+  --d-danger: hsl(var(--th-danger, 356 80% 42%));
+  --d-good: hsl(var(--th-success, 142 72% 25%));
+  --d-ring: hsl(var(--th-ring, 211 100% 45%));
+  --d-shadow: var(--th-shadow-lg, 0 24px 64px -12px hsl(240 6% 10% / .3));
+  --d-radius: var(--th-radius, 12px);
+  /* Springs, printed by bin/spring.mjs: quick (.25, 0), smooth (.4, 0), lively (.45, .2). The -ms belongs to the shape. */
+  --d-quick: cubic-bezier(.22, 1, .36, 1);
+  --d-smooth: cubic-bezier(.22, 1, .36, 1);
+  --d-lively: cubic-bezier(.34, 1.3, .64, 1);
+  --d-quick-ms: 370ms;
+  --d-smooth-ms: 590ms;
+  --d-lively-ms: 610ms;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --d-quick: linear(0, 0.0063 1.25%, 0.0232 2.5%, 0.0798 5%, 0.1549 7.5%, 0.4651 16.875%, 0.5547 20%, 0.6332 23.125%, 0.7004 26.25%, 0.7672 30%, 0.8206 33.75%, 0.8627 37.5%, 0.9003 41.875%, 0.9314 46.875%, 0.9554 52.5%, 0.9726 58.75%, 0.9917 73.75%, 1);
+    --d-smooth: linear(0, 0.0062 1.25%, 0.023 2.5%, 0.0793 5%, 0.1541 7.5%, 0.4633 16.875%, 0.5529 20%, 0.6314 23.125%, 0.6986 26.25%, 0.7655 30%, 0.8192 33.75%, 0.8615 37.5%, 0.8993 41.875%, 0.9306 46.875%, 0.9548 52.5%, 0.9722 58.75%, 0.9916 73.75%, 1);
+    --d-lively: linear(0, 0.0054 1.25%, 0.0307 3.125%, 0.0568 4.375%, 0.1064 6.25%, 0.207 9.375%, 0.5357 18.75%, 0.6314 21.875%, 0.715 25%, 0.786 28.125%, 0.8446 31.25%, 0.8918 34.375%, 0.9352 38.125%, 0.9663 41.875%, 0.9877 45.625%, 1.0032 50%, 1.0121 55%, 1.0148 64.375%, 1);
+  }
+}
+.d-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 1. Gliding highlight: one highlight moves between items instead of each item lighting up on its own.
+      <nav data-d-glide> follows the pointer or focus; <div data-d-glide="selected"> rests on the selected item. */
+[data-d-glide] { position: relative; isolation: isolate; }
+.d-glider { position: absolute; z-index: -1; left: 0; top: 0; width: 0; height: 0; border-radius: 8px; background: hsl(var(--th-text, 240 4% 11%) / .07); opacity: 0; pointer-events: none; transition: opacity 120ms ease; }
+.d-glider.is-on { opacity: 1; }
+/* It is absolute, so its size lays out nothing else. design-review-ignore: animates-layout */
+.d-glider.is-moving { transition: opacity 120ms ease, translate var(--d-quick-ms) var(--d-quick), width var(--d-quick-ms) var(--d-quick), height var(--d-quick-ms) var(--d-quick); }
+[data-d-glide='selected'] > .d-glider { background: var(--th-seg-active-bg, var(--d-paper)); box-shadow: var(--th-seg-active-shadow, 0 1px 4px hsl(240 6% 10% / .16)); }
+/* design-review-ignore: animates-layout */
+[data-d-glide='selected'] > .d-glider.is-moving { transition: translate var(--d-smooth-ms) var(--d-smooth), width var(--d-smooth-ms) var(--d-smooth); }
+
+/* Without the script each item keeps its own background; with it the glider is the background. */
+[data-d-glide='selected'].is-gliding > :not(.d-glider) { background: none !important; box-shadow: none !important; }
+
+/* Whoever paints the pill also sets the colour of the words on it, whichever attribute marks the choice. */
+[data-d-glide='selected'].is-gliding > :is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true'], [aria-current]:not([aria-current='false'])) { color: var(--th-seg-active-text, var(--d-ink)) !important; }
+
+/* 2. Buttons that answer. data-d-state="busy | done | failed" is set by run(); the width never changes. */
+[data-d-state] { position: relative; }
+[data-d-state] > .d-label { display: inline-flex; align-items: center; gap: inherit; transition: opacity 120ms ease; }
+[data-d-state]:not([data-d-state='idle']) > .d-label { opacity: 0; }
+.d-status { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.d-status svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-status .d-spin { animation: d-turn 800ms linear infinite; }
+.d-status .d-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: d-draw 280ms cubic-bezier(.3, .7, .3, 1); }
+@keyframes d-turn { to { rotate: 360deg; } }
+@keyframes d-draw { from { stroke-dashoffset: 1; } }
+
+/* 3. Two icons in one place: the old one shrinks out while the new one grows in. aria-pressed or .is-on picks. */
+.d-swap { display: inline-grid; place-items: center; }
+.d-swap > * { grid-area: 1 / 1; transition: opacity 160ms ease, scale var(--d-lively-ms) var(--d-lively), rotate var(--d-lively-ms) var(--d-lively); }
+.d-swap > :last-child, :is(.is-on, [aria-pressed='true']) > .d-swap > :first-child { opacity: 0; scale: .4; }
+:is(.is-on, [aria-pressed='true']) > .d-swap > :last-child { opacity: 1; scale: 1; }
+
+/* 4. Hold to confirm: the fill is the countdown. Letting go drains it faster than it filled. */
+[data-d-hold] { position: relative; isolation: isolate; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+[data-d-hold]::before { content: ''; position: absolute; z-index: -1; inset: 0; background: hsl(var(--th-danger, 356 80% 42%) / .22); clip-path: inset(0 100% 0 0); transition: clip-path 200ms cubic-bezier(.3, .7, .3, 1); }
+[data-d-hold].is-holding { color: var(--d-ink) !important; } /* red words on a filling red are hard to read */
+[data-d-hold].is-holding::before { clip-path: inset(0); transition: clip-path var(--d-hold-ms, 1100ms) linear; }
+
+/* 5. Toasts: a stack with depth. Pointer or focus spreads it out; three show, the rest wait behind. */
+.d-toasts { position: fixed; z-index: 90; inset: auto max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) auto; width: min(360px, calc(100vw - 32px)); height: var(--front, 0px); margin: 0; padding: 0; list-style: none; overflow: visible; border: 0; background: none; }
+.d-toasts:is(:hover, .is-open) { height: var(--total, 0px); }
+.d-toast {
+  position: absolute; right: 0; bottom: 0; width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 10px 10px 16px;
+  color: var(--d-ink); background: var(--d-paper); border: 1px solid var(--d-line); border-radius: max(12px, min(var(--d-radius), 18px)); box-shadow: 0 8px 28px -6px hsl(240 6% 10% / .22); font-size: 14px; line-height: 1.4; touch-action: pan-y;
+  translate: var(--drag, 0px) calc(var(--i, 0) * -10px); scale: calc(1 - var(--i, 0) * .05); transform-origin: bottom center; opacity: var(--seen, 1);
+  transition: translate var(--d-smooth-ms) var(--d-smooth), scale var(--d-smooth-ms) var(--d-smooth), opacity 200ms ease;
+}
+.d-toast > div { flex: 1; min-width: 0; }
+.d-toast strong { display: block; font-weight: 600; }
+.d-toast .d-note { color: var(--d-muted); }
+.d-toast button { flex: none; min-height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--d-well); color: inherit; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.d-toast[data-kind='error'] strong::before { content: '!'; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-right: 8px; border-radius: 50%; background: var(--d-danger); color: var(--d-paper); font-size: 12px; font-weight: 700; }
+.d-toast:not(:first-child) > * { opacity: calc(1 - min(1, var(--i, 0))); transition: opacity 160ms ease; }
+.d-toasts:is(:hover, .is-open) .d-toast { translate: var(--drag, 0px) calc(var(--up, 0px) * -1); scale: 1; }
+.d-toasts:is(:hover, .is-open) .d-toast > * { opacity: 1; }
+.d-toast.is-dragging { transition: none; }
+.d-toast.is-leaving { opacity: 0; translate: var(--away, 0px) 16px; transition-duration: 160ms; pointer-events: none; }
+@starting-style { .d-toast { opacity: 0; translate: 0 100%; } }
+
+/* 6. Sheet: <dialog data-d-sheet>. Follows the finger, resists past its top, and decides by speed as well as distance. */
+dialog[data-d-sheet] { position: fixed; inset: auto 0 0; width: min(640px, 100vw); max-width: none; max-height: 88dvh; margin: 0 auto; padding: 0 20px max(20px, env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; border: 0; border-radius: 28px 28px 0 0; background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-shadow); translate: 0 var(--y, 0px); scale: none; opacity: 1; transition: none; animation: d-sheet-in var(--d-smooth-ms) var(--d-smooth); }
+/* Paper below the edge, so a pull upwards never shows a gap. */
+dialog[data-d-sheet]::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 40vh; background: inherit; pointer-events: none; }
+dialog[data-d-sheet]::backdrop { background: hsl(240 6% 6% / .42); opacity: var(--veil, 1); transition: none; animation: d-fade 200ms ease; }
+.d-grab { position: sticky; top: 0; z-index: 1; display: grid; place-items: center; width: 100%; height: 32px; margin: 0; padding: 0; border: 0; background: var(--d-paper); cursor: grab; touch-action: none; }
+.d-grab::before { content: ''; width: 36px; height: 5px; border-radius: 3px; background: var(--d-edge); }
+.d-grab:active { cursor: grabbing; }
+@keyframes d-sheet-in { from { translate: 0 100%; } }
+@keyframes d-fade { from { opacity: 0; } }
+
+/* 7. Rolling count, for counts only, never for money: only the digits that changed move. */
+[data-d-count] { display: inline-flex; font-variant-numeric: tabular-nums; }
+.d-digit { display: inline-block; height: 1lh; overflow: hidden; }
+.d-digit > span { display: grid; translate: 0 calc(var(--n) * -10%); transition: translate var(--d-smooth-ms) var(--d-smooth); }
+.d-digit i { height: 1lh; font-style: normal; text-align: center; }
+
+/* 8. Tooltips: the first waits, its neighbours answer at once. */
+.d-tip { position: fixed; z-index: 100; inset: 0 auto auto 0; width: max-content; max-width: 260px; margin: 0; border: 0; padding: 6px 10px; border-radius: 8px; background: hsl(240 5% 14%); color: hsl(0 0% 98%); box-shadow: 0 0 0 1px hsl(0 0% 100% / .12), 0 6px 20px hsl(0 0% 0% / .25); font-size: 12.5px; font-weight: 500; line-height: 1.35; opacity: 0; transition: opacity 100ms ease; }
+.d-tip.is-on { opacity: 1; }
+.d-tip.is-instant { transition: none; }
+.d-tip kbd { margin-left: 8px; padding: 1px 5px; border-radius: 4px; background: hsl(0 0% 100% / .16); font: inherit; }
+
+/* 9. One-time code: one real input drawn as boxes, so paste, autofill and screen readers just work. */
+[data-d-code] { --n: 6; --box: 44px; --gap: 8px; position: relative; display: inline-block; }
+[data-d-code] input { position: relative; z-index: 1; box-sizing: content-box; width: calc(var(--n) * (var(--box) + var(--gap))); height: 52px; padding: 0 0 0 calc((var(--box) - 1ch) / 2); border: 0; outline: 0; background: none; color: var(--d-ink); caret-color: var(--d-accent); font: 600 24px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: calc(var(--box) + var(--gap) - 1ch); clip-path: inset(0 var(--gap) 0 0); }
+[data-d-code] .d-boxes { position: absolute; inset: 0; display: flex; gap: var(--gap); pointer-events: none; }
+[data-d-code] .d-boxes i { flex: none; width: var(--box); height: 52px; border: 1px solid var(--d-edge); border-radius: 12px; background: var(--th-field-bg, var(--d-paper)); transition: border-color 120ms ease, box-shadow 120ms ease; }
+[data-d-code] .d-boxes i.is-full { border-color: var(--d-ink); }
+[data-d-code] input:focus ~ .d-boxes i.is-next { border-color: var(--d-ring); box-shadow: 0 0 0 2px var(--d-ring); }
+[data-d-code] input[aria-invalid='true'] ~ .d-boxes i { border-color: var(--d-danger); }
+
+/* 10. Scroll edges fade only where there is more to see. */
+[data-d-edges] { --f: 32px; overflow: auto; }
+[data-d-edges='x'] { mask: linear-gradient(to right, transparent, #000 var(--a, 0px), #000 calc(100% - var(--b, 0px)), transparent); }
+[data-d-edges='y'] { mask: linear-gradient(to bottom, transparent, #000 var(--a, 0px), #000 calc(100% - var(--b, 0px)), transparent); }
+[data-d-edges].has-before { --a: var(--f); }
+[data-d-edges].has-after { --b: var(--f); }
+
+/* 11. Fold: <details data-d-fold> opens to its real height. Pure CSS; browsers without it open at once. */
+details[data-d-fold] { interpolate-size: allow-keywords; }
+details[data-d-fold]::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size var(--d-smooth-ms) var(--d-smooth), opacity 160ms ease, content-visibility var(--d-smooth-ms) allow-discrete; }
+details[data-d-fold][open]::details-content { block-size: auto; opacity: 1; }
+details[data-d-fold] > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; }
+details[data-d-fold] > summary::-webkit-details-marker { display: none; }
+details[data-d-fold] > summary::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 4px; translate: 0 -2px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate var(--d-quick-ms) var(--d-quick), translate var(--d-quick-ms) var(--d-quick); }
+details[data-d-fold][open] > summary::after { rotate: 225deg; translate: 0 2px; }
+
+/* 12. Skeleton that waits: an answer within 200ms never flashes grey bars. */
+.d-skeleton { display: block; height: 1em; border-radius: 6px; background: var(--d-well); animation: d-late 200ms step-end, d-breathe 1.8s 200ms ease-in-out infinite alternate; }
+@keyframes d-late { from { opacity: 0; } }
+@keyframes d-breathe { from { opacity: 1; } to { opacity: .5; } }
+
+/* 13. Character limit: silent until it matters. */
+.d-left { display: block; min-height: 18px; font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--d-muted); text-align: right; opacity: 0; transition: opacity 160ms ease; }
+.d-left.is-near { opacity: 1; }
+.d-left.is-over { color: var(--d-danger); font-weight: 600; }
+textarea[data-d-limit] { field-sizing: content; min-height: 2lh; max-height: 12lh; }
+
+/* 14. Form messages: space is reserved, so an error never pushes the page. */
+.d-error { display: block; min-height: 18px; margin-top: 4px; font-size: 12.5px; line-height: 18px; color: var(--d-danger); opacity: 0; transition: opacity 120ms ease; }
+.d-error.is-on { opacity: 1; }
+
+/* 15. Unsaved changes bar */
+.d-savebar { position: sticky; z-index: 5; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 16px; border: 1px solid var(--d-line); border-radius: 16px; background: var(--d-paper); color: var(--d-ink); box-shadow: 0 8px 28px -6px hsl(240 6% 10% / .22); font-size: 14px; transition: opacity 160ms ease, translate var(--d-smooth-ms) var(--d-smooth), visibility 160ms; }
+.d-savebar > [role='status'] { flex: 1; }
+.d-savebar:not(.is-on) { opacity: 0; visibility: hidden; translate: 0 16px; }
+
+/* 16. Slider: a filled track and a value that shows while you drag. */
+.d-range { position: relative; display: block; }
+.d-range input { --p: 0%; width: 100%; height: 32px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.d-range input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--d-accent), var(--d-accent)) 0 / var(--p) 100% no-repeat, var(--d-edge); }
+.d-range input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--d-accent), var(--d-accent)) 0 / var(--p) 100% no-repeat, var(--d-edge); }
+.d-range input::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: -9px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px hsl(240 6% 10% / .2), 0 2px 8px hsl(240 6% 10% / .28); transition: scale var(--d-quick-ms) var(--d-quick); }
+.d-range input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px hsl(240 6% 10% / .2), 0 2px 8px hsl(240 6% 10% / .28); }
+.d-range input:active::-webkit-slider-thumb { scale: 1.15; }
+.d-range output { position: absolute; bottom: 100%; left: calc(12px + (100% - 24px) * var(--v, 0)); translate: -50% 4px; padding: 3px 8px; border-radius: 8px; background: hsl(240 5% 14%); color: #fff; font-size: 12.5px; font-variant-numeric: tabular-nums; opacity: 0; pointer-events: none; transition: opacity 120ms ease, translate var(--d-quick-ms) var(--d-quick); }
+.d-range:has(input:is(:active, :focus-visible)) output { opacity: 1; translate: -50% 0; }
+
+/* 17. Command palette */
+dialog.d-palette { width: min(600px, calc(100vw - 24px)); max-height: min(460px, 72dvh); margin: 14vh auto auto; padding: 0; overflow: hidden; border: 1px solid var(--d-line); border-radius: 18px; background: var(--d-paper); color: var(--d-ink); box-shadow: var(--d-shadow); }
+dialog.d-palette[open] { display: flex; flex-direction: column; animation: d-pop var(--d-quick-ms) var(--d-quick); }
+dialog.d-palette::backdrop { background: hsl(240 6% 6% / .3); }
+@keyframes d-pop { from { opacity: 0; scale: .97; } }
+.d-palette input { flex: none; box-sizing: border-box; width: 100%; height: 56px; padding: 0 20px; border: 0; border-bottom: 1px solid var(--d-line); outline: 0; background: none; color: inherit; font: inherit; font-size: 17px; }
+.d-palette input::placeholder { color: var(--d-muted); opacity: 1; }
+.d-palette [role='listbox'] { flex: 1; min-height: 0; margin: 0; padding: 8px; overflow: auto; overscroll-behavior: contain; scroll-padding: 40px 8px; }
+.d-palette .d-group { padding: 10px 12px 4px; font-size: 12.5px; font-weight: 600; color: var(--d-muted); }
+.d-palette [role='option'] { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 14.5px; cursor: pointer; }
+.d-palette [role='option'] > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-palette [role='option'][aria-selected='true'] { background: hsl(var(--th-text, 240 4% 11%) / .08); }
+.d-palette mark { background: none; color: inherit; font-weight: 700; text-decoration: underline 2px var(--d-accent); text-underline-offset: 3px; }
+.d-palette kbd { color: var(--d-muted); font: inherit; font-size: 12.5px; }
+.d-palette .d-none { padding: 32px 16px; text-align: center; color: var(--d-muted); font-size: 14px; }
+
+/* 18. Reveal: a new appearance spreads from the control that asked for it. Used by reveal(). */
+.d-revealing::view-transition-old(root), .d-revealing::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+:is(.d-toast button, .d-grab, details[data-d-fold] > summary, .d-range input):focus-visible { outline: 2px solid var(--d-ring); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .d-glider.is-moving, [data-d-glide='selected'] > .d-glider.is-moving, .d-swap > *, .d-toast, .d-digit > span, .d-savebar, .d-range output, details[data-d-fold] > summary::after { transition: opacity 120ms ease; }
+  details[data-d-fold]::details-content { transition: none; }
+  dialog[data-d-sheet], dialog.d-palette[open] { animation: d-fade 120ms ease; }
+  .d-status .d-draw, .d-skeleton { animation: none; }
+  .d-status .d-spin { animation-duration: 2s; }
+}
+@media (forced-colors: active) {
+  .d-glider { border: 2px solid Highlight; }
+  .d-toast, .d-savebar, .d-tip, dialog.d-palette, dialog[data-d-sheet], .d-range output { border: 1px solid CanvasText; }
+  .d-palette [role='option'][aria-selected='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+  [data-d-hold].is-holding::before { background: Highlight; }
+  .d-range input::-webkit-slider-runnable-track { border: 1px solid CanvasText; }
+  .d-range input::-webkit-slider-thumb { background: ButtonText; }
+  .d-grab::before { background: CanvasText; }
+  .d-skeleton { background: GrayText; }
+}

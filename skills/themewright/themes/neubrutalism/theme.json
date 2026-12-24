@@ -2,7 +2,7 @@
   "contract": 1,
   "id": "neubrutalism",
   "name": "Neubrutalism",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "aliases": ["neo-brutalism", "neobrutalism", "neu-brutalism", "brutalist", "brutal"],
   "intent": "Confident, honest and tactile: opaque fills, hard ink outlines and crisp offset shadows that make every control feel like a physical object, while dense data stays quiet and readable.",
   "characteristics": [
@@ -51,7 +51,7 @@
     "dark": "Ink canvas; frames turn bone (42 20% 80%), shadows become a darker well (40 6% 3%) plus a 1px bone frame so depth still reads; accent lightens to keep 4.5:1"
   },
   "motion": {
-    "default": "Short mechanical state changes (80-120ms, ease-out) in shadow and colour; nothing that holds text moves on hover, press or focus; no floating or bouncing",
+    "default": "Short mechanical state changes (80-120ms, ease-out) in shadow and colour; nothing that holds text moves on hover, press or focus; no floating or bouncing. Overlays snap in over 90ms from 6px lower",
     "reduced": "Nothing translates; shadow and colour state changes are instant"
   },
   "accessibility": {

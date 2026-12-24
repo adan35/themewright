@@ -2,7 +2,7 @@
   "contract": 1,
   "id": "excel",
   "name": "Excel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "aliases": [
     "ms excel",
     "microsoft excel",
@@ -57,7 +57,7 @@
     "dark": "Dark gray cells; the green is lifted for text and outlines, and deepened for the title band"
   },
   "motion": {
-    "default": "80ms color changes; nothing moves or scales",
+    "default": "80ms color changes; nothing moves or scales. Overlays appear at once",
     "reduced": "No transitions"
   },
   "accessibility": {

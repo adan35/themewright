@@ -1,7 +1,7 @@
 ---
 name: sheet-view
-description: Put a ready-made Excel-like sheet view into any web app - the real MyDocs spreadsheet UI as one <sheet-view> element that works in plain HTML, React, Vue, Svelte, Angular, Next.js, Electron, Tauri or Capacitor. Includes the grid with frozen headers, cell and range selection, formula bar and formulas, toolbar, sheet tabs with colors and a menu, column filters, sort, drag-to-move and resize columns, fill and text colors, copy/paste, undo, autosave, keyboard use, light/dark and .xlsx/.csv open and save. Use it whenever the user wants an "Excel-like", "spreadsheet", "Google Sheets style", "sheet view", "editable grid/table like Excel", "open xlsx in my app" or "same sheet as MyDocs" screen, or asks to preview or edit .xlsx/.csv files inside an app, even if they do not name this skill. Not for creating a spreadsheet file as a document, and not for a simple read-only list or table.
-version: 0.1.0
+description: Put a ready-made Excel-like sheet view into any web app - the real MyDocs spreadsheet UI as one <sheet-view> element that works in plain HTML, React, Vue, Svelte, Angular, Next.js, Electron, Tauri or Capacitor. Includes the grid with frozen headers, cell and range selection, formula bar and formulas, toolbar, sheet tabs with colors and a menu, column filters, sort, drag-to-move and resize columns, fill and text colors, copy/paste with a moving edge, click-to-copy totals, undo, autosave, keyboard use, light/dark and .xlsx/.csv open and save. Use it whenever the user wants an "Excel-like", "spreadsheet", "Google Sheets style", "sheet view", "editable grid/table like Excel", "open xlsx in my app" or "same sheet as MyDocs" screen, or asks to preview or edit .xlsx/.csv files inside an app, even if they do not name this skill. Not for creating a spreadsheet file as a document, and not for a simple read-only list or table.
+version: 0.2.0
 license: MIT
 ---
 

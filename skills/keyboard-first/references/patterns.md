@@ -3,6 +3,7 @@
 Adapt names to the app's stack. Behaviour is the contract.
 
 ## 1. The registry
+`kit/keys.js` implements this section and the chips, hints and cheat sheet of §8. The contract below is for apps that keep their own registry.
 ```ts
 type Context = 'app' | 'page' | 'list' | 'form' | ...   // where a key is live; add the app's own workspaces (an editor, a checkout, a payment window)
 interface KeyAction {
@@ -83,6 +84,7 @@ On a screen with one obvious search box, a printable key pressed while nothing e
 
 ## 8. Making keys visible
 - **Key chip** on the button itself (`<kbd>` or `[data-key-chip]::after { content: attr(data-key-chip) }`), read from the effective map so a remapped key shows correctly. Hidden on touch-only devices and for unbound actions.
+- **Hold to reveal:** where there is no room for chips (icon buttons, compact screens), holding Ctrl or ⌘ for half a second shows every key at once, like an iPad. Letting go hides them. It must not wait for a tutorial: this is how people learn keys while working.
 - **Keys on this page:** a slim one-line strip under the page header listing that page's keys; folds away in compact density behind the help key.
 - **Cheat sheet** on `?` (outside text boxes; remappable like any other key) and in the help menu, grouped by context, searchable.
 - Menu items show their Alt+digit; tooltips name the key.

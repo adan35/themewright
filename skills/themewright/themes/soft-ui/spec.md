@@ -1,4 +1,4 @@
-# Soft UI — implementation spec (v1.1.0)
+# Soft UI — implementation spec (v1.2.0)
 
 ## Design intent
 One material, lit from the top-left. Things you press are raised; things you type into, and things currently pressed or selected, are inset. Pure 2020-style neumorphism fails usability (invisible boundaries, grey-on-grey text), so this is **Soft UI Evolution**: every control also has a quiet 1px border and every state also has an indicator (accent text, icon, bar).
@@ -36,3 +36,6 @@ Forced colors or low-power: `box-shadow: none; border: 1px solid` everywhere; se
 Field test in a production React + Tailwind + shadcn app: Tailwind `shadow-*` utilities read `--elev-*` variables so a theme restyles depth without editing components; `shadow-field` / `shadow-pressed` added (0 by default); Soft UI Evolution radius 12px; press = inset without scale; an Impeccable pass made the off-switch knob visible.
 
 Field lessons (v1.1): press sinks in only (no scale) so neighbours don't jitter; one level of embossing (a card in a card or dialog sits flat); the current section in an inner settings nav is shown pressed, like the main sidebar; dark dividers lifted; selection and caret take the brand colour; static shadows only (old PCs). Shared patterns: `references/app-patterns.md`.
+
+## Overlay motion
+Overlays swell from 97% in place over 240ms. Tokens `--th-enter-dur`, `--th-enter-ease`, `--th-enter-y`, `--th-enter-scale`; every theme leaves in 120ms. All themes side by side: `references/motion-signatures.md`.

@@ -14,7 +14,7 @@
 
 ## Referred to, not bundled
 
-The rest of ThemeWright bundles **no** third-party code or skill content. It only detects and refers to the projects below.
+Apart from two fonts (below), the rest of ThemeWright bundles **no** third-party code or skill content. The colour conversion in `skills/studio/bin/palette.mjs` uses the published matrices of Oklab by Björn Ottosson. It only detects and refers to the projects below.
 
 | Project | Relationship | License (as found on disk, 2026-11-02) |
 |---|---|---|
@@ -26,4 +26,4 @@ The rest of ThemeWright bundles **no** third-party code or skill content. It onl
 | axe-core (Deque) | devDependency for verification only | MPL-2.0 |
 | Playwright (Microsoft) | devDependency for verification only | Apache-2.0 |
 
-Font names (Inter, Archivo, Manrope, Nunito Sans, Charter) appear only as CSS font-family preferences with system fallbacks; no font files are shipped with the skill. The fixture app, which is not part of the plugin's themes, self-hosts Latin subsets of Bowlby One and Rubik (SIL Open Font License 1.1, texts in `fixture/fonts/OFL.txt`).
+Font names (Inter, Archivo, Manrope, Nunito Sans, Charter) appear only as CSS font-family preferences with system fallbacks; of these, no font files are shipped. Chonkpop's stylesheet comes with Latin subsets of Bowlby One and Rubik in `skills/themewright/themes/fonts/`, the same files as the fixture app (SIL Open Font License 1.1; keep `OFL.txt` with them).

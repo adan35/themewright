@@ -339,6 +339,7 @@ export function SheetGrid({
     if (editing) return;
     if (leaving.current && e.key === 'Tab') return;
     if (e.key !== 'Shift') leaving.current = e.key === 'Escape';
+    if (e.key === 'Escape') setCopied(null);
     const mod = e.metaKey || e.ctrlKey;
     const map: Record<string, [number, number]> = {
       ArrowUp: [-1, 0],
@@ -488,6 +489,10 @@ export function SheetGrid({
         for (let c = sc1; c <= sc2; c++) if (cell(r, c)) onClear?.(r, c);
   };
 
+  // The copied range keeps a moving dashed edge until Escape or the next change of the sheet, as in Excel.
+  const [copied, setCopied] = useState<{ sheet: unknown; range: [number, number, number, number] } | null>(null);
+  const ants = copied?.sheet === sheet && !editing ? copied.range : null;
+
   // Copy as tab-separated text of what the cells show. The formulas are remembered too,
   // so pasting inside the sheet moves their references like a spreadsheet does.
   const copyRange = (e: ClipboardEvent) => {
@@ -508,6 +513,7 @@ export function SheetGrid({
     if (editing) return;
     e.preventDefault();
     copyRange(e);
+    setCopied({ sheet, range: [sr1, sc1, sr2, sc2] });
   };
 
   const onCut = (e: ClipboardEvent) => {
@@ -909,6 +915,13 @@ export function SheetGrid({
                 {em ? em.text : shown}
               </span>
             )}
+            {ants && r >= ants[0] && c >= ants[1] && r <= ants[2] && c <= ants[3] &&
+              (r === ants[0] || c === ants[1] || r === ants[2] || c === ants[3]) && (
+                <i
+                  aria-hidden
+                  className={`sheet-ants ${r === ants[0] ? 't' : ''} ${c === ants[3] ? 'r' : ''} ${r === ants[2] ? 'b' : ''} ${c === ants[1] ? 'l' : ''}`}
+                />
+              )}
           </div>
         );
       })}
@@ -1098,18 +1111,42 @@ export function SheetGrid({
           data-testid="sheet-stats"
           aria-live="polite"
         >
-          <span>Count: {stats.count.toLocaleString()}</span>
+          <Stat label="Count" value={stats.count.toLocaleString()} />
           {stats.numbers > 0 && (
             <>
-              <span>Sum: {displayValue({ v: stats.sum })}</span>
-              <span>Average: {displayValue({ v: stats.sum / stats.numbers })}</span>
-              <span>Min: {displayValue({ v: stats.min })}</span>
-              <span>Max: {displayValue({ v: stats.max })}</span>
+              <Stat label="Sum" value={displayValue({ v: stats.sum })} />
+              <Stat label="Average" value={displayValue({ v: stats.sum / stats.numbers })} />
+              <Stat label="Min" value={displayValue({ v: stats.min })} />
+              <Stat label="Max" value={displayValue({ v: stats.max })} />
             </>
           )}
         </div>
       )}
     </div>
+  );
+}
+
+/** One figure of the selection. Pressing it copies the figure. */
+function Stat({ label, value }: { label: string; value: string }) {
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const t = setTimeout(() => setDone(false), 1200);
+    return () => clearTimeout(t);
+  }, [done]);
+  return (
+    <button
+      type="button"
+      className="sheet-stat"
+      title={`Copy ${label.toLowerCase()}`}
+      onClick={() => {
+        // Not available on plain http: the figure can still be read and selected.
+        void navigator.clipboard?.writeText(value).then(() => setDone(true), () => undefined);
+      }}
+    >
+      {label}: <span>{value}</span>
+      {done && <b role="status">Copied</b>}
+    </button>
   );
 }
 

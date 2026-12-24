@@ -21,7 +21,7 @@ let pw
 try { pw = req('playwright') } catch { pw = createRequire(import.meta.url)('playwright') }
 
 const tw = (...args) => execFileSync(process.execPath, [CLI, ...args], { encoding: 'utf8' })
-const ALL = 'neubrutalism,glass,soft-ui,aurora,liquid-metal,chonkpop,excel'
+const ALL = 'neubrutalism,glass,soft-ui,aurora,liquid-metal,chonkpop,excel,halo'
 
 function serve(dir) {
   const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json' }
@@ -53,7 +53,7 @@ const page = async (opts = {}, init) => {
 }
 const attr = (p, a = 'data-tw-theme') => p.evaluate((a) => document.documentElement.getAttribute(a), a)
 
-await test('integrate installs all seven built-in themes and is idempotent', async () => {
+await test('integrate installs all eight built-in themes and is idempotent', async () => {
   tw('integrate', '--project', project, '--themes', ALL, '--html', 'index.html', '--manifest', 'themes.json', '--initial', 'none')
   const once = readFileSync(join(project, 'index.html'), 'utf8')
   const again = tw('integrate', '--project', project, '--themes', ALL, '--html', 'index.html', '--manifest', 'themes.json', '--initial', 'none')
@@ -62,7 +62,7 @@ await test('integrate installs all seven built-in themes and is idempotent', asy
   assert.equal(twice, once)
   assert.equal((twice.match(/<!-- themewright:boot -->/g) ?? []).length, 1)
   assert.equal((twice.match(/data-themewright="glass"/g) ?? []).length, 1)
-  assert.equal(JSON.parse(readFileSync(join(project, 'themes.json'), 'utf8')).themes.length, 7)
+  assert.equal(JSON.parse(readFileSync(join(project, 'themes.json'), 'utf8')).themes.length, 8)
 })
 
 await test('existing app: no saved choice stays plain (initial none)', async () => {
@@ -92,7 +92,7 @@ await test('re-integrating (new initial default, fewer themes listed) keeps inst
   await p.reload({ waitUntil: 'networkidle' })
   assert.equal(await attr(p), 'aurora')
   assert.equal(await p.evaluate(() => document.documentElement.classList.contains('dark')), true)
-  assert.equal(JSON.parse(readFileSync(join(project, '.themewright/state.json'), 'utf8')).installed.length, 7)
+  assert.equal(JSON.parse(readFileSync(join(project, '.themewright/state.json'), 'utf8')).installed.length, 8)
   await ctx.close()
 })
 

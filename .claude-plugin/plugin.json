@@ -1,17 +1,22 @@
 {
   "name": "themewright",
-  "version": "0.6.0",
-  "description": "ThemeWright — Crafted themes. Exceptional experiences. Create, apply, improve, audit and extend premium app themes (Glass, Soft UI, Aurora, Liquid Metal, Neubrutalism, Chonkpop, Excel, or your own) with real visual verification.",
+  "version": "0.7.0",
+  "description": "ThemeWright — Crafted themes. Exceptional experiences. Design new screens, restyle apps with 8 premium themes (Halo, Glass, Soft UI, Aurora, Liquid Metal, Neubrutalism, Chonkpop, Excel, or your own), add smooth accessible motion and small details, review designs, and check it all in a real browser. 6 skills, 4 agents.",
   "author": {
     "name": "ThemeWright contributors"
   },
   "license": "MIT",
   "keywords": [
     "design",
+    "ui",
+    "ux",
     "themes",
     "design-system",
+    "motion",
+    "micro-interactions",
     "accessibility",
-    "ui"
+    "design-review",
+    "keyboard"
   ],
   "skills": "./skills/",
   "commands": "./commands/",

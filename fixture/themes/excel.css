@@ -2,7 +2,7 @@
    a green title band, squared flat controls, a green outline with a fill handle for the selection. */
 :root[data-tw-theme='excel'] {
   --xl-band: 147 77% 27.5%;
-  --xl-accent-hover: 147 77% 31.5%; /* the primary button's hover: a lighter green, never a brightness filter */
+  --xl-accent-hover: 147 77% 29.5%; /* the primary button's hover: a lighter green, never a brightness filter */
   --xl-head: 0 0% 94.1%;
   --xl-head-text: 0 0% 26.7%;
   --xl-grid: 0 0% 83.1%;
@@ -39,6 +39,7 @@
   --th-nav-active-text: hsl(var(--th-accent));
   --th-seg-bg: transparent;
   --th-seg-active-bg: hsl(var(--th-select-bg));
+  --th-seg-active-text: hsl(var(--th-select-text));
   --th-seg-active-shadow: inset 0 0 0 1px hsl(var(--th-accent));
   --th-row-selected: hsl(var(--th-select-bg));
   --th-radius-sm: 2px;
@@ -51,6 +52,10 @@
   --th-display-weight: 600;
   --th-display-tracking: 0;
   --th-dur: 80ms;
+  --th-enter-dur: 0ms;
+  --th-enter-ease: linear;
+  --th-enter-y: 0px;
+  --th-enter-scale: 1;
 }
 :root[data-tw-theme='excel'].dark {
   --xl-accent-hover: 151 50% 57.5%;
@@ -114,7 +119,7 @@
 :root[data-tw-theme='excel'] .seg { padding: 0; }
 :root[data-tw-theme='excel'] .seg-item { border-radius: 2px; }
 :root[data-tw-theme='excel'] .seg-item:hover { background: hsl(var(--th-surface-2)); }
-:root[data-tw-theme='excel'] .seg-item:is([aria-selected='true'], [aria-pressed='true']) { background: var(--th-seg-active-bg); color: hsl(var(--th-select-text)); font-weight: 600; }
+:root[data-tw-theme='excel'] .seg-item:is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']) { background: var(--th-seg-active-bg); font-weight: 600; }
 :root[data-tw-theme='excel'] .tab[aria-selected='true'] { color: hsl(var(--th-accent)); font-weight: 700; border-bottom-width: 3px; }
 :root[data-tw-theme='excel'] .btn { font-weight: 600; }
 :root[data-tw-theme='excel'] :is(.field, .search input):focus-visible { outline-offset: -1px; border-color: hsl(var(--th-ring)); }

@@ -48,6 +48,10 @@
   --th-display-weight: 600;
   --th-display-tracking: -0.025em;
   --th-dur: 200ms;
+  --th-enter-dur: 260ms;
+  --th-enter-ease: cubic-bezier(.4, 0, .1, 1);
+  --th-enter-y: 6px;
+  --th-enter-scale: 1;
 }
 :root[data-tw-theme='liquid-metal'].dark {
   --th-bg: 220 10% 8%;

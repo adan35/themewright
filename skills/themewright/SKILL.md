@@ -1,7 +1,7 @@
 ---
 name: themewright
-description: Create, apply, improve, audit or extend premium application themes (Glass, Soft UI / neumorphism, Aurora / mesh gradients, Liquid Metal / chrome, Neubrutalism, Chonkpop / playful pop-brutalism, Excel / spreadsheet look, or new ones) across an existing app, with measured components, responsive layouts, accessibility and real visual verification. Use when the user says "ThemeWright", asks to add or restyle app themes, make an app look premium with one of these styles, polish forms/tables across themes, audit themes, add a new theme, remember a theme preference, or resume a theme run.
-version: 0.6.0
+description: Create, apply, improve, audit or extend premium application themes (Glass, Soft UI / neumorphism, Aurora / mesh gradients, Liquid Metal / chrome, Neubrutalism, Chonkpop / playful pop-brutalism, Excel / spreadsheet look, Halo / Apple-style with floating glass controls, or new ones) across an existing app, with measured components, responsive layouts, accessibility and real visual verification. Use when the user says "ThemeWright", asks to add or restyle app themes, make an app look premium with one of these styles, polish forms/tables across themes, audit themes, add a new theme, remember a theme preference, or resume a theme run.
+version: 0.7.0
 license: MIT
 ---
 
@@ -45,12 +45,21 @@ Start with `TW run start "<request>"` (prints the plan and a run id). Checkpoint
 4. **load-specs** — `TW prefs effective --project .` and `TW show <theme>` for each theme in scope. Only explicit preferences are defaults; inferred ones are hints.
 5. **contract** — write `.themewright/runs/<runId>/contract.md`: themes, token mapping (app tokens ↔ `--th-*` vocabulary), scale (type, spacing, control heights, radii, borders, icon sizes, row density), breakpoints chosen from content, what will not change, and acceptance checks pulled from each theme's `acceptance` list and `references/quality-contract.md`.
 6. **baseline** — if the app can run, capture before-screenshots with `node <skill>/bin/verify.mjs` (see `references/verification.md`). If it cannot run, say so and continue.
-7. **primitives** — read `references/app-patterns.md` (and `references/data-screens.md` when the app has list or table screens), then improve shared tokens and primitives first (one field look, button `loading`, depth and density as variables, `data-slot` hooks, page header, filter row, empty/error/save-bar states, data table) so themes restyle through tokens, not per-page overrides. Keep existing component APIs.
-8. **implement** — appearance is four axes on `<html>` (light/dark, theme, density, brand scheme); keep them independent. One stylesheet per theme scoped to `[data-tw-theme="<id>"]` (or the app's existing theme mechanism), light and dark. Cover every surface in the quality contract, including portals, toasts, menus, date pickers and third-party widgets. No scattered hard-coded values.
+7. **primitives** — read `references/app-patterns.md` (and `references/data-screens.md` when the app has list or table screens, `references/motion-signatures.md` for overlays), then improve shared tokens and primitives first (one field look, button `loading`, depth and density as variables, `data-slot` hooks, page header, filter row, empty/error/save-bar states, data table) so themes restyle through tokens, not per-page overrides. Keep existing component APIs.
+8. **implement** — start from the theme's own working stylesheet, `themes/<id>/theme.css` (the one the browser checks run on; fonts in `themes/fonts/`): map its selectors to the app's components instead of writing the look again from the spec. appearance is four axes on `<html>` (light/dark, theme, density, brand scheme); keep them independent. One stylesheet per theme scoped to `[data-tw-theme="<id>"]` (or the app's existing theme mechanism), light and dark. Cover every surface in the quality contract, including portals, toasts, menus, date pickers and third-party widgets. No scattered hard-coded values.
 9. **integrate** — theme picker in the app's existing settings/appearance area, persistence, first-paint boot (`TW integrate --html index.html --themes ... --initial none|<id>`), reduced-motion and the persistent motion-pause preference for themes with ambient motion. Respect SSR/hydration (boot script before paint, no mismatch).
 10. **verify** — run functional checks (build, type-check, lint, existing tests) and `verify.mjs` across themes × light/dark × 360/390/768/1024/1440/1920 (+ widths where your layout changes). Look at the screenshots yourself. Then the checks `verify.mjs` cannot make (`references/verification.md`, steps 3–5): scan the theme stylesheets for rules that move what holds text, list the app's own hover lifts and press shrinks on text controls and cancel them under the theme, and run `frames.mjs` in a headed browser. It opens a window and takes a few minutes per page (every labelled control is hovered and pressed); where there is no display, report that it did not run.
 11. **fix** — walk `references/polish-checklist.md` for every theme in scope (if the app has a density switch, run `verify.mjs` once more in compact and read `first row y / row h`), then fix meaningful defects (broken layout, contrast, invisible focus, overflow, unreadable data, motion that ignores preferences), re-run the affected checks. Bounded: at most 3 fix rounds; stop polishing cosmetics once acceptance checks pass.
 12. **report** — `.themewright/runs/<runId>/report.md`: what changed, themes, files, checks actually run with results, screenshots, integrations status, known limits, what was not verified. Then mark `report` done.
+
+## Hand over to the other skills of the plugin
+| When the request is about | Use |
+|---|---|
+| a new screen or site, not a theme for an existing app | `studio` |
+| animation, gestures, loading and undo feedback | `motion` (its kit reads the `--th-*` tokens, so it follows every theme) |
+| "is this good?", a check before shipping | `design-review`; run its checker in step 10 as well, with the theme's own traits allowed |
+| use without a mouse | `keyboard-first`, only when asked |
+| a spreadsheet screen | `sheet-view` |
 
 ## Adding or improving a theme
 - New: `TW scaffold "Editorial"` → fill every field of `theme.json` and `spec.md` (design intent, tokens, surfaces, typography, geometry, components, states, appearance, motion, accessibility & fallbacks, performance, anti-patterns, acceptance, evals) → `TW validate .themewright/themes/editorial` → implement like any other theme. No orchestrator or router changes are needed: the registry discovers it. Built-in contributions use `--builtin`.

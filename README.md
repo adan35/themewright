@@ -2,29 +2,114 @@
 
 **Crafted themes. Exceptional experiences.**
 
-ThemeWright is an agent skill plus a small zero-dependency CLI for Claude Code. It turns one request, such as `ThemeWright: apply Glass and Aurora only`, into a complete, consistent theme implementation across an existing app. It ships seven distinct design systems: **Glass, Soft UI, Aurora, Liquid Metal, Neubrutalism, Chonkpop and Excel**. Each comes with measured components, light and dark appearances, reduced-motion and forced-colors behaviour, and real browser verification. You can add your own themes without touching the core.
+A Claude Code plugin that designs, restyles, animates and reviews real interfaces. Six skills, four agents, eight complete themes and a kit of 19 interactions. Nothing here is only a prompt: the themes, the components and the checks are working files, and they run in a real browser before every release.
 
-![Neubrutalism](docs/screenshots/neubrutalism-light-1440.png)
+```
+/plugin marketplace add adan35/themewright
+/plugin install themewright@themewright
+```
 
-| Glass | Soft UI | Aurora | Liquid Metal | Chonkpop | Excel |
-|---|---|---|---|---|---|
-| ![](docs/screenshots/glass-light-1440.png) | ![](docs/screenshots/soft-ui-light-1440.png) | ![](docs/screenshots/aurora-light-1440.png) | ![](docs/screenshots/liquid-metal-light-1440.png) | ![](docs/screenshots/chonkpop-light-1440.png) | ![](docs/screenshots/excel-light-1440.png) |
-| ![](docs/screenshots/glass-dark-1440.png) | ![](docs/screenshots/soft-ui-dark-1440.png) | ![](docs/screenshots/aurora-dark-1440.png) | ![](docs/screenshots/liquid-metal-dark-1440.png) | ![](docs/screenshots/chonkpop-dark-1440.png) | ![](docs/screenshots/excel-dark-1440.png) |
+![The Halo theme: solid content under one floating layer of glass](docs/screenshots/halo-light-1440.png)
 
-![Excel theme: an invoice table with a selected row](docs/screenshots/excel-table-light.png)
+## Say what you want
+
+| Type | You get |
+|---|---|
+| `/studio a booking screen for a pottery studio` | A new screen with an idea taken from its subject, every state, light and dark |
+| `/themewright apply Halo` | Your existing app in a complete theme, checked at six widths |
+| `/motion make the dialogs feel smooth` | Real springs, undo, loading and gesture feedback that respects reduced motion |
+| `/design-review the checkout` | The few findings that matter, ranked, with the fix |
+| `/keyboard-first add shortcuts` | Every action by key, changeable, with a cheat sheet |
+| `/sheet-view on the orders page` | A working Excel-like sheet that opens and saves `.xlsx` |
+
+They work together: `studio` builds on the tokens the themes use, the motion kit takes its colours from the theme, and `design-review` has the last word.
+
+## Eight themes
+
+Each is a design system of its own, not a palette swap: materials, type, geometry, states, and its own way of opening a dialog. All of them come as a working stylesheet with light, dark, compact density, reduced motion and high contrast.
+
+| Halo | Glass | Soft UI | Aurora |
+|---|---|---|---|
+| ![](docs/screenshots/halo-light-1440.png) | ![](docs/screenshots/glass-light-1440.png) | ![](docs/screenshots/soft-ui-light-1440.png) | ![](docs/screenshots/aurora-light-1440.png) |
+| ![](docs/screenshots/halo-dark-1440.png) | ![](docs/screenshots/glass-dark-1440.png) | ![](docs/screenshots/soft-ui-dark-1440.png) | ![](docs/screenshots/aurora-dark-1440.png) |
+
+| Liquid Metal | Neubrutalism | Chonkpop | Excel |
+|---|---|---|---|
+| ![](docs/screenshots/liquid-metal-light-1440.png) | ![](docs/screenshots/neubrutalism-light-1440.png) | ![](docs/screenshots/chonkpop-light-1440.png) | ![](docs/screenshots/excel-light-1440.png) |
+| ![](docs/screenshots/liquid-metal-dark-1440.png) | ![](docs/screenshots/neubrutalism-dark-1440.png) | ![](docs/screenshots/chonkpop-dark-1440.png) | ![](docs/screenshots/excel-dark-1440.png) |
+
+**Halo** follows Apple's own advice for its glass: only the layer that floats is glass, the content under it stays solid, corners share a centre, and things settle on real springs. Without blur support, on slow devices or when someone asks for less transparency it turns solid.
 
 All screenshots come from the bundled fixture app, rendered by `npm run e2e`.
 
-## How it works
+## Studio: made for its subject
+
+![A pottery studio's kiln schedule; the colour of heat is the only strong colour](docs/screenshots/kiln-light.png)
+
+Generated pages look alike because they start from a style. `studio` starts from the subject and takes one idea that carries information. In this example it is the colour of heat, on a firing curve you can drag. It brings:
+
+- **A palette from one brand colour.** `palette.mjs "#3f6f66"` prints light and dark tokens. Every text pair is 4.5:1 or better for any colour you give it, and it tells you when your brand colour had to move.
+- **Screen guides** for dashboards, lists, forms, onboarding, sign-in, checkout, search, landing pages, pricing and empty states.
+- **The small things**: a checklist of details people feel but do not name.
+
+## Motion: the last five percent, ready to paste
+
+![The interaction gallery](docs/screenshots/details-light.png)
+
+Nineteen interactions in plain CSS and JavaScript, no dependencies, for any framework. A button that keeps its width while it saves. Hold to delete. Toasts that stack, pause while you read, and undo. A sheet you can throw. A command palette. A one-time code that takes a paste. Lists whose rows travel. Dark mode that opens from the button.
+
+Each one works by mouse, touch and keyboard, speaks to screen readers and calms down under reduced motion. To try them, serve the repository with any static server and open `/skills/motion/examples/index.html`.
+
+## Design review: a checker and a pair of eyes
+
+```bash
+node skills/design-review/bin/lint.mjs src
+```
+```
+src/Card.tsx:14  error  nameless-button
+    a button with only an icon and no name: add aria-label
+src/hero.css:8  tell  purple-gradient
+    the purple-to-blue gradient is the best-known sign of a generated page: pick a colour from the subject
+```
+Twenty-five rules for CSS, HTML, JSX, TSX, Vue, Svelte and Astro. No install, no build, and an exit code for your CI. Then the skill looks at the rendered screen, because a clean run is where a review starts.
+
+## Agents
+
+Claude calls these by itself when they fit, or ask for one by name.
+
+| Agent | Give it | It returns |
+|---|---|---|
+| `design-director` | a brief, sketch or screenshot | two directions that differ in idea, one recommendation, tokens |
+| `design-critic` | a finished screen | a verdict and at most seven ranked findings |
+| `motion-engineer` | something that feels stiff or janky | working motion, and a list of what moves and why |
+| `accessibility-auditor` | a screen before it ships | who is stopped, where, and the smallest fix |
+
+## Keyboard-first
+
+One registry for every shortcut (`kit/keys.js`, no dependencies): chips on the buttons, clashes refused, changeable keys, a searchable cheat sheet, and every hint revealed while Ctrl or ⌘ is held. Typing always wins over a shortcut. It changes behaviour, so it only runs when you ask for it.
+
+## Sheet view
+
+![The sheet view with a filter open](docs/screenshots/sheet-view-light.png)
+
+The spreadsheet screen of the MyDocs app as one `<sheet-view>` element for plain HTML, React, Vue, Svelte, Angular, Electron, Tauri or Capacitor: formulas, filters, sheet tabs, colours, undo, autosave, `.xlsx` and `.csv`.
+
+```html
+<script type="module" src="sheet-view.js"></script>
+<sheet-view theme="auto" style="height: 70vh"></sheet-view>
+```
+Copy `skills/sheet-view/dist/` into your app, or ask for it. To try it, serve `skills/sheet-view/` and open `/examples/index.html`.
+
+## How the theme engine works
 
 | Part | What it does |
 |---|---|
 | `skills/themewright/SKILL.md` | The agent workflow. It interprets the request, inspects the app, records a design contract, implements, verifies, fixes and reports. |
 | `skills/themewright/bin/themewright.mjs` | The deterministic half. It resolves scope, validates themes, scaffolds new themes, stores preferences and checkpoints, and wires everything idempotently. |
 | `skills/themewright/themes/<id>/` | Versioned theme specs (`theme.json` plus `spec.md`), loaded on demand. |
-| `skills/themewright/bin/verify.mjs` | Playwright harness. It runs every theme × light/dark × 360–1920 px and checks overflow, contrast (worst case over translucent and gradient layers), target size, keyboard focus, reduced motion and axe-core. |
+| `skills/themewright/bin/verify.mjs` | Playwright harness. It runs every theme × light/dark × 360–1920 px and checks overflow, contrast (from the styles, and from the pixels at rest, hovered and pressed), target size, keyboard focus, reduced motion and axe-core. |
 | `skills/themewright/bin/frames.mjs` | The check `verify.mjs` cannot make: it hovers and presses every labelled control in a **headed** Chromium at 100%, 125% and 150% scaling and fails when a label's edge sharpness drops below 85% of rest (each frame is read against the same state with nothing moving), or when a transform, a filter or an opacity appears on the control or a parent on hover or press. Headless does not reproduce the blur. It also scans stylesheets statically for rules that move something that may hold text. |
-| `.claude-plugin/` and `commands/` | Plugin wrapper that adds a `/themewright` command. |
+| `skills/themewright/themes/<id>/` | The theme itself: `spec.md`, `theme.json` and the working `theme.css`. |
 
 Scope never comes from keyword guessing. `TW plan` parses the request clause by clause, handling aliases, negation, comparisons and subsets. Then a resolver applies these rules:
 
@@ -40,25 +125,20 @@ Scope never comes from keyword guessing. `TW plan` parses the request clause by 
 
 An agent may write the intent JSON itself. It goes through the same validation.
 
-## Install
+## Other ways to install
 
-Requires Node ≥ 20. Nothing is installed globally unless you ask for it.
+The scripts need Node 20 or newer. Nothing is installed globally unless you ask for it.
 
-**As a Claude Code plugin** (adds `/themewright`):
-```bash
-git clone <this repo> themewright
-claude plugin marketplace add ./themewright
-claude plugin install themewright@themewright
-```
+**From a clone:** `claude plugin marketplace add ./themewright`, then `claude plugin install themewright@themewright`.
 
-**As a project skill.** This copies one folder and changes nothing else:
+**Only the theme skill, into one project.** This copies one folder and changes nothing else:
 ```bash
 node themewright/skills/themewright/bin/themewright.mjs install --project /path/to/app
 # -> /path/to/app/.claude/skills/themewright   (refuses to overwrite a folder it did not create)
 ```
 Use `--personal` instead of `--project` to install into `~/.claude/skills`. For Claude Desktop or claude.ai, zip `skills/themewright/` and upload it as a skill. That route has not been tested here.
 
-## Use
+## Theme requests
 
 In Claude Code:
 ```
@@ -117,23 +197,6 @@ Preferences are layered: toolkit defaults → personal (`~/.config/themewright/`
 
 `TW integrations` looks for Frontend Design, Taste (`design-taste-frontend`), UI UX Pro Max, shadcn/ui and Impeccable. ThemeWright works without any of them and does not redistribute their content. See `references/integrations.md` for how conflicts are resolved. For example, Aurora keeps its gradients even when a generic rule says "no gradients".
 
-## Keyboard-first (separate skill)
-
-The plugin also ships `keyboard-first` (`/keyboard-first`): an opt-in skill that makes an app usable without a mouse. It covers one key registry with user-changeable shortcuts, a key for every action, arrow keys between controls, type-anywhere search, Ctrl+Enter / Esc, PgUp/PgDn paging and visible key chips. It changes behaviour, so it only runs when you ask for it; ThemeWright itself never adds key handlers.
-
-## Sheet view (separate skill)
-
-![The sheet view with a filter open](docs/screenshots/sheet-view-light.png)
-
-The plugin also ships `sheet-view` (`/sheet-view`): the spreadsheet screen of the MyDocs app as one ready-made `<sheet-view>` element. It brings the grid, formula bar, toolbar, sheet tabs, column filters, colors, keyboard use, autosave and `.xlsx`/`.csv` files to any web app: plain HTML, React, Vue, Svelte, Angular, Electron, Tauri or Capacitor.
-
-```html
-<script type="module" src="sheet-view.js"></script>
-<sheet-view theme="auto" style="height: 70vh"></sheet-view>
-```
-
-Copy `skills/sheet-view/dist/` into your app, or ask for it: `/sheet-view on the orders page`. To try it, serve `skills/sheet-view/` with any static server and open `/examples/index.html`.
-
 ## Development
 
 ```bash
@@ -141,7 +204,11 @@ npm test            # unit tests + scope evaluations (node:test, no deps)
 npm run validate    # theme registry
 npm i && npx playwright install chromium && npm run e2e   # fixture app: functional + visual/a11y
 npm run e2e:frames   # fixture app, headed browser: label sharpness on hover and press at 100/125/150% (opens a window)
-npm run e2e:sheet   # sheet view: functional + a11y
+npm run e2e:details  # motion kit and the studio example: every interaction by pointer and keyboard, axe
+npm run e2e:keys     # shortcut kit
+npm run e2e:readable # every text in every theme and demo, light and dark, in every state (--themes, --only to narrow it)
+npm run e2e:sheet    # sheet view: functional + a11y
+npm run sync         # copy the fixture's stylesheets into the skills after editing them
 ```
 
 ## Troubleshooting

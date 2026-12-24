@@ -19,7 +19,7 @@ const where = (rule) => [rule.scope, rule.selector].filter(Boolean).join(' / ')
 const chonkpop = () => rules(stylesheet('chonkpop'))
 
 test('every theme stylesheet: nothing that holds text moves', () => {
-  assert.deepEqual(themeIds, ['aurora', 'chonkpop', 'excel', 'glass', 'liquid-metal', 'neubrutalism', 'soft-ui'])
+  assert.deepEqual(themeIds, ['aurora', 'chonkpop', 'excel', 'glass', 'halo', 'liquid-metal', 'neubrutalism', 'soft-ui'])
   for (const id of themeIds) {
     assert.deepEqual(movingRules(stylesheet(id)), [], `${id}.css moves something that may hold text`)
   }
@@ -56,7 +56,7 @@ test('chonkpop: a button sinks into its shadow by layout, never by a transform',
 
 test('chonkpop: a toggle that is on stays readable while it is hovered and held down', () => {
   const all = chonkpop()
-  const selected = (selector) => /:is\(\[aria-pressed='true'\], \[aria-selected='true'\]\)/.test(selector)
+  const selected = (selector) => /:is\(\[aria-pressed='true'\], \[aria-selected='true'\](, \[aria-checked='true'\])?\)/.test(selector)
 
   // A ghost button has no shadow to press into, so the press is a wash. Such a toggle is blurple with a white label:
   // the grey wash under white is 1.7:1, so the wash must skip it, and it must keep a blurple fill of its own.

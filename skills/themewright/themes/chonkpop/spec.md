@@ -1,4 +1,4 @@
-# Chonkpop — implementation spec (v1.3.0)
+# Chonkpop — implementation spec (v1.4.0)
 
 Load this when implementing or improving Chonkpop. `theme.json` is the summary; this file is the build sheet.
 Look and colours were measured from the computed CSS of sentry.io (Dec 2026). How controls behave (which states sink, what is flat, series order) was checked against the source of Sentry's own component library, `static/packages/scraps` in getsentry/sentry (Dec 2026). Copy the feel, never the brand: no Sentry name, logo, mascots, illustrations, copy, or their proprietary WonkyChonk font.
@@ -88,3 +88,6 @@ Every combination of selected, hover and pressed keeps 4.5:1. Check the ones peo
 For landing pages built in this style (hero, logo marquee, scroll-driven reveals, logo animation), use the kit in `marketing/`: `tokens.css` (tokens + press buttons + scroll fx), `lively.js` (mouse-follow, hover zap/peek, scroll-inertia wobble, sliding nav pill, header fold, drag-glide, copy), `starter.html`, and notes on motion, components, type and icons.
 
 Field lessons. v1.1 moved buttons with a transform, and labels in a point-of-sale app went soft under the pointer. v1.2 answered by not moving them at all, which lost the one gesture sentry.io is known for. v1.3 has both: the press is back, by layout. Also from the field: the grey ghost press wash under the white label of a toggle that was on read 1.7:1, so toggles that are on skip it. Check with `test/chonkpop.test.mjs`, `bin/frames.mjs` (headed Chrome) and `npm run e2e`. Shared patterns: `references/app-patterns.md`.
+
+## Overlay motion
+Overlays pop from 96% on the 300ms spring. Tokens `--th-enter-dur`, `--th-enter-ease`, `--th-enter-y`, `--th-enter-scale`; every theme leaves in 120ms. All themes side by side: `references/motion-signatures.md`.

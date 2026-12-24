@@ -1,0 +1,42 @@
+/* celadon: made by palette.mjs. Every text pair is 4.5:1 or better, every control edge 3:1. */
+:root {
+  --th-bg: 214 54% 96.8%;
+  --th-surface: 0 0% 100%;
+  --th-surface-2: 214 30% 94.1%;
+  --th-text: 214 13% 8.9%;
+  --th-muted: 214 4% 39.2%;
+  --th-border: 214 4% 55.9%;
+  --th-rule: 214 15% 88%;
+  --th-select-bg: 167 55% 90.2%;
+  --th-accent: 169 28% 34.1%;
+  --th-accent-text: 0 0% 100%;
+  --th-chart-1: 169 28% 34.1%;
+  --th-ring: 169 28% 34.1%;
+  --th-select: 169 28% 34.1%;
+  --th-select-text: 214 13% 8.9%;
+  --th-chart-2: 214 6% 72.2%;
+  --th-danger: 0 67% 45.5%;
+  --th-success: 151 83% 25.5%;
+  --th-warning: 35 98% 29.7%;
+}
+:root.dark {
+  --th-bg: 214 18% 6.3%;
+  --th-surface: 214 12% 10.2%;
+  --th-surface-2: 214 9% 14.4%;
+  --th-text: 214 32% 94.5%;
+  --th-muted: 214 5% 64.9%;
+  --th-border: 214 4% 41.5%;
+  --th-rule: 214 7% 19.2%;
+  --th-select-bg: 172 100% 10.7%;
+  --th-accent: 168 23% 57%;
+  --th-accent-text: 214 18% 6.3%;
+  --th-chart-1: 168 23% 57%;
+  --th-ring: 168 23% 57%;
+  --th-select: 168 23% 57%;
+  --th-select-text: 214 32% 94.5%;
+  --th-chart-2: 214 4% 33.7%;
+  --th-danger: 6 99% 74.8%;
+  --th-success: 143 45% 60.5%;
+  --th-warning: 30 73% 62.5%;
+}
+

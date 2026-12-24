@@ -6,6 +6,25 @@ Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unre
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+### Added
+- Skill `studio` (`/studio`): design a new screen, app or site from its subject. Guides for direction, ten kinds of screens and the small details; `bin/palette.mjs` makes accessible light and dark tokens from one brand colour; `kit/foundation.css`; a finished example (`examples/kiln/`).
+- Skill `motion` (`/motion`): 19 accessible interactions without dependencies (busy button, hold to delete, stacking undo toasts, throwable sheet, command palette, gliding tabs, one-time code, unsaved-changes bar, moving lists, appearance reveal and more), real springs for CSS (`bin/spring.mjs`), rules, and a gallery in every theme.
+- Skill `design-review` (`/design-review`): `bin/lint.mjs`, 25 rules for craft mistakes and generated-looking habits in CSS, HTML, JSX, TSX, Vue, Svelte and Astro, and a ranked review by eye.
+- Agents `design-director`, `design-critic`, `motion-engineer`, `accessibility-auditor`.
+- Theme **Halo** 1.0.0 (Apple-style): solid content under one floating layer of glass, concentric corners, springs. Solid without blur support, with reduced transparency, on slow devices and in high contrast.
+- Every theme opens its overlays its own way (`--th-enter-*`, `references/motion-signatures.md`) and ships as a working stylesheet, `themes/<id>/theme.css`. Minor version bump for all seven older themes.
+- `keyboard-first` 0.2.0: `kit/keys.js` and `kit/keys.css`, the registry ready made: contexts, clashes, changeable keys, chips, a cheat sheet, and hints while Ctrl or ⌘ is held.
+- `sheet-view` 0.2.0: a copied range keeps a moving edge until Esc or a change; the figures in the stats bar copy themselves.
+- `npm run sync`, `npm run e2e:details`, `npm run e2e:keys`; the first is checked by `npm test`, the others run in CI.
+- `npm run e2e:readable`: every text of every demo, in all themes, light and dark, phone and desktop, at rest, selected, hovered, pressed, focused and in open overlays, judged by pixels. Runs in CI, and `verify.mjs` does the same for your app (`lib/readable.mjs`).
+### Fixed
+- Text that was hard to read in 119 places: the selected choice of a radio-style segment (Neubrutalism dark 1.2:1, Chonkpop), search placeholders, shortcut chips, red words on coloured or hovered buttons and menu items, matched letters in the command palette, Excel's hovered primary button, Glass's logo mark, code comments in the Chonkpop landing page. New token `--th-seg-active-text`.
+- Motion gallery: headings no longer show between the buttons of the top bar.
+### Changed
+- README rewritten around what each command gives you.
+- Fixture: full-height parts use `dvh`, so phone browser bars do not cover them.
+
 ## [0.6.0] - 2026-12-22
 ### Added
 - New skill `sheet-view` (v0.1.0, `/sheet-view`): the Excel-like sheet view of MyDocs as one `<sheet-view>` element for any web app. Grid with frozen headers, formula bar and formulas, toolbar, sheet tabs with colors and a menu, column filters, sort, move and resize, cell colors, copy/paste, undo, autosave, `.xlsx`/`.csv`, light and dark. Ships the built bundle, its full source and tests, a demo page, and guides for frameworks, the API and the design.

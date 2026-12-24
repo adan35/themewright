@@ -145,7 +145,7 @@ code { font-family: var(--font-mono); font-weight: 600; padding: .1em .35em; bor
 .codeblock:hover .codeblock__face { translate: calc(var(--depth) / 2) calc(var(--depth) / 2); }
 /* One Dark syntax colors (what the site uses) */
 .tok-k { color: #c678dd; } .tok-s { color: #98c379; } .tok-f { color: #61afef; }
-.tok-n { color: #d19a66; } .tok-t { color: #e06c75; } .tok-c { color: #7f848e; font-style: italic; }
+.tok-n { color: #d19a66; } .tok-t { color: #e06c75; } .tok-c { color: #9299a6; font-style: italic; }
 
 /* ---------- 7. Logo river (infinite marquee) ---------- */
 /* <div class="river"><div class="river-row">[logos ×2]</div></div> */

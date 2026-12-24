@@ -1,0 +1,137 @@
+/* Excel (ThemeWright spec v1.0.0). Worksheet: white cells on gray chrome, hairline gridlines,
+   a green title band, squared flat controls, a green outline with a fill handle for the selection. */
+:root[data-tw-theme='excel'] {
+  --xl-band: 147 77% 27.5%;
+  --xl-accent-hover: 147 77% 29.5%; /* the primary button's hover: a lighter green, never a brightness filter */
+  --xl-head: 0 0% 94.1%;
+  --xl-head-text: 0 0% 26.7%;
+  --xl-grid: 0 0% 83.1%;
+  --th-bg: 0 0% 95.3%;
+  --th-surface: 0 0% 100%;
+  --th-surface-2: 0 0% 92.9%;
+  --th-text: 0 0% 14.1%;
+  --th-muted: 0 0% 34.9%;
+  --th-border: 0 0% 54.1%;
+  --th-rule: 0 0% 83.1%;
+  --th-accent: 147 77% 27.5%;
+  --th-accent-text: 0 0% 100%;
+  --th-select: 147 77% 27.5%;
+  --th-select-bg: 144 42% 90.6%;
+  --th-select-text: 0 0% 10.6%;
+  --th-danger: 3 71% 41%;
+  --th-success: 147 75% 23.9%;
+  --th-warning: 33 100% 27.1%;
+  --th-ring: 147 77% 27.5%;
+  --th-chart-1: 218 52% 51.8%;
+  --th-chart-2: 24 84% 42%;
+
+  --th-card-border: 1px solid hsl(var(--xl-grid));
+  --th-float-border: 1px solid hsl(var(--xl-grid));
+  --th-btn-border: 1px solid transparent;
+  --th-btn-shadow: none;
+  --th-btn-shadow-hover: none;
+  --th-btn-shadow-pressed: inset 0 0 0 1px hsl(var(--th-text) / .25);
+  --th-press: none;
+  --th-shadow-sm: none;
+  --th-shadow: none;
+  --th-shadow-lg: 0 4px 14px hsl(0 0% 0% / .18);
+  --th-nav-active-bg: hsl(var(--th-surface));
+  --th-nav-active-text: hsl(var(--th-accent));
+  --th-seg-bg: transparent;
+  --th-seg-active-bg: hsl(var(--th-select-bg));
+  --th-seg-active-text: hsl(var(--th-select-text));
+  --th-seg-active-shadow: inset 0 0 0 1px hsl(var(--th-accent));
+  --th-row-selected: hsl(var(--th-select-bg));
+  --th-radius-sm: 2px;
+  --th-radius: 2px;
+  --th-radius-lg: 2px;
+  --th-radius-xl: 4px;
+  /* Carlito has Calibri's widths, so Linux keeps the same columns */
+  --th-font-body: 'Aptos Narrow', Aptos, Calibri, Carlito, 'Segoe UI', system-ui, sans-serif;
+  --th-font-display: Aptos, Calibri, Carlito, 'Segoe UI', system-ui, sans-serif;
+  --th-display-weight: 600;
+  --th-display-tracking: 0;
+  --th-dur: 80ms;
+  --th-enter-dur: 0ms;
+  --th-enter-ease: linear;
+  --th-enter-y: 0px;
+  --th-enter-scale: 1;
+}
+:root[data-tw-theme='excel'].dark {
+  --xl-accent-hover: 151 50% 57.5%;
+  --xl-band: 148 74% 20.8%;
+  --xl-head: 0 0% 20%;
+  --xl-head-text: 0 0% 81.6%;
+  --xl-grid: 0 0% 27.1%;
+  --th-bg: 0 0% 12.2%;
+  --th-surface: 0 0% 16.1%;
+  --th-surface-2: 0 0% 22%;
+  --th-text: 0 0% 94.1%;
+  --th-muted: 0 0% 72.2%;
+  --th-border: 0 0% 54.1%;
+  --th-rule: 0 0% 27.1%;
+  --th-accent: 151 50% 53.1%;
+  --th-accent-text: 146 53% 9.2%;
+  --th-select: 151 50% 53.1%;
+  --th-select-bg: 149 44% 20.2%;
+  --th-select-text: 0 0% 100%;
+  --th-danger: 5 100% 78.2%;
+  --th-success: 150 56% 63.7%;
+  --th-warning: 35 88% 66.1%;
+  --th-ring: 151 50% 53.1%;
+  --th-chart-1: 219 67% 70%;
+  --th-chart-2: 23 83% 64.7%;
+  --th-shadow-lg: 0 6px 20px hsl(0 0% 0% / .5);
+}
+
+/* Title band: the one large green area. Its controls are white on green. */
+:root[data-tw-theme='excel'] .topbar { background: hsl(var(--xl-band)); color: hsl(0 0% 100%); border-bottom: 0; --th-ring: 0 0% 100%; }
+:root[data-tw-theme='excel'] .topbar .btn-ghost { color: inherit; }
+:root[data-tw-theme='excel'] .topbar .btn-ghost:hover { background: hsl(0 0% 0% / .2); }
+/* The app brightens a hovered primary button with a filter. A filter drops sub-pixel text rendering, so the fill lightens instead. */
+:root[data-tw-theme='excel'] .btn-primary:hover:not(:disabled) { filter: none; background: hsl(var(--xl-accent-hover)); }
+:root[data-tw-theme='excel'] .topbar :is(.search input, .field) { color: hsl(var(--th-text)); border-color: transparent; }
+:root[data-tw-theme='excel'].dark .topbar :is(.search input, .field) { border-color: hsl(0 0% 100% / .6); }
+:root[data-tw-theme='excel'] .sidebar { background: hsl(var(--xl-head)); }
+:root[data-tw-theme='excel'] .nav a[aria-current='page'] { box-shadow: inset 3px 0 0 hsl(var(--th-accent)); }
+
+/* Ranges: the summary cards are neighbouring cells that share their gridlines */
+:root[data-tw-theme='excel'] .kpis { gap: 0; padding: 1px 0 0 1px; }
+:root[data-tw-theme='excel'] .kpi { margin: -1px 0 0 -1px; border-radius: 0; }
+:root[data-tw-theme='excel'] h1 { font-size: 24px; }
+
+/* Worksheet: gridlines both ways, gray headings, the selection outlined in green with its fill handle */
+:root[data-tw-theme='excel'] .table-wrap { border: 1px solid hsl(var(--xl-grid)); border-radius: 0; }
+:root[data-tw-theme='excel'] table.data th { background: hsl(var(--xl-head)); color: hsl(var(--xl-head-text)); font-weight: 400; font-size: 13px; text-align: center; text-transform: none; letter-spacing: 0; }
+:root[data-tw-theme='excel'] table.data:has(tbody tr[aria-selected='true']) th { border-bottom: 2px solid hsl(var(--th-accent)); }
+:root[data-tw-theme='excel'] table.data td.inv strong { font-weight: 400; }
+:root[data-tw-theme='excel'] table.data tbody tr[aria-selected='true'] { outline: 2px solid hsl(var(--th-accent)); outline-offset: -2px; color: hsl(var(--th-select-text)); }
+@media (min-width: 641px) { /* phones show rows as cards: no column lines or handle */
+  :root[data-tw-theme='excel'] table.data :is(th + th, td + td) { border-left: 1px solid hsl(var(--xl-grid)); }
+  :root[data-tw-theme='excel'] table.data tbody tr[aria-selected='true'] td:last-child { position: relative; }
+  :root[data-tw-theme='excel'] table.data tbody tr[aria-selected='true'] td:last-child::after { content: ''; position: absolute; right: 0; bottom: 0; width: 7px; height: 7px; background: hsl(var(--th-accent)); border: solid hsl(var(--th-surface)); border-width: 1px 0 0 1px; }
+}
+:root[data-tw-theme='excel'] .badge { padding: 0; background: none; font-weight: 600; border-radius: 0; }
+:root[data-tw-theme='excel'][data-density='compact'] table.data tbody tr[aria-selected='true'] .badge { background: none; box-shadow: none; }
+:root[data-tw-theme='excel'][data-density='compact'] table.data tbody tr[aria-selected='true'] td { background: none; } /* a filled cell would cover the outline */
+
+/* Ribbon toggles and sheet tabs */
+:root[data-tw-theme='excel'] .seg { padding: 0; }
+:root[data-tw-theme='excel'] .seg-item { border-radius: 2px; }
+:root[data-tw-theme='excel'] .seg-item:hover { background: hsl(var(--th-surface-2)); }
+:root[data-tw-theme='excel'] .seg-item:is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']) { background: var(--th-seg-active-bg); font-weight: 600; }
+:root[data-tw-theme='excel'] .tab[aria-selected='true'] { color: hsl(var(--th-accent)); font-weight: 700; border-bottom-width: 3px; }
+:root[data-tw-theme='excel'] .btn { font-weight: 600; }
+:root[data-tw-theme='excel'] :is(.field, .search input):focus-visible { outline-offset: -1px; border-color: hsl(var(--th-ring)); }
+:root[data-tw-theme='excel'] .topbar :is(.field, .search input):focus-visible { outline-offset: 1px; }
+:root[data-tw-theme='excel'] .swatch, :root[data-tw-theme='excel'] .skeleton { border-radius: 0; }
+
+/* An embedded <sheet-view> (skills/sheet-view) takes the same green */
+:root[data-tw-theme='excel'] sheet-view { --sheet-primary: #107c41; --sheet-primary-pressed: #0e5c32; --sheet-primary-solid: #107c41; --sheet-primary-solid-pressed: #0e5c32; --sheet-focus: #107c41; --sheet-primary-soft: #ddf1e5; --sheet-primary-soft-ink: #0e5c32; }
+:root[data-tw-theme='excel'].dark sheet-view { --sheet-primary: #4cc38a; --sheet-primary-pressed: #6fd6a3; --sheet-focus: #4cc38a; --sheet-primary-soft: #1d4a33; --sheet-primary-soft-ink: #d5f2e2; }
+
+@media (prefers-reduced-motion: reduce) { :root[data-tw-theme='excel'] { --th-dur: 0ms; } }
+@media (forced-colors: active) {
+  :root[data-tw-theme='excel'] table.data tbody tr[aria-selected='true'] { outline-color: Highlight; }
+  :root[data-tw-theme='excel'] .nav a[aria-current='page'] { border-left: 3px solid Highlight; }
+}

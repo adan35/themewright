@@ -2,7 +2,7 @@
   "contract": 1,
   "id": "aurora",
   "name": "Aurora",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "aliases": ["mesh gradient", "mesh gradients", "mesh", "liquid light", "northern lights"],
   "intent": "An ambient field of slow, soft colour light behind stable, calm reading surfaces: atmosphere in the background, clarity in the foreground.",
   "characteristics": [
@@ -49,7 +49,7 @@
     "dark": "Deep fields on near-black navy; surfaces 240 25% 11%"
   },
   "motion": {
-    "default": "Field drifts on one transform-only layer, >= 60s loop, small amplitude; pausable with a persistent preference (themewright.motion=paused)",
+    "default": "Field drifts on one transform-only layer, >= 60s loop, small amplitude; pausable with a persistent preference (themewright.motion=paused). Overlays float up 16px over 420ms",
     "reduced": "Static field; the paused preference also forces static"
   },
   "accessibility": {

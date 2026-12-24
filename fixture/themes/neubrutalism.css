@@ -38,6 +38,7 @@
   --th-nav-active-border: 2px solid hsl(var(--nb-ink));
   --th-seg-bg: transparent;
   --th-seg-active-bg: hsl(var(--th-select-bg));
+  --th-seg-active-text: hsl(var(--th-select-text));
   --th-seg-active-shadow: none;
   --th-row-selected: hsl(var(--th-select-bg) / .55);
   --th-scrim: hsl(30 10% 8% / .5);
@@ -50,6 +51,10 @@
   --th-display-tracking: -0.02em;
   --th-ease: cubic-bezier(.3, .8, .4, 1);
   --th-dur: 90ms;
+  --th-enter-dur: 90ms;
+  --th-enter-ease: cubic-bezier(.3, .8, .4, 1);
+  --th-enter-y: 6px;
+  --th-enter-scale: 1;
 }
 :root[data-tw-theme='neubrutalism'].dark {
   --nb-ink: 42 20% 80%;
@@ -64,7 +69,7 @@
   --th-accent: 228 100% 72%;
   --th-accent-text: 30 10% 8%;
   --th-select-bg: 50 100% 58%;
-  --th-danger: 4 85% 66%;
+  --th-danger: 4 90% 72%;
   --th-success: 150 55% 50%;
   --th-warning: 40 95% 58%;
   --th-ring: 228 100% 72%;
@@ -97,7 +102,6 @@
 :root[data-tw-theme='neubrutalism'] .seg { gap: 0; padding: 0; border: 2px solid hsl(var(--nb-ink)); border-radius: var(--th-radius); overflow: hidden; }
 :root[data-tw-theme='neubrutalism'] .seg-item { border-radius: 0; height: 32px; }
 :root[data-tw-theme='neubrutalism'] .seg-item + .seg-item { border-left: 2px solid hsl(var(--nb-ink)); }
-:root[data-tw-theme='neubrutalism'] .seg-item[aria-selected='true'], :root[data-tw-theme='neubrutalism'] .seg-item[aria-pressed='true'] { color: hsl(30 10% 8%); }
 :root[data-tw-theme='neubrutalism'] .tab[aria-selected='true'] { border-bottom-width: 3px; }
 :root[data-tw-theme='neubrutalism'] .tabs { border-bottom: 2px solid hsl(var(--nb-ink)); }
 :root[data-tw-theme='neubrutalism'] .switch-track { border: 2px solid hsl(var(--nb-ink)); }

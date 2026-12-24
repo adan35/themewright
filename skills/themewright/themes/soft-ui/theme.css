@@ -1,0 +1,114 @@
+/* Soft UI (ThemeWright spec v1.0.0). One matte material lit from the top-left; borders + indicators so nothing relies on depth alone. */
+:root[data-tw-theme='soft-ui'] {
+  --sf-hi: 0 0% 100% / .9;
+  --sf-lo: 220 22% 68% / .55;
+  --th-bg: 220 18% 92%;
+  --th-surface: 220 18% 92%;
+  --th-surface-2: 220 16% 88%;
+  --th-text: 222 25% 18%;
+  --th-muted: 222 13% 34%;
+  --th-border: 220 13% 66%;
+  --th-rule: 220 15% 82%;
+  --th-accent: 245 62% 54%;
+  --th-accent-text: 0 0% 100%;
+  --th-ring: 245 62% 54%;
+  --th-select-bg: 245 60% 88%;
+  --th-chart-1: 245 62% 56%;
+  --th-chart-2: 220 14% 72%;
+  --th-warning: 28 95% 27%;
+  --th-danger: 0 72% 38%;
+  --th-success: 152 65% 22%;
+  --sf-raise-sm: -2px -2px 5px hsl(var(--sf-hi)), 2px 2px 5px hsl(var(--sf-lo));
+  --sf-raise: -5px -5px 12px hsl(var(--sf-hi)), 5px 5px 12px hsl(var(--sf-lo));
+  --sf-raise-lg: -10px -10px 24px hsl(var(--sf-hi)), 10px 10px 24px hsl(var(--sf-lo));
+  --sf-inset: inset 2px 2px 5px hsl(var(--sf-lo)), inset -2px -2px 5px hsl(var(--sf-hi));
+  --th-pane-chrome: hsl(var(--th-bg));
+  --th-pane-card: hsl(var(--th-surface));
+  --th-pane-data: hsl(220 20% 94%);
+  --th-pane-float: hsl(220 18% 93%);
+  --th-card-border: 1px solid hsl(0 0% 100% / .55);
+  --th-float-border: 1px solid hsl(0 0% 100% / .6);
+  --th-field-bg: hsl(220 16% 90%);
+  --th-field-border: 1px solid hsl(220 13% 72%);
+  --th-field-shadow: var(--sf-inset);
+  --th-btn-border: 1px solid hsl(0 0% 100% / .5);
+  --th-btn-secondary-bg: hsl(var(--th-surface));
+  --th-btn-secondary-border: 1px solid hsl(220 13% 78%);
+  --th-btn-shadow: var(--sf-raise-sm);
+  --th-btn-shadow-hover: -3px -3px 7px hsl(var(--sf-hi)), 3px 3px 7px hsl(var(--sf-lo));
+  --th-btn-shadow-pressed: var(--sf-inset);
+  --th-press: none;
+  --th-shadow-sm: var(--sf-raise-sm);
+  --th-shadow: var(--sf-raise);
+  --th-shadow-lg: var(--sf-raise-lg);
+  --th-nav-active-bg: hsl(var(--th-surface));
+  --th-nav-active-text: hsl(245 62% 46%);
+  --th-seg-bg: hsl(220 16% 89%);
+  --th-seg-active-bg: hsl(var(--th-surface));
+  --th-seg-active-text: var(--th-nav-active-text);
+  --th-seg-active-shadow: var(--sf-raise-sm);
+  --th-row-selected: hsl(245 62% 54% / .1);
+  --th-scrim: hsl(220 20% 20% / .35);
+  --th-radius-sm: 10px;
+  --th-radius: 12px;
+  --th-radius-lg: 16px;
+  --th-radius-xl: 20px;
+  --th-font-display: 'Nunito Sans', 'Inter Display', Inter, ui-sans-serif, system-ui, sans-serif;
+  --th-display-weight: 700;
+  --th-display-tracking: -0.01em;
+  --th-dur: 160ms;
+  --th-enter-dur: 240ms;
+  --th-enter-ease: cubic-bezier(.3, .7, .3, 1);
+  --th-enter-y: 0px;
+  --th-enter-scale: .97;
+}
+:root[data-tw-theme='soft-ui'].dark {
+  --sf-hi: 222 14% 25% / .9;
+  --sf-lo: 222 25% 5% / .85;
+  --th-bg: 222 14% 17%;
+  --th-surface: 222 14% 17%;
+  --th-surface-2: 222 14% 21%;
+  --th-text: 220 15% 92%;
+  --th-muted: 220 10% 72%;
+  --th-border: 222 10% 46%;
+  --th-rule: 222 12% 26%;
+  --th-accent: 245 90% 76%;
+  --th-accent-text: 245 40% 12%;
+  --th-ring: 245 90% 76%;
+  --th-select-bg: 245 30% 30%;
+  --th-chart-1: 245 90% 76%;
+  --th-chart-2: 222 10% 40%;
+  --th-danger: 0 85% 74%;
+  --th-success: 150 55% 55%;
+  --th-warning: 38 95% 62%;
+  --th-pane-data: hsl(222 14% 18%);
+  --th-pane-float: hsl(222 14% 19%);
+  --th-card-border: 1px solid hsl(222 14% 23%);
+  --th-float-border: 1px solid hsl(222 14% 26%);
+  --th-field-bg: hsl(222 14% 15%);
+  --th-field-border: 1px solid hsl(222 10% 38%);
+  --th-btn-border: 1px solid hsl(222 14% 24%);
+  --th-btn-secondary-border: 1px solid hsl(222 12% 30%);
+  --th-nav-active-text: hsl(245 90% 82%);
+  --th-seg-bg: hsl(222 14% 14%);
+  --th-row-selected: hsl(245 90% 76% / .12);
+  --th-scrim: hsl(222 25% 4% / .6);
+}
+/* Primary keeps the same light direction, tinted by the accent */
+:root[data-tw-theme='soft-ui'] .btn-primary { box-shadow: -3px -3px 7px hsl(var(--sf-hi)), 3px 3px 8px hsl(245 60% 40% / .4); }
+:root[data-tw-theme='soft-ui'] .btn-primary:active:not(:disabled) { box-shadow: inset 2px 2px 5px hsl(245 60% 30% / .5), inset -2px -2px 5px hsl(245 80% 75% / .4); }
+/* Tables: flat rows inside one raised card */
+:root[data-tw-theme='soft-ui'] .table-wrap { box-shadow: var(--sf-inset); border: 1px solid hsl(var(--th-rule)); }
+:root[data-tw-theme='soft-ui'] table.data th { background: transparent; }
+:root[data-tw-theme='soft-ui'] .nav a[aria-current='page'] { box-shadow: var(--sf-inset); }
+:root[data-tw-theme='soft-ui'] .nav a[aria-current='page']::before { content: ''; width: 3px; height: 18px; margin-left: -6px; margin-right: -3px; border-radius: 2px; background: hsl(var(--th-accent)); }
+:root[data-tw-theme='soft-ui'] .switch-track { box-shadow: var(--sf-inset); }
+:root[data-tw-theme='soft-ui'] .switch-track::after { box-shadow: var(--sf-raise-sm); background: hsl(var(--th-surface)); border: 1px solid hsl(220 13% 72%); top: 1px; left: 1px; }
+:root[data-tw-theme='soft-ui'] .badge { box-shadow: var(--sf-inset); background: transparent; }
+:root[data-tw-theme='soft-ui'] .skeleton { background: hsl(var(--th-surface-2)); box-shadow: var(--sf-inset); }
+:root[data-tw-theme='soft-ui'] .state.empty { border: 1px dashed hsl(var(--th-border)); box-shadow: none; }
+:root[data-tw-theme='soft-ui'] .brand-mark { box-shadow: var(--sf-raise-sm); }
+:root[data-tw-theme='soft-ui'] .topbar, :root[data-tw-theme='soft-ui'] .sidebar { border-color: transparent; }
+/* The app brightens a hovered primary button with a filter. A filter drops sub-pixel text rendering, so hover is the shadow alone. */
+:root[data-tw-theme='soft-ui'] .btn-primary:hover:not(:disabled) { filter: none; }
+@media (forced-colors: active) { :root[data-tw-theme='soft-ui'] * { box-shadow: none !important; } }

@@ -46,6 +46,10 @@
   --th-radius-xl: 20px;
   --th-display-weight: 600;
   --th-dur: 180ms;
+  --th-enter-dur: 320ms;
+  --th-enter-ease: cubic-bezier(.22, 1, .36, 1);
+  --th-enter-y: 10px;
+  --th-enter-scale: .97;
 }
 :root[data-tw-theme='glass'].dark {
   --th-bg: 222 25% 8%;
@@ -92,7 +96,7 @@
 :root[data-tw-theme='glass'] dialog::backdrop { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 :root[data-tw-theme='glass'] table.data th { background: hsl(0 0% 100% / .6); }
 :root[data-tw-theme='glass'].dark table.data th { background: hsl(222 20% 18% / .9); }
-:root[data-tw-theme='glass'] .brand-mark { background: linear-gradient(160deg, hsl(222 85% 58%), hsl(222 80% 46%)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / .35); }
+:root[data-tw-theme='glass'] .brand-mark { color: #fff; background: linear-gradient(160deg, hsl(222 85% 54%), hsl(222 80% 44%)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / .35); }
 :root[data-tw-theme='glass'] .btn-primary { box-shadow: inset 0 1px 0 hsl(0 0% 100% / .25), 0 1px 2px hsl(222 60% 30% / .2); }
 :root[data-tw-theme='glass'] .badge { background: hsl(0 0% 100% / .6); }
 :root[data-tw-theme='glass'].dark .badge { background: hsl(0 0% 100% / .08); }

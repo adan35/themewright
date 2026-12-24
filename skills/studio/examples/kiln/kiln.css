@@ -1,0 +1,60 @@
+/* Kiln: the colour of heat is the only strong colour here, and it is a reading, not a decoration. */
+:root { --th-font-body: 'Avenir Next', Avenir, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; --th-font-display: 'Avenir Next', Avenir, 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; --kiln-w: 92px; }
+body { background: hsl(var(--th-bg)); }
+.yard { display: flex; align-items: center; gap: 8px; max-width: 1200px; margin: 0 auto; padding: 14px 32px; }
+.yard strong { flex: 1; white-space: nowrap; font-size: 15px; font-weight: 600; }
+main { max-width: 1200px; padding: 12px 32px 64px; gap: 40px; }
+.day h1 { margin: 0 0 20px; font-size: 32px; font-weight: 600; letter-spacing: -.02em; }
+
+/* The day: one row for each kiln, midnight to midnight. */
+.shelf { position: relative; display: grid; gap: 8px; padding-bottom: 26px; }
+.kiln { display: grid; grid-template-columns: var(--kiln-w) minmax(0, 1fr); align-items: center; }
+.kiln > span { font-size: 14px; color: hsl(var(--th-muted)); }
+.lane { position: relative; height: 60px; border-radius: 10px; background: hsl(var(--th-surface-2)); }
+.lane > .free { position: absolute; inset: 0; display: flex; align-items: center; padding-left: 14px; margin: 0; font-size: 14px; color: hsl(var(--th-muted)); }
+.bar { --now: -10px; position: absolute; z-index: 1; inset-block: 0; left: var(--from); width: var(--span); display: flex; flex-direction: column; justify-content: center; padding: 0 14px 6px; border: 0; border-radius: 10px; overflow: hidden; background: hsl(var(--th-surface)); box-shadow: 0 0 0 1px hsl(var(--th-rule)), 0 1px 2px hsl(200 20% 20% / .06); color: hsl(var(--th-text)); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: box-shadow 140ms ease; }
+.bar b, .bar small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar b { font-weight: 600; }
+.bar small { font-size: 12.5px; color: hsl(var(--th-muted)); }
+.bar i { position: absolute; inset: auto 0 0; height: 5px; background: var(--heat); }
+/* The line of now passes behind the words and is picked up again on the strip of heat. */
+.bar::after { content: ''; position: absolute; bottom: 0; left: var(--now); width: 2px; height: 11px; background: hsl(var(--th-text)); }
+@media (hover: hover) { .bar:hover { box-shadow: 0 0 0 1px hsl(var(--th-border)), 0 2px 6px hsl(200 20% 20% / .1); } }
+.bar[aria-pressed='true'] { box-shadow: 0 0 0 2px hsl(var(--th-accent)); }
+.bar:focus-visible { outline: 2px solid hsl(var(--th-ring)); outline-offset: 4px; }
+.hours { position: absolute; inset: 0 0 auto var(--kiln-w); height: 100%; pointer-events: none; }
+.hours span { position: absolute; bottom: 0; translate: -50% 0; font-size: 12px; font-variant-numeric: tabular-nums; color: hsl(var(--th-muted)); }
+.hours span:first-child { translate: 0 0; }
+.hours span:nth-last-child(2) { translate: -100% 0; }
+.hours i { position: absolute; top: -6px; bottom: 20px; left: var(--now); width: 2px; border-radius: 2px; background: hsl(var(--th-text)); }
+
+/* One firing: what the person asks first is when it can be opened. */
+.firing { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 48px; align-items: end; }
+.reading h2 { margin: 2px 0 14px; font-size: 20px; font-weight: 600; }
+.reading p { margin: 0; }
+.load { font-size: 14px; color: hsl(var(--th-muted)); }
+.opens { font-size: clamp(38px, 5vw, 60px); font-weight: 500; line-height: 1.02; letter-spacing: -.035em; font-variant-numeric: tabular-nums; text-wrap: balance; }
+.opens small { display: block; margin-top: 10px; font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: hsl(var(--th-muted)); }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.curve { position: relative; }
+.curve svg { display: block; width: 100%; height: 260px; overflow: visible; }
+#line { fill: none; stroke: url(#heat); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#fill { fill: url(#heat); opacity: .13; }
+.dot { position: absolute; left: var(--x); top: var(--y); width: 18px; height: 18px; margin: -9px; border: 3px solid hsl(var(--th-surface)); border-radius: 50%; background: var(--glow); box-shadow: 0 0 0 1px hsl(var(--th-border)), 0 2px 8px hsl(200 20% 10% / .25); pointer-events: none; }
+.now { position: absolute; left: clamp(64px, var(--x), 100% - 64px); top: calc(var(--y) - 52px); margin: 0; padding: 5px 10px; border-radius: 8px; translate: -50% 0; background: hsl(var(--th-text)); color: hsl(var(--th-bg)); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
+/* The whole picture is the slider: drag anywhere, or use the arrow keys. */
+#scrub { position: absolute; inset: 0; width: 100%; height: 260px; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.curve:has(#scrub:focus-visible) { outline: 2px solid hsl(var(--th-ring)); outline-offset: 10px; border-radius: 8px; }
+#plan form { display: grid; gap: 16px; }
+
+@media (max-width: 860px) {
+  .firing { grid-template-columns: minmax(0, 1fr); gap: 56px; align-items: start; }
+  .yard, main { padding-inline: 16px; }
+  :root { --kiln-w: 0px; }
+  .kiln { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .shelf { gap: 14px; }
+  .acts .btn { flex: 1 1 auto; min-height: 44px; }
+  .yard .btn { min-height: 44px; }
+}
+/* A phone has no keyboard to teach. */
+@media (max-width: 520px), (hover: none) and (pointer: coarse) { #show-keys, .yard [data-key-chip]::after { display: none; } }
