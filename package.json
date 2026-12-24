@@ -17,6 +17,7 @@
     "e2e:marketing": "node e2e/marketing.mjs",
     "e2e:details": "node e2e/details.mjs",
     "e2e:keys": "node e2e/keys.mjs",
+    "e2e:readable": "node e2e/readable.mjs",
     "e2e:sheet": "node e2e/sheet-view.mjs"
   },
   "devDependencies": { "axe-core": "4.10.3", "playwright": "1.49.1" }

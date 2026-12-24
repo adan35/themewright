@@ -37,7 +37,7 @@ Go in this order and stop noting small things once you have large ones:
 7. **Motion.** Does each one say something? Can it be interrupted? Is it gone with reduced motion?
 8. **Keyboard and screen reader.** Tab through once. Focus visible and never lost; names, roles, headings in order.
 
-`themewright/bin/verify.mjs` measures overflow, contrast over gradients, target size and axe on a running page; use it when it is there.
+`themewright/bin/verify.mjs` measures overflow, contrast by pixels (at rest, hovered, pressed), target size and axe on a running page; use it when it is there.
 
 ## 3. Report
 ```

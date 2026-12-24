@@ -2,12 +2,13 @@
 // ThemeWright visual + accessibility verification harness (needs Playwright; axe-core optional).
 // For each theme x appearance x width it loads the app, screenshots it, and checks:
 // horizontal overflow, theme applied, text contrast (worst case over translucent/gradient layers),
-// target size, focus visibility (keyboard), running infinite animations under reduced motion,
+// text that is hard to read on the picture itself (at full width also hovered and pressed), target size, focus visibility (keyboard), running infinite animations under reduced motion,
 // and axe-core WCAG A/AA rules when axe-core is installed. Results are evidence, not proof.
 import { parseArgs } from 'node:util'
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { createRequire } from 'node:module'
+import { readable, force } from '../lib/readable.mjs'
 
 const { values: o } = parseArgs({
   options: {
@@ -201,6 +202,13 @@ for (const theme of themes) {
           const shot = join(outDir, `${tag}.png`)
           await page.screenshot({ path: shot, fullPage: o['full-page'] })
           const checks = await page.evaluate(pageChecks, { attr: o.attr, expect: theme })
+          // By pixels: also sees text on a sibling, a pseudo-element or a gliding pill; at full width with every control hovered and pressed too.
+          checks.readable = await readable(page, { fullPage: o['full-page'] })
+          if (width === 1440 && !reduced) for (const s of [['hover'], ['hover', 'active']]) {
+            const undo = await force(page, s)
+            checks.readable.fails.push(...(await readable(page, { fullPage: o['full-page'] })).fails.map((f) => ({ ...f, state: s.at(-1) })))
+            await undo()
+          }
           if (width === 1440 && !reduced) checks.focus = await focusCheck(page, Number(o['focus-steps']))
           if (axeSource && width === 1440 && !reduced) {
             await page.addScriptTag({ content: axeSource })
@@ -232,6 +240,7 @@ for (const r of report.results) {
   if (r.expected !== 'none' && r.applied !== r.expected) problems.push(`${where}: theme not applied (saw ${r.applied})`)
   if (r.overflowX > 1) problems.push(`${where}: horizontal overflow ${r.overflowX}px`)
   if (r.contrast.failCount) problems.push(`${where}: ${r.contrast.failCount} text contrast failure(s), e.g. "${r.contrast.fails[0].text}" ${r.contrast.fails[0].ratio}:1`)
+  if (r.readable.fails.length) { const f = r.readable.fails[0]; problems.push(`${where}: ${r.readable.fails.length} text(s) hard to read on the picture, e.g. "${f.text}" ${f.ratio}:1 (${f.where}${f.state ? `, ${f.state}` : ''})`) }
   if (r.targets.under24Count) problems.push(`${where}: ${r.targets.under24Count} target(s) under 24px, e.g. ${r.targets.under24[0].label}`)
   if (!r.list && r.width >= Number(o['list-min-width']) && (o['max-row-h'] || o['max-first-row-y'])) problems.push(`${where}: no <table> with headings found to measure (list gates were set)`)
   if (r.list && r.width >= Number(o['list-min-width'])) {

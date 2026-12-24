@@ -107,7 +107,7 @@ Copy `skills/sheet-view/dist/` into your app, or ask for it. To try it, serve `s
 | `skills/themewright/SKILL.md` | The agent workflow. It interprets the request, inspects the app, records a design contract, implements, verifies, fixes and reports. |
 | `skills/themewright/bin/themewright.mjs` | The deterministic half. It resolves scope, validates themes, scaffolds new themes, stores preferences and checkpoints, and wires everything idempotently. |
 | `skills/themewright/themes/<id>/` | Versioned theme specs (`theme.json` plus `spec.md`), loaded on demand. |
-| `skills/themewright/bin/verify.mjs` | Playwright harness. It runs every theme × light/dark × 360–1920 px and checks overflow, contrast (worst case over translucent and gradient layers), target size, keyboard focus, reduced motion and axe-core. |
+| `skills/themewright/bin/verify.mjs` | Playwright harness. It runs every theme × light/dark × 360–1920 px and checks overflow, contrast (from the styles, and from the pixels at rest, hovered and pressed), target size, keyboard focus, reduced motion and axe-core. |
 | `skills/themewright/bin/frames.mjs` | The check `verify.mjs` cannot make: it hovers and presses every labelled control in a **headed** Chromium at 100%, 125% and 150% scaling and fails when a label's edge sharpness drops below 85% of rest (each frame is read against the same state with nothing moving), or when a transform, a filter or an opacity appears on the control or a parent on hover or press. Headless does not reproduce the blur. It also scans stylesheets statically for rules that move something that may hold text. |
 | `skills/themewright/themes/<id>/` | The theme itself: `spec.md`, `theme.json` and the working `theme.css`. |
 
@@ -206,6 +206,7 @@ npm i && npx playwright install chromium && npm run e2e   # fixture app: functio
 npm run e2e:frames   # fixture app, headed browser: label sharpness on hover and press at 100/125/150% (opens a window)
 npm run e2e:details  # motion kit and the studio example: every interaction by pointer and keyboard, axe
 npm run e2e:keys     # shortcut kit
+npm run e2e:readable # every text in every theme and demo, light and dark, in every state (--themes, --only to narrow it)
 npm run e2e:sheet    # sheet view: functional + a11y
 npm run sync         # copy the fixture's stylesheets into the skills after editing them
 ```

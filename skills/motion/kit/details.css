@@ -47,6 +47,9 @@
 /* Without the script each item keeps its own background; with it the glider is the background. */
 [data-d-glide='selected'].is-gliding > :not(.d-glider) { background: none !important; box-shadow: none !important; }
 
+/* Whoever paints the pill also sets the colour of the words on it, whichever attribute marks the choice. */
+[data-d-glide='selected'].is-gliding > :is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true'], [aria-current]:not([aria-current='false'])) { color: var(--th-seg-active-text, var(--d-ink)) !important; }
+
 /* 2. Buttons that answer. data-d-state="busy | done | failed" is set by run(); the width never changes. */
 [data-d-state] { position: relative; }
 [data-d-state] > .d-label { display: inline-flex; align-items: center; gap: inherit; transition: opacity 120ms ease; }
@@ -67,6 +70,7 @@
 /* 4. Hold to confirm: the fill is the countdown. Letting go drains it faster than it filled. */
 [data-d-hold] { position: relative; isolation: isolate; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 [data-d-hold]::before { content: ''; position: absolute; z-index: -1; inset: 0; background: hsl(var(--th-danger, 356 80% 42%) / .22); clip-path: inset(0 100% 0 0); transition: clip-path 200ms cubic-bezier(.3, .7, .3, 1); }
+[data-d-hold].is-holding { color: var(--d-ink) !important; } /* red words on a filling red are hard to read */
 [data-d-hold].is-holding::before { clip-path: inset(0); transition: clip-path var(--d-hold-ms, 1100ms) linear; }
 
 /* 5. Toasts: a stack with depth. Pointer or focus spreads it out; three show, the rest wait behind. */
@@ -181,7 +185,7 @@ dialog.d-palette::backdrop { background: hsl(240 6% 6% / .3); }
 .d-palette [role='option'] { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 14.5px; cursor: pointer; }
 .d-palette [role='option'] > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .d-palette [role='option'][aria-selected='true'] { background: hsl(var(--th-text, 240 4% 11%) / .08); }
-.d-palette mark { background: none; color: var(--d-accent); font-weight: 650; }
+.d-palette mark { background: none; color: inherit; font-weight: 700; text-decoration: underline 2px var(--d-accent); text-underline-offset: 3px; }
 .d-palette kbd { color: var(--d-muted); font: inherit; font-size: 12.5px; }
 .d-palette .d-none { padding: 32px 16px; text-align: center; color: var(--d-muted); font-size: 14px; }
 

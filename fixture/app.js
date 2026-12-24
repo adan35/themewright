@@ -183,7 +183,7 @@
     pb.innerHTML = ''
     function pbtn(label, target, opts) {
       var b = document.createElement('button')
-      b.className = 'btn btn-secondary btn-sm' + (opts && opts.icon ? ' icon-only' : '')
+      b.className = 'btn btn-sm ' + (target === page && !(opts && opts.icon) ? 'btn-primary' : 'btn-secondary') + (opts && opts.icon ? ' icon-only' : '')
       b.textContent = label
       if (opts && opts.aria) b.setAttribute('aria-label', opts.aria)
       if (target === page && !(opts && opts.icon)) b.setAttribute('aria-current', 'page')

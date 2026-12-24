@@ -52,6 +52,7 @@
   --th-nav-active-border: 1px solid transparent;
   --th-seg-bg: hsl(var(--th-surface-2));
   --th-seg-active-bg: hsl(var(--th-surface));
+  --th-seg-active-text: hsl(var(--th-text));
   --th-seg-active-shadow: var(--th-shadow-sm);
   --th-row-selected: hsl(var(--th-select-bg));
   --th-scrim: hsl(222 30% 8% / .45);
@@ -225,7 +226,7 @@ label, legend { font-weight: 550; font-size: 13px; }
   transition: border-color var(--th-dur) var(--th-ease), box-shadow var(--th-dur) var(--th-ease);
 }
 select.field { appearance: none; padding-right: 36px; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right 18px top 50%, right 13px top 50%; background-size: 5px 5px; background-repeat: no-repeat; background-color: var(--th-field-bg); }
-.field::placeholder { color: hsl(var(--th-muted)); opacity: 1; }
+:is(input, textarea)::placeholder { color: hsl(var(--th-muted)); opacity: 1; }
 .field:hover { border-color: hsl(var(--th-text) / .6); }
 .field:focus-visible { outline: 2px solid hsl(var(--th-ring)); outline-offset: 2px; }
 .field-sm { height: var(--th-control-h-sm); width: auto; font-size: 13px; }
@@ -251,7 +252,7 @@ select.field { appearance: none; padding-right: 36px; background-image: linear-g
 .tab[aria-selected='true'] { color: hsl(var(--th-text)); border-bottom-color: hsl(var(--th-accent)); }
 .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--th-seg-bg); border-radius: var(--th-radius); }
 .seg-item { height: 30px; padding: 0 12px; border: 0; border-radius: calc(var(--th-radius) - 2px); background: transparent; color: hsl(var(--th-muted)); font: 550 13px/1 var(--th-font-body); cursor: pointer; }
-.seg-item[aria-selected='true'], .seg-item[aria-pressed='true'], .seg-item[aria-checked='true'] { background: var(--th-seg-active-bg); color: hsl(var(--th-text)); box-shadow: var(--th-seg-active-shadow); }
+.seg-item[aria-selected='true'], .seg-item[aria-pressed='true'], .seg-item[aria-checked='true'] { background: var(--th-seg-active-bg); color: var(--th-seg-active-text); box-shadow: var(--th-seg-active-shadow); }
 .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 /* ---------------------------------------------------------------- chart */
@@ -295,7 +296,6 @@ th.num { text-align: right; }
 .row-action { color: hsl(var(--th-muted)); }
 .pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 13px; color: hsl(var(--th-muted)); }
 .pager-buttons { display: flex; gap: 4px; }
-.pager-buttons .btn[aria-current='page'] { background: var(--th-btn-primary-bg); color: var(--th-btn-primary-text); }
 
 /* ---------------------------------------------------------------- states */
 .states { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
@@ -308,6 +308,8 @@ th.num { text-align: right; }
 .state.error h2 { color: hsl(var(--th-danger)); }
 .state.empty { border-style: dashed; }
 .danger-text { color: hsl(var(--th-danger)) !important; }
+/* A gray hover under red words takes their contrast away: tint with the same red instead. */
+:is(.btn, [role='menuitem']).danger-text:is(:hover, :active):not(:disabled) { background: hsl(var(--th-danger) / .1) !important; }
 
 /* ---------------------------------------------------------------- overlays */
 dialog { color: hsl(var(--th-text)); }
@@ -381,7 +383,7 @@ dialog[open]::backdrop { opacity: 1; }
   :root[data-density='compact'] table.data .hit { width: 24px; height: 24px; margin: 0; }
   :root[data-density='compact'] table.data .row-action { width: 24px; height: 24px; }
   :root[data-density='compact'] table.data tbody tr[aria-selected='true'] td { background: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)); }
-  :root[data-density='compact'] table.data tbody tr[aria-selected='true'] .badge { background: hsl(var(--th-select-text) / .08); color: inherit; box-shadow: inset 0 0 0 1px hsl(var(--th-select-text) / .35); }
+  :root[data-density='compact'] table.data tbody tr[aria-selected='true'] .badge { background: none; color: inherit; box-shadow: inset 0 0 0 1px hsl(var(--th-select-text) / .35); }
 }
 
 /* ---------------------------------------------------------------- responsive (content-based) */
@@ -422,6 +424,7 @@ dialog[open]::backdrop { opacity: 1; }
   table.data td.actions { position: absolute; right: 4px; top: 6px; width: auto; }
   table.data td.num { text-align: left; font-weight: 650; }
   table.data td[data-label]::before { content: attr(data-label) ': '; color: hsl(var(--th-muted)); font-size: 12.5px; }
+  table.data tr[aria-selected='true'] td[data-label]::before { color: inherit; }
   table.data td.inv::before, table.data td.num::before { content: none; }
   .form-actions .btn, .dialog-actions .btn { flex: 1; }
   .drawer { width: 100vw; }
@@ -439,7 +442,7 @@ dialog[open]::backdrop { opacity: 1; }
   .switch-track::after { background: CanvasText; box-shadow: none; }
   .switch input:checked + .switch-track { background: Highlight; border-color: Highlight; }
   .switch input:checked + .switch-track::after { background: HighlightText; }
-  .seg-item[aria-selected='true'], .seg-item[aria-pressed='true'], .tab[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .seg-item:is([aria-selected='true'], [aria-pressed='true'], [aria-checked='true']), .tab[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .swatch, .chart .bar1, .chart .bar2 { forced-color-adjust: none; }
   .swatch.s1, .chart .bar1 { background: CanvasText; fill: CanvasText; }
   .swatch.s2, .chart .bar2 { background: GrayText; fill: GrayText; }

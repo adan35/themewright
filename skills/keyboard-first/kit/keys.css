@@ -1,15 +1,16 @@
 /* What people see of the keys: chips on buttons, hints while Ctrl or ⌘ is held, the cheat sheet. Pairs with keys.js. */
-[data-key-chip]::after { content: attr(data-key-chip) / ''; flex: none; margin-inline-start: 8px; padding: 2px 5px; border: 1px solid currentColor; border-radius: 5px; font-size: 11px; font-weight: 500; line-height: 1.2; opacity: .75; }
+[data-key-chip]::after { content: attr(data-key-chip) / ''; flex: none; margin-inline-start: 8px; padding: 2px 5px; border: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 50%, transparent); border-radius: 5px; font-size: 11px; font-weight: 500; line-height: 1.2; }
 /* Icon buttons and compact screens: the chip waits until the modifier is held, then sits over the corner. */
 [data-key-chip]:is(.icon-only, [data-key-quiet]), [data-density='compact'] [data-key-chip] { position: relative; }
 [data-key-chip]:is(.icon-only, [data-key-quiet])::after, [data-density='compact'] [data-key-chip]::after { display: none; }
-[data-keys-hint] [data-key-chip]:is(.icon-only, [data-key-quiet])::after, [data-keys-hint][data-density='compact'] [data-key-chip]::after { display: block; position: absolute; z-index: 2; inset: auto -4px -8px auto; margin: 0; border-color: transparent; background: hsl(240 5% 14%); color: #fff; opacity: 1; white-space: nowrap; pointer-events: none; }
+[data-keys-hint] [data-key-chip]:is(.icon-only, [data-key-quiet])::after, [data-keys-hint][data-density='compact'] [data-key-chip]::after { display: block; position: absolute; z-index: 2; inset: auto -4px -8px auto; margin: 0; border-color: transparent; background: hsl(240 5% 14%); color: #fff; white-space: nowrap; pointer-events: none; }
 /* No keyboard, no chips. */
 @media (hover: none) and (pointer: coarse) { [data-key-chip]::after { display: none; } }
 
 .keys-sheet { width: min(760px, calc(100vw - 32px)); max-height: 80dvh; padding: 0; border: 1px solid hsl(var(--th-rule, 240 6% 90%)); border-radius: 18px; background: hsl(var(--th-surface, 0 0% 100%)); color: hsl(var(--th-text, 240 4% 11%)); box-shadow: var(--th-shadow-lg, 0 24px 64px -12px hsl(240 6% 10% / .3)); }
 .keys-sheet[open] { display: flex; flex-direction: column; }
 .keys-sheet input { flex: none; height: 56px; padding: 0 20px; border: 0; border-bottom: 1px solid hsl(var(--th-rule, 240 6% 90%)); outline: 0; background: none; color: inherit; font: inherit; font-size: 17px; }
+.keys-sheet input::placeholder { color: hsl(var(--th-muted, 240 3% 38%)); opacity: 1; }
 .keys-body { overflow: auto; columns: 2 280px; column-gap: 32px; padding: 20px; }
 .keys-body section { break-inside: avoid; margin-bottom: 20px; }
 .keys-body h2 { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: hsl(var(--th-muted, 240 3% 38%)); }

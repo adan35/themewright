@@ -25,6 +25,7 @@ jobs:
       - run: npm run e2e:sheet
       - run: npm run e2e:details
       - run: npm run e2e:keys
+      - run: npm run e2e:readable
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: evidence, path: e2e/evidence }

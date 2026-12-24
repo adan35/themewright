@@ -17,6 +17,10 @@ Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unre
 - `keyboard-first` 0.2.0: `kit/keys.js` and `kit/keys.css`, the registry ready made: contexts, clashes, changeable keys, chips, a cheat sheet, and hints while Ctrl or ⌘ is held.
 - `sheet-view` 0.2.0: a copied range keeps a moving edge until Esc or a change; the figures in the stats bar copy themselves.
 - `npm run sync`, `npm run e2e:details`, `npm run e2e:keys`; the first is checked by `npm test`, the others run in CI.
+- `npm run e2e:readable`: every text of every demo, in all themes, light and dark, phone and desktop, at rest, selected, hovered, pressed, focused and in open overlays, judged by pixels. Runs in CI, and `verify.mjs` does the same for your app (`lib/readable.mjs`).
+### Fixed
+- Text that was hard to read in 119 places: the selected choice of a radio-style segment (Neubrutalism dark 1.2:1, Chonkpop), search placeholders, shortcut chips, red words on coloured or hovered buttons and menu items, matched letters in the command palette, Excel's hovered primary button, Glass's logo mark, code comments in the Chonkpop landing page. New token `--th-seg-active-text`.
+- Motion gallery: headings no longer show between the buttons of the top bar.
 ### Changed
 - README rewritten around what each command gives you.
 - Fixture: full-height parts use `dvh`, so phone browser bars do not cover them.

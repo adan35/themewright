@@ -14,7 +14,7 @@ const unmount = mount(document)   // wires every [data-d-*]; call mount(element)
 ## Pieces
 | Piece | Write this | It gives you |
 |---|---|---|
-| Gliding choice | `<div data-d-glide="selected">` around tabs, segments or radios | One pill that travels to `aria-selected`, `aria-pressed`, `aria-checked` or `aria-current`. You change the attribute; it follows. |
+| Gliding choice | `<div data-d-glide="selected">` around tabs, segments or radios | One pill that travels to `aria-selected`, `aria-pressed`, `aria-checked` or `aria-current`. You change the attribute; it follows. The pill is `--th-seg-active-bg`, the words on it `--th-seg-active-text`: set both. |
 | Gliding hover | `<nav data-d-glide>` | One highlight that follows pointer and keyboard focus |
 | Busy button | `run(button, async () => {…}, { done: 'Saved' })` | Spinner, tick or exclamation mark, same width, no double submit. Rejects if the work rejects: catch it and say what to do next. |
 | Icon swap | `<span class="d-swap"><svg/><svg/></span>` | Second icon shows when the parent has `aria-pressed="true"` or `.is-on` |

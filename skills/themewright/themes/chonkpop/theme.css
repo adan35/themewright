@@ -55,6 +55,7 @@
   --th-nav-active-border: 3px solid hsl(var(--cp-ink));
   --th-seg-bg: hsl(var(--th-surface));
   --th-seg-active-bg: hsl(var(--th-select-bg));
+  --th-seg-active-text: hsl(var(--th-select-text));
   --th-seg-active-shadow: none;
   --th-row-selected: hsl(var(--cp-blurple) / .18);
   --th-scrim: hsl(0 0% 10% / .5);
@@ -126,6 +127,8 @@
 :root[data-tw-theme='chonkpop'] .btn-secondary { color: hsl(0 0% 10%); }
 :root[data-tw-theme='chonkpop'] .btn-secondary:hover { background: hsl(var(--cp-yellow)); }
 /* A ghost button lies flat: no frame, no shadow, a wash. */
+/* Red words need paper under them: on the yellow of a normal button they disappear. */
+:root[data-tw-theme='chonkpop'] .btn-secondary.danger-text { background: hsl(var(--th-surface)); }
 :root[data-tw-theme='chonkpop'] .btn-ghost { border-color: transparent; }
 :root[data-tw-theme='chonkpop'] .btn-ghost:hover:not(:disabled) { background: hsl(var(--th-surface-2)); }
 /* Not on a toggle that shows as on (its label is
@@ -156,9 +159,8 @@
 /* Segments, tabs, switch: pills. What is on is blurple with a white label, and darkens while held: white keeps 4.5:1. */
 :root[data-tw-theme='chonkpop'] .seg { padding: 3px; gap: 2px; border: 3px solid hsl(var(--cp-ink)); border-radius: 999px; }
 :root[data-tw-theme='chonkpop'] .seg-item { border-radius: 999px; height: 30px; }
-:root[data-tw-theme='chonkpop'] .seg-item[aria-selected='true'], :root[data-tw-theme='chonkpop'] .seg-item[aria-pressed='true'] { color: hsl(var(--th-select-text)); }
-:root[data-tw-theme='chonkpop'] .btn:is([aria-pressed='true'], [aria-selected='true']) { background-color: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)); }
-:root[data-tw-theme='chonkpop'] :is(.btn, .seg-item):is([aria-pressed='true'], [aria-selected='true']):active:not(:disabled) { transform: none; background-color: hsl(var(--cp-blurple-deep)); }
+:root[data-tw-theme='chonkpop'] .btn:is([aria-pressed='true'], [aria-selected='true']):is(*, :hover:not(:disabled)) { background-color: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)); }
+:root[data-tw-theme='chonkpop'] :is(.btn, .seg-item):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']):active:not(:disabled) { transform: none; background-color: hsl(var(--cp-blurple-deep)); }
 :root[data-tw-theme='chonkpop'] .tabs { border-bottom: 3px solid hsl(var(--cp-ink)); }
 :root[data-tw-theme='chonkpop'] .tab[aria-selected='true'] { border-bottom-width: 4px; border-bottom-color: hsl(var(--cp-blurple)); }
 :root[data-tw-theme='chonkpop'] .switch-track { border: 3px solid hsl(var(--cp-ink)); width: 44px; height: 26px; }
@@ -195,7 +197,7 @@
 :root[data-tw-theme='chonkpop'] .table-wrap { border-radius: 0; }
 :root[data-tw-theme='chonkpop'] table.data .hit { vertical-align: middle; }
 :root[data-tw-theme='chonkpop'] .menu button { border-radius: 8px; }
-:root[data-tw-theme='chonkpop'] .menu button:is(:hover, :focus-visible) { background: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)) !important; }
+:root[data-tw-theme='chonkpop'] .menu button:not(.danger-text):is(:hover, :focus-visible) { background: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)) !important; }
 :root[data-tw-theme='chonkpop'] .dialog h2 { font: 400 24px/1 var(--th-font-display); letter-spacing: 0; }
 :root[data-tw-theme='chonkpop'] .field:hover { border-color: hsl(var(--cp-ink)); }
 

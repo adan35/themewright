@@ -19,7 +19,7 @@ Honest, tactile and confident. Controls look like cut-out paper objects with an 
 | `--th-accent` | 230 95% 52% | 228 100% 72% |
 | `--th-accent-text` | 0 0% 100% | 30 10% 8% |
 | `--th-select` | 50 100% 58% | 50 100% 58% |
-| `--th-danger` / `--th-success` / `--th-warning` | 4 80% 44% / 150 70% 26% / 38 95% 52% | 4 85% 64% / 150 55% 48% / 40 95% 58% |
+| `--th-danger` / `--th-success` / `--th-warning` | 4 80% 42% / 150 70% 26% / 38 95% 52% | 4 90% 72% / 150 55% 48% / 40 95% 58% |
 
 Geometry: `--th-border-w: 2px`, `--th-radius-sm: 6px`, `--th-radius: 8px`, `--th-radius-lg: 10px`, shadows `2px 2px 0`, `3px 3px 0`, `6px 6px 0` in `--th-shadow-color`.
 
