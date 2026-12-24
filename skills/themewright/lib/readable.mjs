@@ -83,7 +83,8 @@ async function compare({ shot, without, withoutPseudo, items }) {
       // A letter of this text lies between its colour and the background; anything else belongs to a neighbour.
       const way = bg.map((v, c) => (colour[c] - v) * colour[3]), seen = bg.map((v, c) => a.data[k + c] - v)
       const t = way.reduce((n, v, c) => n + v * seen[c], 0) / (way.reduce((n, v) => n + v * v, 0) || 1)
-      if (t <= 0 || seen.some((v, c) => Math.abs(v - way[c] * Math.min(t, 1)) > 16)) continue
+      // Under a third of the ink is a soft edge, or the noise of a blurred or translucent layer drawn twice.
+      if (t < 0.3 || seen.some((v, c) => Math.abs(v - way[c] * Math.min(t, 1)) > 16)) continue
       const [m, n] = [lum(bg.map((v, c) => colour[c] * colour[3] + v * (1 - colour[3]))), lum(bg)].sort((u, v) => v - u)
       ratios.push((m + 0.05) / (n + 0.05))
     }
