@@ -263,4 +263,5 @@ const md = [
 ].join('\n')
 writeFileSync(join(outDir, 'report.md'), md + '\n')
 console.log(`${report.results.length} checks, ${problems.length} problem(s). Report: ${join(outDir, 'report.md')}`)
+for (const p of problems) console.log(`  ✗ ${p}`)
 process.exit(problems.length ? 1 : 0)
