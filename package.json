@@ -1,19 +1,22 @@
 {
   "name": "themewright",
-  "version": "0.6.0",
-  "description": "ThemeWright — Crafted themes. Exceptional experiences. An agent skill + CLI for creating and improving premium application themes.",
+  "version": "0.7.0",
+  "description": "ThemeWright — Crafted themes. Exceptional experiences. Agent skills for designing, restyling, animating and reviewing interfaces.",
   "type": "module",
   "license": "MIT",
   "bin": { "themewright": "skills/themewright/bin/themewright.mjs" },
-  "files": ["skills/", "!skills/sheet-view/component/node_modules", ".claude-plugin/", "commands/", "README.md", "LICENSE", "THIRD_PARTY.md", "CHANGELOG.md"],
+  "files": ["skills/", "!skills/sheet-view/component/node_modules", ".claude-plugin/", "commands/", "agents/", "README.md", "LICENSE", "THIRD_PARTY.md", "CHANGELOG.md"],
   "engines": { "node": ">=20" },
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "validate": "node skills/themewright/bin/themewright.mjs validate",
-    "fixture": "node skills/themewright/bin/themewright.mjs integrate --project fixture --themes neubrutalism,glass,soft-ui,aurora,liquid-metal,chonkpop,excel --html index.html --manifest themes.json --initial none",
+    "fixture": "node skills/themewright/bin/themewright.mjs integrate --project fixture --themes neubrutalism,glass,soft-ui,aurora,liquid-metal,chonkpop,excel,halo --html index.html --manifest themes.json --initial none",
+    "sync": "node scripts/sync-kit.mjs",
     "e2e": "node e2e/run.mjs",
     "e2e:frames": "node skills/themewright/bin/frames.mjs --dir fixture --themes neubrutalism,chonkpop --appearances light,dark --dark class:dark --toggle --css-dir fixture/themes --out e2e/evidence/frames",
     "e2e:marketing": "node e2e/marketing.mjs",
+    "e2e:details": "node e2e/details.mjs",
+    "e2e:keys": "node e2e/keys.mjs",
     "e2e:sheet": "node e2e/sheet-view.mjs"
   },
   "devDependencies": { "axe-core": "4.10.3", "playwright": "1.49.1" }

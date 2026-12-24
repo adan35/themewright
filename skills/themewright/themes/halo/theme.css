@@ -1,0 +1,179 @@
+/* Halo (ThemeWright spec v1.0.0). Solid content, floating glass controls, one blue.
+   Glass belongs to the layer you operate (sidebar, top bar, menus, dialogs); what you read stays opaque.
+   Corners are concentric: inner radius = outer radius - the gap between them. */
+:root[data-tw-theme='halo'] {
+  --ha-gap: 8px;       /* the floating sidebar's distance to the window edge */
+  --ha-shell: 24px;    /* its radius */
+  --ha-glass: hsl(0 0% 100% / .66);
+  --ha-glass-solid: hsl(0 0% 100%);
+  --ha-lit: inset 0 1px 0 hsl(0 0% 100% / .9), inset 0 0 0 .5px hsl(0 0% 100% / .6);
+  --ha-hair: 0 0 0 .5px hsl(240 6% 10% / .1);
+  --ha-lift: 0 1px 2px hsl(240 6% 10% / .04), 0 12px 32px -8px hsl(240 6% 10% / .14);
+  --ha-fill: 240 5% 91%; /* the quiet grey of secondary controls */
+  --ha-spring: linear(0, 0.0062 1.25%, 0.0229 2.5%, 0.079 5%, 0.1535 7.5%, 0.4621 16.875%, 0.5516 20%, 0.6301 23.125%, 0.6974 26.25%, 0.7644 30%, 0.8181 33.75%, 0.8606 37.5%, 0.8985 41.875%, 0.93 46.875%, 0.9543 52.5%, 0.9719 58.75%, 0.9915 73.75%, 1);
+  --ha-spring-pop: linear(0, 0.0055 1.25%, 0.0207 2.5%, 0.0439 3.75%, 0.0904 5.625%, 0.1884 8.75%, 0.4327 15.625%, 0.5374 18.75%, 0.6317 21.875%, 0.7139 25%, 0.7834 28.125%, 0.8407 31.25%, 0.8868 34.375%, 0.9231 37.5%, 0.9556 41.25%, 0.9812 45.625%, 1.0066 55%, 1.0109 65.625%, 1);
+  --th-bg: 240 11% 96%;
+  --th-surface: 0 0% 100%;
+  --th-surface-2: 240 8% 95%;
+  --th-text: 240 4% 11%;
+  --th-muted: 240 3% 38%;
+  --th-border: 240 3% 56%;
+  --th-rule: 240 6% 90%;
+  --th-accent: 211 100% 40%;
+  --th-ring: 211 100% 45%;
+  --th-select: 211 100% 40%;
+  --th-select-bg: 211 100% 94%;
+  --th-select-text: 211 100% 22%;
+  --th-danger: 356 80% 42%;
+  --th-success: 142 72% 25%;
+  --th-warning: 28 95% 31%;
+  --th-chart-1: 211 100% 45%;
+  --th-chart-2: 240 5% 76%;
+  --th-pane-chrome: transparent;
+  --th-pane-float: hsl(0 0% 100% / .86);
+  --th-blur: none;
+  --th-card-border: 1px solid transparent;
+  --th-float-border: 1px solid transparent;
+  --th-field-bg: hsl(0 0% 100%);
+  --th-field-border: 1px solid hsl(240 3% 56%);
+  --th-btn-primary-bg: hsl(211 100% 44%);
+  --th-btn-secondary-bg: hsl(var(--ha-fill));
+  --th-btn-secondary-border: 1px solid transparent;
+  --th-btn-shadow: none;
+  --th-btn-shadow-hover: none;
+  --th-press: none;
+  --th-shadow-sm: 0 0 0 .5px hsl(240 6% 10% / .06), 0 2px 6px hsl(240 6% 10% / .1);
+  --th-shadow: 0 0 0 .5px hsl(240 6% 10% / .05), 0 1px 3px hsl(240 6% 10% / .04);
+  --th-shadow-lg: var(--ha-hair), 0 24px 64px -12px hsl(240 6% 10% / .3);
+  --th-nav-active-bg: hsl(240 6% 10% / .07);
+  --th-nav-active-text: hsl(var(--th-accent));
+  --th-seg-bg: hsl(240 6% 10% / .06);
+  --th-seg-active-bg: hsl(0 0% 100%);
+  --th-row-selected: hsl(var(--th-select-bg));
+  --th-scrim: hsl(240 6% 10% / .28);
+  --th-radius-sm: 8px;
+  --th-radius: 12px;
+  --th-radius-lg: 20px;
+  --th-radius-xl: 28px;
+  --th-font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --th-font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Display', Inter, 'Segoe UI', system-ui, sans-serif;
+  --th-display-weight: 700;
+  --th-display-tracking: -0.022em;
+  --th-ease: cubic-bezier(.22, 1, .36, 1);
+  --th-dur: 200ms;
+  --th-enter-ease: var(--ha-spring-pop);
+  --th-enter-dur: 550ms;
+  --th-enter-y: 12px;
+  --th-enter-scale: .94;
+}
+:root[data-tw-theme='halo'].dark {
+  --ha-glass: hsl(240 4% 16% / .62);
+  --ha-glass-solid: hsl(240 4% 13%);
+  --ha-lit: inset 0 1px 0 hsl(0 0% 100% / .14), inset 0 0 0 .5px hsl(0 0% 100% / .08);
+  --ha-hair: 0 0 0 .5px hsl(0 0% 100% / .1);
+  --ha-lift: 0 16px 40px -8px hsl(0 0% 0% / .7);
+  --ha-fill: 240 3% 20%;
+  --th-bg: 240 6% 5%;
+  --th-surface: 240 4% 11%;
+  --th-surface-2: 240 3% 17%;
+  --th-text: 240 11% 96%;
+  --th-muted: 240 5% 68%;
+  --th-border: 240 3% 46%;
+  --th-rule: 240 3% 20%;
+  --th-accent: 209 100% 66%;
+  --th-accent-text: 0 0% 100%;
+  --th-ring: 209 100% 60%;
+  --th-select: 209 100% 66%;
+  --th-select-bg: 211 70% 20%;
+  --th-select-text: 209 100% 92%;
+  --th-danger: 3 100% 70%;
+  --th-success: 135 60% 55%;
+  --th-warning: 36 100% 58%;
+  --th-chart-1: 209 100% 60%;
+  --th-chart-2: 240 3% 38%;
+  --th-pane-float: hsl(240 4% 14% / .86);
+  --th-field-bg: hsl(240 4% 8%);
+  --th-field-border: 1px solid hsl(240 3% 46%);
+  --th-shadow-sm: 0 2px 6px hsl(0 0% 0% / .4);
+  --th-shadow: inset 0 0 0 .5px hsl(0 0% 100% / .08);
+  --th-shadow-lg: var(--ha-hair), var(--ha-lit), 0 24px 64px -8px hsl(0 0% 0% / .8);
+  --th-nav-active-bg: hsl(0 0% 100% / .1);
+  --th-seg-bg: hsl(0 0% 100% / .08);
+  --th-seg-active-bg: hsl(240 3% 30%);
+  --th-scrim: hsl(0 0% 0% / .55);
+}
+/* Navigation floats. The box keeps its size (no layout shift between themes): the glass is drawn inside it. */
+:root[data-tw-theme='halo'] :is(.sidebar, .topbar) { border-color: transparent; }
+:root[data-tw-theme='halo'] .sidebar { isolation: isolate; }
+:root[data-tw-theme='halo'] .sidebar::before {
+  content: ''; position: absolute; z-index: -1; inset: var(--ha-gap) 0 var(--ha-gap) var(--ha-gap); border-radius: var(--ha-shell);
+  background: var(--ha-glass); box-shadow: var(--ha-lit), var(--ha-hair), var(--ha-lift);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+}
+/* 24 - (14 - 8) = 18: the item's corner runs parallel to the panel's. */
+:root[data-tw-theme='halo'] .nav a { border-radius: calc(var(--ha-shell) - (14px - var(--ha-gap))); }
+:root[data-tw-theme='halo'] .nav a:hover:not([aria-current='page']) { background: hsl(var(--th-text) / .05); }
+:root[data-tw-theme='halo'] .brand-mark { border-radius: 10px; }
+/* Scroll edge: no bar, no line. What scrolls under the controls dissolves into the page colour. */
+:root[data-tw-theme='halo'] .topbar { isolation: isolate; }
+:root[data-tw-theme='halo'] .topbar::before {
+  content: ''; position: absolute; z-index: -1; inset: 0 0 -16px; pointer-events: none;
+  background: linear-gradient(hsl(var(--th-bg)) 0%, hsl(var(--th-bg) / .97) 62%, hsl(var(--th-bg) / 0) 100%);
+}
+:root[data-tw-theme='halo'] :is(.search input, .topbar .field, .topbar .btn-ghost) {
+  border-radius: 999px; background-color: var(--ha-glass); box-shadow: var(--ha-lit), var(--ha-hair), 0 2px 8px hsl(240 6% 10% / .06);
+}
+:root[data-tw-theme='halo'] :is(.search input, .topbar .field) { border-color: hsl(var(--th-border)); }
+:root[data-tw-theme='halo'] .topbar .btn-ghost:hover { background-color: hsl(var(--th-surface-2)); }
+/* Controls: capsules. Hover and press are one tone deeper each; the label stays where it is. */
+:root[data-tw-theme='halo'] .btn { border-radius: 999px; transition: background-color var(--th-dur) var(--th-ease), box-shadow var(--th-dur) var(--th-ease), color var(--th-dur) var(--th-ease); }
+:root[data-tw-theme='halo'] .btn-primary:hover:not(:disabled) { filter: none; background: hsl(211 100% 39%); }
+:root[data-tw-theme='halo'] .btn-primary:active:not(:disabled) { background: hsl(211 100% 32%); box-shadow: inset 0 1px 3px hsl(211 100% 12% / .4); }
+:root[data-tw-theme='halo'] .btn-secondary:hover:not(:disabled) { background: hsl(var(--th-text) / .13); }
+:root[data-tw-theme='halo'] .btn-secondary:active:not(:disabled) { background: hsl(var(--th-text) / .2); box-shadow: inset 0 1px 2px hsl(240 6% 10% / .12); }
+:root[data-tw-theme='halo'] .btn-ghost:active:not(:disabled) { background: hsl(var(--th-text) / .12); }
+:root[data-tw-theme='halo'] .seg { border-radius: 999px; }
+:root[data-tw-theme='halo'] .seg-item { border-radius: 999px; transition: background-color var(--th-dur) var(--th-ease), color var(--th-dur) var(--th-ease); }
+/* The switch: green means on, everywhere on the platform this theme comes from. A tick keeps it off colour alone. */
+:root[data-tw-theme='halo'] .switch-track { width: 46px; height: 28px; border-color: transparent; background: hsl(var(--th-border)); }
+:root[data-tw-theme='halo'] .switch-track::after { top: 1px; left: 1px; width: 24px; height: 24px; background: hsl(0 0% 100%); box-shadow: 0 2px 6px hsl(0 0% 0% / .22); transition: translate 515ms var(--ha-spring); }
+:root[data-tw-theme='halo'] .switch input:checked + .switch-track { background: hsl(142 72% 32%); border-color: transparent; }
+:root[data-tw-theme='halo'] .switch input:checked + .switch-track::after { translate: 18px 0; background: hsl(0 0% 100%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23187a3a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.8 2.8L12 5.5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+/* Data stays on solid paper: a sticky heading with one hairline, rows with inset rules. */
+:root[data-tw-theme='halo'] table.data th { background: hsl(var(--th-surface)); color: hsl(var(--th-muted)); }
+:root[data-tw-theme='halo'] table.data tbody tr[aria-selected='true'] { box-shadow: inset 3px 0 0 hsl(var(--th-accent)); }
+:root[data-tw-theme='halo'] .badge { background: hsl(var(--th-text) / .06); }
+/* Overlays: the only other glass. One blur each, never a pane inside a pane. */
+:root[data-tw-theme='halo'] :is(.dialog, .menu, .toast, .tooltip) { box-shadow: var(--ha-lit), var(--th-shadow-lg); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); }
+:root[data-tw-theme='halo'] .menu { border-radius: 18px; }
+:root[data-tw-theme='halo'] .menu button { border-radius: 12px; } /* 18 - 6 */
+:root[data-tw-theme='halo'] .toast { border-radius: 20px; }
+:root[data-tw-theme='halo'] .drawer { background: hsl(var(--th-surface)); }
+
+/* Fallbacks: glass becomes solid paper with the same hairline and lift. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-tw-theme='halo'] { --ha-glass: var(--ha-glass-solid); --th-pane-float: var(--ha-glass-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-tw-theme='halo'] { --ha-glass: var(--ha-glass-solid); --th-pane-float: var(--ha-glass-solid); }
+  :root[data-tw-theme='halo'] :is(.sidebar::before, .dialog, .menu, .toast, .tooltip) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+:root[data-tw-theme='halo'][data-tw-lite] { --ha-glass: var(--ha-glass-solid); --th-pane-float: var(--ha-glass-solid); }
+:root[data-tw-theme='halo'][data-tw-lite] :is(.sidebar::before, .dialog, .menu, .toast, .tooltip) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-contrast: more) {
+  :root[data-tw-theme='halo'] { --ha-glass: var(--ha-glass-solid); --th-pane-float: var(--ha-glass-solid); --ha-hair: 0 0 0 1px hsl(var(--th-text) / .6); --th-card-border: 1px solid hsl(var(--th-text) / .6); --th-btn-secondary-border: 1px solid hsl(var(--th-text) / .6); }
+}
+/* Off-canvas and compact shells hold the panel flush. */
+@media (max-width: 1023px) {
+  :root[data-tw-theme='halo'] .sidebar { background: transparent; }
+  :root[data-tw-theme='halo'] .sidebar::before { background: var(--ha-glass-solid); inset: var(--ha-gap); }
+}
+@media (min-width: 1024px) and (pointer: fine) {
+  :root[data-tw-theme='halo'][data-density='compact'] { --ha-gap: 4px; --ha-shell: 12px; --th-radius: 8px; --th-radius-lg: 12px; }
+  :root[data-tw-theme='halo'][data-density='compact'] .nav a { border-radius: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { :root[data-tw-theme='halo'] .switch-track::after { transition: none; } }
+@media (forced-colors: active) {
+  :root[data-tw-theme='halo'] .sidebar::before { background: Canvas; border: 1px solid CanvasText; box-shadow: none; }
+  :root[data-tw-theme='halo'] .topbar::before { background: Canvas; }
+}

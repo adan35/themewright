@@ -68,6 +68,10 @@
   --th-display-tracking: 0;
   --th-ease: ease;
   --th-dur: 150ms;
+  --th-enter-dur: 300ms;
+  --th-enter-ease: var(--cp-spring);
+  --th-enter-y: 0px;
+  --th-enter-scale: .96;
 }
 :root[data-tw-theme='chonkpop'].dark {
   --cp-ink: 260 25% 90%;
@@ -194,15 +198,12 @@
 :root[data-tw-theme='chonkpop'] .menu button:is(:hover, :focus-visible) { background: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)) !important; }
 :root[data-tw-theme='chonkpop'] .dialog h2 { font: 400 24px/1 var(--th-font-display); letter-spacing: 0; }
 :root[data-tw-theme='chonkpop'] .field:hover { border-color: hsl(var(--cp-ink)); }
-:root[data-tw-theme='chonkpop'] dialog[open], :root[data-tw-theme='chonkpop'] .menu:not([hidden]) { animation: cp-spring-in 300ms var(--cp-spring); }
-@keyframes cp-spring-in { from { scale: .96; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-tw-theme='chonkpop'] { --th-dur: 0ms; }
   /* The key still goes down, at once and without the overshoot. */
   :root[data-tw-theme='chonkpop'] .btn { transition: none; }
   :root[data-tw-theme='chonkpop'] .switch-track::after { transition: none; }
-  :root[data-tw-theme='chonkpop'] dialog[open], :root[data-tw-theme='chonkpop'] .menu:not([hidden]) { animation: none; }
 }
 @media (forced-colors: active) { :root[data-tw-theme='chonkpop'] * { box-shadow: none !important; }
   :root[data-tw-theme='chonkpop'] .btn { top: 0; left: 0; }

@@ -1,4 +1,4 @@
-# Liquid Metal — implementation spec (v1.1.0)
+# Liquid Metal — implementation spec (v1.2.0)
 
 ## Design intent
 A machined instrument. 90% of the screen is calm matte satin; metal is the precious accent. The sculptural element (a single liquid-chrome ribbon or droplet) is atmosphere and lives at the page edge.
@@ -35,3 +35,6 @@ Primary button = chrome + bevel + dark label. Active nav = 3px chrome bar + weig
 Field test in a production React + Tailwind + shadcn app: one chrome ribbon pre-rendered offline to `liquid-{light,dark}.webp` (~15 KB) fixed bottom-right; the first full-contrast version sat behind phone text and was rejected in review; `ambient-still` pauses ambient motion; focus ring fixed with `outline` because theme box-shadows hid it.
 
 Field lessons (v1.1): polished chrome marks only the selected thing (nav item, tab, pressed segment, switch knob) — drop the brand side stripe where chrome already marks it; selected appearance tiles use the chrome finish like other selected controls; the sculpture's edge is feathered so slivers between panels melt into the canvas; anodised primaries keep the brand colour with a fixed shade so white labels stay AA in dark. Shared patterns: `references/app-patterns.md`.
+
+## Overlay motion
+Overlays slide 6px over 260ms with a heavy ease. Tokens `--th-enter-dur`, `--th-enter-ease`, `--th-enter-y`, `--th-enter-scale`; every theme leaves in 120ms. All themes side by side: `references/motion-signatures.md`.

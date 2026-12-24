@@ -1,0 +1,97 @@
+{
+  "contract": 1,
+  "id": "halo",
+  "name": "Halo",
+  "version": "1.0.0",
+  "aliases": [
+    "apple-style",
+    "apple-like",
+    "apple-grade",
+    "apple-design",
+    "cupertino",
+    "liquid-glass",
+    "ios-style",
+    "macos-style",
+    "floating glass"
+  ],
+  "intent": "The calm of a first-party system app: content on solid paper, controls on a thin layer of glass that floats above it, and springs that make the glass feel like an object.",
+  "characteristics": [
+    "Two layers with two materials: what you read is opaque, what you operate is glass",
+    "Concentric corners: every inner radius is the outer radius minus the gap",
+    "No bars and almost no lines: content dissolves under the controls at the scroll edge",
+    "One blue for actions, green only for a switch that is on, colour nowhere else",
+    "Overlays arrive on a spring with a trace of overshoot and leave in 120ms"
+  ],
+  "tokens": {
+    "palette": "Light: bg 240 11% 96%, surface white, text 240 4% 11%, muted 240 3% 38%, accent 211 100% 40% (button fill 211 100% 44%). Dark: bg 240 6% 5%, surface 240 4% 11%, text 240 11% 96%, muted 240 5% 68%, accent text 209 100% 66%, button fill unchanged with a white label.",
+    "semantic": "bg, surface, surface-2, fill (secondary controls), glass, glass-solid (its fallback), lit edge, hairline, text, muted, border, rule, accent, ring, select, danger, success, warning",
+    "surfaces": "Page < solid cards and tables < glass controls (sidebar, top bar capsules) < glass overlays (menu, dialog, toast). Glass never sits on glass."
+  },
+  "typography": {
+    "display": "System UI face (SF Pro on Apple devices, Inter elsewhere) 700, tracking -0.022em",
+    "body": "System UI face 14/20, 15-16 comfortable",
+    "numerals": "Tabular figures; totals 600-700"
+  },
+  "geometry": {
+    "radius": "Capsule buttons and segments, 12px fields, 20px cards, 24px sidebar, 28px dialogs; nested corners are concentric",
+    "border": "No structural borders; a half-pixel hairline ring on floating glass; fields keep a real 1px edge at 3:1",
+    "controlHeights": "36 compact, 40 default, 44 touch",
+    "elevation": "Cards nearly flat; only the floating layer casts a shadow (0 12px 32px -8px at 14%)"
+  },
+  "components": {
+    "buttons": "Capsules. One filled blue primary per view; secondary is a grey fill without a border; ghost is bare. Hover and press each go one tone deeper.",
+    "inputs": "Solid fill, 1px edge at 3:1, 12px radius, blue ring; search in the top bar is a glass capsule.",
+    "tables": "On solid paper: white sticky heading, one hairline per row, selected row in pale blue with a 3px blue edge.",
+    "charts": "Blue for the subject, grey for the comparison; hairline grid; glass tooltip.",
+    "overlays": "Glass at 86% with one 28px blur, lit top edge, 28px radius; menus 18px with 12px items.",
+    "navigation": "A floating glass panel 8px from the window edge; the current item is a grey capsule with blue text and heavier weight."
+  },
+  "states": {
+    "hover": "One tone deeper fill; no movement, no glow",
+    "pressed": "Two tones deeper with a faint inner shadow; the label does not move",
+    "focus": "2px blue outline at 2px offset",
+    "selected": "Fill plus weight or an edge mark, never colour alone",
+    "disabled": "55% opacity, no hover",
+    "error": "Red edge, icon and message under the field"
+  },
+  "appearance": {
+    "strategy": "[data-tw-theme=halo] with the app's own dark class",
+    "light": "Pale grey page, white content, white glass",
+    "dark": "Near-black page, graphite content, smoked glass with a lit top edge instead of a shadow"
+  },
+  "motion": {
+    "default": "Colour 200ms; overlays open on a spring (0.4s, bounce 0.18) from 94% and 12px below; the switch knob slides on a spring without bounce (0.35s)",
+    "reduced": "Overlays appear in place; the knob jumps; colour changes stay"
+  },
+  "accessibility": {
+    "contrast": "All text 4.5:1 against glass over the brightest and darkest content; white on the blue fill 4.5:1; fields 3:1",
+    "fallbacks": "No backdrop-filter, prefers-reduced-transparency and low-power devices get solid panes with the same hairline; prefers-contrast: more adds real borders",
+    "forcedColors": "Sidebar becomes Canvas with a CanvasText border; the scroll edge becomes solid"
+  },
+  "performance": [
+    "At most one blurred panel at rest (the sidebar) plus the open overlay",
+    "The scroll edge is a gradient, not a blur, so scrolling stays cheap",
+    "No ambient motion"
+  ],
+  "antiPatterns": [
+    "Glass cards or glass tables: content is not a control",
+    "Glass on glass",
+    "Inner corners with the same radius as the outer one",
+    "More than one filled button per view",
+    "Bouncing text, buttons that scale on press",
+    "Copying a platform's logos, wallpapers or product names"
+  ],
+  "acceptance": [
+    "Sidebar floats with a visible gap and content colour shows through it where content passes beneath",
+    "Every nested corner is concentric (outer radius - gap)",
+    "Only one filled blue button per view",
+    "With transparency reduced the app still looks finished",
+    "Dialogs overshoot by less than 3% and settle without a wobble"
+  ],
+  "evals": [
+    "Dashboard 1440 light and dark: solid cards, floating sidebar",
+    "Scroll: rows dissolve under the top bar with no hard line",
+    "Open the dialog, menu and toast: one spring, no page movement"
+  ],
+  "spec": "spec.md"
+}

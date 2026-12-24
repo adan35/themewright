@@ -74,6 +74,11 @@
   --fs: 14px;
   --th-ease: cubic-bezier(.2, .7, .3, 1);
   --th-dur: 140ms;
+  /* how an overlay arrives: each theme sets its own (themewright/references/motion-signatures.md) */
+  --th-enter-dur: 200ms;
+  --th-enter-ease: cubic-bezier(.22, 1, .36, 1);
+  --th-enter-y: 8px;
+  --th-enter-scale: .98;
 }
 :root.dark {
   color-scheme: dark;
@@ -111,7 +116,7 @@ body {
   background: var(--th-backdrop);
   background-attachment: fixed;
   font-feature-settings: 'cv11', 'ss01';
-  min-height: 100vh;
+  min-height: 100vh; min-height: 100dvh;
 }
 h1, h2 { font-family: var(--th-font-display); font-weight: var(--th-display-weight); letter-spacing: var(--th-display-tracking); margin: 0; }
 h1 { font-size: 28px; line-height: 1.15; }
@@ -128,9 +133,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 :focus-visible { outline: 2px solid hsl(var(--th-ring)); outline-offset: 2px; }
 
 /* ---------------------------------------------------------------- shell */
-.shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
 .sidebar {
-  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 24px;
+  position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; gap: 24px;
   padding: 20px 14px; background: var(--th-pane-chrome); border-right: var(--th-card-border);
   -webkit-backdrop-filter: var(--th-blur); backdrop-filter: var(--th-blur);
 }
@@ -202,6 +207,7 @@ main:focus { outline: none; }
 .btn-secondary:hover { background: hsl(var(--th-surface-2)); box-shadow: var(--th-btn-shadow-hover); }
 .btn-ghost { background: transparent; color: hsl(var(--th-text)); }
 .btn-ghost:hover { background: hsl(var(--th-surface-2)); }
+/* Themes set --th-press to none. design-review-ignore: label-moves */
 .btn:active:not(:disabled) { transform: var(--th-press); box-shadow: var(--th-btn-shadow-pressed); }
 .btn:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; filter: none; }
 .btn-sm { height: var(--th-control-h-sm); padding: 0 12px; font-size: 13px; }
@@ -245,7 +251,7 @@ select.field { appearance: none; padding-right: 36px; background-image: linear-g
 .tab[aria-selected='true'] { color: hsl(var(--th-text)); border-bottom-color: hsl(var(--th-accent)); }
 .seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--th-seg-bg); border-radius: var(--th-radius); }
 .seg-item { height: 30px; padding: 0 12px; border: 0; border-radius: calc(var(--th-radius) - 2px); background: transparent; color: hsl(var(--th-muted)); font: 550 13px/1 var(--th-font-body); cursor: pointer; }
-.seg-item[aria-selected='true'], .seg-item[aria-pressed='true'] { background: var(--th-seg-active-bg); color: hsl(var(--th-text)); box-shadow: var(--th-seg-active-shadow); }
+.seg-item[aria-selected='true'], .seg-item[aria-pressed='true'], .seg-item[aria-checked='true'] { background: var(--th-seg-active-bg); color: hsl(var(--th-text)); box-shadow: var(--th-seg-active-shadow); }
 .filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 /* ---------------------------------------------------------------- chart */
@@ -309,7 +315,7 @@ dialog::backdrop { background: var(--th-scrim); }
 .dialog { width: min(480px, calc(100vw - 32px)); padding: 24px; border: var(--th-float-border); border-radius: var(--th-radius-xl); background: var(--th-pane-float); box-shadow: var(--th-shadow-lg); -webkit-backdrop-filter: var(--th-blur); backdrop-filter: var(--th-blur); }
 .dialog h2 { font-size: 20px; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
-.drawer { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(380px, 100vw); padding: 20px; border: 0; border-left: var(--th-float-border); border-radius: 0; background: var(--th-pane-float); box-shadow: var(--th-shadow-lg); }
+.drawer { margin: 0 0 0 auto; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; width: min(380px, 100vw); padding: 20px; border: 0; border-left: var(--th-float-border); border-radius: 0; background: var(--th-pane-float); box-shadow: var(--th-shadow-lg); }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; }
 .menu { position: absolute; z-index: 30; min-width: 180px; margin: 0; padding: 6px; list-style: none; background: var(--th-pane-float); border: var(--th-float-border); border-radius: var(--th-radius); box-shadow: var(--th-shadow-lg); }
 .menu button { display: flex; width: 100%; height: 36px; align-items: center; padding: 0 10px; border: 0; border-radius: var(--th-radius-sm); background: none; color: hsl(var(--th-text)); font: 500 14px/1 var(--th-font-body); cursor: pointer; text-align: left; }
@@ -319,6 +325,24 @@ dialog::backdrop { background: var(--th-scrim); }
 .toast strong { display: block; }
 .toast .t-icon { color: hsl(var(--th-success)); }
 .scrim { position: fixed; inset: 0; z-index: 39; background: var(--th-scrim); }
+
+/* Overlays arrive with the theme's own motion and leave faster than they came. They are floating layers: the page
+   behind them never moves. A browser without @starting-style shows them in place at once. */
+:is(.dialog, .drawer) { opacity: 0; translate: 0 var(--th-enter-y); scale: var(--th-enter-scale); transition: opacity 120ms ease, translate 120ms ease, scale 120ms ease, overlay 120ms allow-discrete, display 120ms allow-discrete; }
+:is(.dialog, .drawer)[open] { opacity: 1; translate: 0 0; scale: 1; transition: opacity 120ms ease, translate var(--th-enter-dur) var(--th-enter-ease), scale var(--th-enter-dur) var(--th-enter-ease), overlay var(--th-enter-dur) allow-discrete, display var(--th-enter-dur) allow-discrete; }
+.drawer, .drawer[open] { scale: none; opacity: 1; }
+.drawer { translate: 100% 0; }
+dialog::backdrop { opacity: 0; transition: opacity 160ms ease, overlay 160ms allow-discrete, display 160ms allow-discrete; }
+dialog[open]::backdrop { opacity: 1; }
+.menu { transform-origin: top right; transition: opacity 100ms ease, scale var(--th-enter-dur) var(--th-enter-ease); }
+.toast { transition: opacity 120ms ease, translate var(--th-enter-dur) var(--th-enter-ease); }
+@starting-style {
+  .dialog[open] { opacity: 0; translate: 0 var(--th-enter-y); scale: var(--th-enter-scale); }
+  .drawer[open] { translate: 100% 0; }
+  dialog[open]::backdrop { opacity: 0; }
+  .menu { opacity: 0; scale: var(--th-enter-scale); }
+  .toast { opacity: 0; translate: 0 var(--th-enter-y); }
+}
 
 /* ---------------------------------------------------------------- density: compact (desktop with a mouse only; touch keeps its sizes) */
 @media (min-width: 1024px) and (pointer: fine) {

@@ -196,6 +196,27 @@ if (browserName !== 'webkit') await test('copy and paste inside the sheet moves 
   await expect(cell(page, 'B2')).toHaveText('')
 })
 
+// The permission names exist only in Chromium.
+if (browserName === 'chromium') await test('the copied range keeps a moving edge until Escape or a change; a figure copies itself', async (page) => {
+  const ants = grid(page).locator('.sheet-ants')
+  await cell(page, 'C2').click()
+  await page.keyboard.press('Shift+ArrowDown')
+  await page.keyboard.press('Control+c')
+  await expect(ants).toHaveCount(2)
+  await page.keyboard.press('Escape')
+  await expect(ants).toHaveCount(0)
+  await page.keyboard.press('Control+c')
+  await expect(ants).toHaveCount(2)
+  await page.keyboard.press('Delete')
+  await expect(ants).toHaveCount(0)
+  await page.keyboard.press('Control+z')
+  const sum = page.getByTestId('sheet-stats').getByRole('button', { name: /^Sum/ })
+  const value = await sum.locator('span').textContent()
+  await sum.click()
+  await expect(sum).toContainText('Copied')
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(value)
+}, { ctx: { permissions: ['clipboard-read', 'clipboard-write'] } })
+
 await test('fill down, AutoSum, freeze', async (page) => {
   await cell(page, 'H2').click()
   await page.keyboard.type('=C2*2')

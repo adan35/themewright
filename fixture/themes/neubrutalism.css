@@ -50,6 +50,10 @@
   --th-display-tracking: -0.02em;
   --th-ease: cubic-bezier(.3, .8, .4, 1);
   --th-dur: 90ms;
+  --th-enter-dur: 90ms;
+  --th-enter-ease: cubic-bezier(.3, .8, .4, 1);
+  --th-enter-y: 6px;
+  --th-enter-scale: 1;
 }
 :root[data-tw-theme='neubrutalism'].dark {
   --nb-ink: 42 20% 80%;

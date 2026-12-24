@@ -7,8 +7,8 @@
     {
       "name": "themewright",
       "source": "./",
-      "description": "Premium application themes with measured components and real visual verification."
+      "description": "Design, restyle, animate and review interfaces: 6 skills, 4 agents, 8 premium themes, a kit of 19 interactions, all checked in a real browser."
     }
   ],
-  "description": "ThemeWright: premium application themes with measured components and real visual verification."
-}
+  "description": "ThemeWright: production-grade interface design for Claude Code."
+}

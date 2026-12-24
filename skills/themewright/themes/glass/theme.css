@@ -1,0 +1,117 @@
+/* Glass (ThemeWright spec v1.0.0). Frost / Smoke. Opacity rises with content density; one blur level. */
+:root[data-tw-theme='glass'] {
+  --th-bg: 220 25% 93%;
+  --th-surface: 0 0% 100%;
+  --th-surface-2: 220 30% 96%;
+  --th-text: 222 30% 12%;
+  --th-muted: 222 14% 34%;
+  --th-border: 222 18% 62%;
+  --th-rule: 222 25% 86%;
+  --th-accent: 222 80% 50%;
+  --th-ring: 222 80% 50%;
+  --th-select-bg: 222 90% 94%;
+  --th-chart-1: 222 80% 52%;
+  --th-chart-2: 200 30% 72%;
+  --th-backdrop:
+    radial-gradient(55% 65% at 0% 0%, hsl(208 80% 78%) 0%, transparent 62%),
+    radial-gradient(50% 60% at 100% 10%, hsl(26 85% 84%) 0%, transparent 64%),
+    radial-gradient(60% 55% at 70% 100%, hsl(255 60% 84%) 0%, transparent 62%),
+    radial-gradient(40% 40% at 35% 55%, hsl(190 60% 88%) 0%, transparent 70%),
+    hsl(220 25% 92%);
+  --th-pane-chrome: hsl(0 0% 100% / .42);
+  --th-pane-card: hsl(0 0% 100% / .6);
+  --th-pane-data: hsl(0 0% 100% / .9);
+  --th-pane-float: hsl(0 0% 100% / .9);
+  --th-blur: blur(20px) saturate(140%);
+  --th-card-border: 1px solid hsl(0 0% 100% / .7);
+  --th-float-border: 1px solid hsl(0 0% 100% / .8);
+  --th-field-bg: hsl(0 0% 100% / .88);
+  --th-field-border: 1px solid hsl(222 18% 62%);
+  --th-btn-secondary-bg: hsl(0 0% 100% / .7);
+  --th-btn-secondary-border: 1px solid hsl(222 20% 76%);
+  --th-btn-shadow: 0 1px 2px hsl(222 40% 20% / .1);
+  --th-btn-shadow-hover: 0 4px 14px hsl(222 60% 40% / .2);
+  --th-press: none; /* the app's own 1px press would move the label: the shadow goes instead */
+  --th-shadow: inset 0 1px 0 hsl(0 0% 100% / .7), 0 1px 2px hsl(222 40% 20% / .06), 0 8px 24px hsl(222 40% 20% / .08);
+  --th-shadow-lg: inset 0 1px 0 hsl(0 0% 100% / .7), 0 24px 60px hsl(222 40% 15% / .22);
+  --th-nav-active-bg: hsl(0 0% 100% / .85);
+  --th-nav-active-text: hsl(222 80% 42%);
+  --th-seg-bg: hsl(222 30% 50% / .08);
+  --th-seg-active-bg: hsl(0 0% 100% / .95);
+  --th-row-selected: hsl(222 90% 50% / .1);
+  --th-scrim: hsl(222 30% 20% / .28);
+  --th-radius-sm: 8px;
+  --th-radius: 10px;
+  --th-radius-lg: 16px;
+  --th-radius-xl: 20px;
+  --th-display-weight: 600;
+  --th-dur: 180ms;
+  --th-enter-dur: 320ms;
+  --th-enter-ease: cubic-bezier(.22, 1, .36, 1);
+  --th-enter-y: 10px;
+  --th-enter-scale: .97;
+}
+:root[data-tw-theme='glass'].dark {
+  --th-bg: 222 25% 8%;
+  --th-surface: 222 22% 13%;
+  --th-surface-2: 222 20% 18%;
+  --th-text: 220 20% 94%;
+  --th-muted: 220 12% 72%;
+  --th-border: 220 12% 52%;
+  --th-rule: 222 15% 24%;
+  --th-accent: 218 95% 68%;
+  --th-accent-text: 222 40% 8%;
+  --th-ring: 218 95% 68%;
+  --th-select-bg: 218 50% 22%;
+  --th-chart-1: 218 95% 68%;
+  --th-chart-2: 220 15% 42%;
+  --th-danger: 0 90% 74%;
+  --th-warning: 38 95% 62%;
+  --th-backdrop:
+    radial-gradient(55% 65% at 0% 0%, hsl(218 65% 26%) 0%, transparent 62%),
+    radial-gradient(50% 60% at 100% 20%, hsl(265 45% 24%) 0%, transparent 64%),
+    radial-gradient(60% 55% at 60% 100%, hsl(195 55% 18%) 0%, transparent 62%),
+    hsl(222 25% 8%);
+  --th-pane-chrome: hsl(222 25% 14% / .42);
+  --th-pane-card: hsl(222 22% 16% / .58);
+  --th-pane-data: hsl(222 22% 13% / .92);
+  --th-pane-float: hsl(222 22% 13% / .92);
+  --th-card-border: 1px solid hsl(0 0% 100% / .1);
+  --th-float-border: 1px solid hsl(0 0% 100% / .14);
+  --th-field-bg: hsl(222 22% 10% / .85);
+  --th-field-border: 1px solid hsl(220 12% 46%);
+  --th-btn-secondary-bg: hsl(222 22% 20% / .7);
+  --th-btn-secondary-border: 1px solid hsl(0 0% 100% / .14);
+  --th-shadow: inset 0 1px 0 hsl(0 0% 100% / .08), 0 8px 24px hsl(0 0% 0% / .35);
+  --th-shadow-lg: inset 0 1px 0 hsl(0 0% 100% / .1), 0 24px 60px hsl(0 0% 0% / .55);
+  --th-nav-active-bg: hsl(0 0% 100% / .1);
+  --th-nav-active-text: hsl(218 95% 78%);
+  --th-seg-bg: hsl(0 0% 100% / .06);
+  --th-seg-active-bg: hsl(222 20% 26%);
+  --th-row-selected: hsl(218 95% 68% / .14);
+  --th-scrim: hsl(222 30% 3% / .5);
+}
+/* Cards blur too, but rows never do; overlays use the scrim's blur, not a second one. */
+:root[data-tw-theme='glass'] .card { -webkit-backdrop-filter: var(--th-blur); backdrop-filter: var(--th-blur); }
+:root[data-tw-theme='glass'] dialog::backdrop { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+:root[data-tw-theme='glass'] table.data th { background: hsl(0 0% 100% / .6); }
+:root[data-tw-theme='glass'].dark table.data th { background: hsl(222 20% 18% / .9); }
+:root[data-tw-theme='glass'] .brand-mark { background: linear-gradient(160deg, hsl(222 85% 58%), hsl(222 80% 46%)); box-shadow: inset 0 1px 0 hsl(0 0% 100% / .35); }
+:root[data-tw-theme='glass'] .btn-primary { box-shadow: inset 0 1px 0 hsl(0 0% 100% / .25), 0 1px 2px hsl(222 60% 30% / .2); }
+:root[data-tw-theme='glass'] .badge { background: hsl(0 0% 100% / .6); }
+:root[data-tw-theme='glass'].dark .badge { background: hsl(0 0% 100% / .08); }
+
+/* Fallbacks: no backdrop-filter, reduced transparency, low-power devices -> opaque panes, same hairlines */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-tw-theme='glass'] { --th-pane-chrome: hsl(220 30% 97%); --th-pane-card: hsl(0 0% 100%); --th-pane-data: hsl(0 0% 100%); --th-pane-float: hsl(0 0% 100%); }
+  :root[data-tw-theme='glass'].dark { --th-pane-chrome: hsl(222 22% 12%); --th-pane-card: hsl(222 22% 14%); --th-pane-data: hsl(222 22% 13%); --th-pane-float: hsl(222 22% 15%); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-tw-theme='glass'] { --th-blur: none; --th-pane-chrome: hsl(220 30% 97%); --th-pane-card: hsl(0 0% 100%); --th-pane-data: hsl(0 0% 100%); --th-pane-float: hsl(0 0% 100%); }
+  :root[data-tw-theme='glass'].dark { --th-pane-chrome: hsl(222 22% 12%); --th-pane-card: hsl(222 22% 14%); --th-pane-data: hsl(222 22% 13%); --th-pane-float: hsl(222 22% 15%); }
+}
+:root[data-tw-theme='glass'][data-tw-lite] { --th-blur: none; --th-pane-chrome: hsl(220 30% 97%); --th-pane-card: hsl(0 0% 100% / .94); --th-pane-data: hsl(0 0% 100%); --th-pane-float: hsl(0 0% 100%); }
+:root[data-tw-theme='glass'][data-tw-lite].dark { --th-pane-chrome: hsl(222 22% 12%); --th-pane-card: hsl(222 22% 14% / .96); --th-pane-data: hsl(222 22% 13%); --th-pane-float: hsl(222 22% 15%); }
+/* The app brightens a hovered primary button with a filter. A filter drops sub-pixel text rendering, so hover is the shadow alone. */
+:root[data-tw-theme='glass'] .btn-primary:hover:not(:disabled) { filter: none; }
+@media (forced-colors: active) { :root[data-tw-theme='glass'] { --th-blur: none; --th-backdrop: Canvas; } }

@@ -51,6 +51,10 @@
   --th-display-weight: 600;
   --th-display-tracking: 0;
   --th-dur: 80ms;
+  --th-enter-dur: 0ms;
+  --th-enter-ease: linear;
+  --th-enter-y: 0px;
+  --th-enter-scale: 1;
 }
 :root[data-tw-theme='excel'].dark {
   --xl-accent-hover: 151 50% 57.5%;

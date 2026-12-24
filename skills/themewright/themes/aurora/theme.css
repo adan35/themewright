@@ -1,0 +1,118 @@
+/* Aurora (ThemeWright spec v1.0.0). Slow ambient colour field behind stable, near-opaque reading surfaces. */
+:root[data-tw-theme='aurora'] {
+  --au-teal: 172 72% 66%;
+  --au-violet: 262 80% 76%;
+  --au-rose: 330 85% 82%;
+  --au-sky: 205 90% 76%;
+  --th-bg: 230 40% 97%;
+  --th-surface: 230 40% 99%;
+  --th-surface-2: 235 35% 95%;
+  --th-text: 235 30% 14%;
+  --th-muted: 235 13% 36%;
+  --th-border: 235 14% 62%;
+  --th-rule: 235 25% 89%;
+  --th-accent: 255 70% 54%;
+  --th-accent-text: 0 0% 100%;
+  --th-ring: 255 70% 54%;
+  --th-select-bg: 255 80% 95%;
+  --th-chart-1: 255 70% 56%;
+  --th-chart-2: 175 55% 50%;
+  --th-warning: 28 95% 28%;
+  --th-backdrop: hsl(var(--th-bg));
+  --th-pane-chrome: hsl(230 40% 99% / .82);
+  --th-pane-card: hsl(230 40% 99% / .94);
+  --th-pane-data: hsl(var(--th-surface));
+  --th-pane-float: hsl(var(--th-surface));
+  --th-blur: blur(16px);
+  --th-card-border: 1px solid hsl(255 60% 60% / .16);
+  --th-float-border: 1px solid hsl(255 60% 60% / .2);
+  --th-btn-primary-bg: linear-gradient(135deg, hsl(258 72% 52%), hsl(228 78% 48%));
+  --th-btn-secondary-border: 1px solid hsl(255 40% 70% / .55);
+  --th-btn-shadow: 0 1px 2px hsl(255 50% 30% / .12), 0 6px 18px hsl(255 70% 55% / .18);
+  --th-btn-shadow-hover: 0 2px 4px hsl(255 50% 30% / .14), 0 10px 26px hsl(255 70% 55% / .26);
+  --th-press: none; /* the app's own 1px press would move the label: the shadow goes instead */
+  --th-shadow: 0 1px 2px hsl(255 40% 30% / .05), 0 10px 30px hsl(255 50% 45% / .08);
+  --th-shadow-lg: 0 20px 50px hsl(255 50% 30% / .2);
+  --th-nav-active-bg: hsl(255 80% 96%);
+  --th-nav-active-text: hsl(255 65% 44%);
+  --th-seg-bg: hsl(235 35% 94%);
+  --th-row-selected: hsl(255 80% 60% / .1);
+  --th-scrim: hsl(240 30% 10% / .45);
+  --th-radius-sm: 8px;
+  --th-radius: 10px;
+  --th-radius-lg: 18px;
+  --th-radius-xl: 24px;
+  --th-font-display: 'Manrope', 'Inter Display', Inter, ui-sans-serif, system-ui, sans-serif;
+  --th-display-weight: 600;
+  --th-dur: 200ms;
+  --th-enter-dur: 420ms;
+  --th-enter-ease: cubic-bezier(.16, 1, .3, 1);
+  --th-enter-y: 16px;
+  --th-enter-scale: 1;
+}
+:root[data-tw-theme='aurora'].dark {
+  --au-teal: 175 70% 28%;
+  --au-violet: 262 60% 34%;
+  --au-rose: 330 55% 30%;
+  --au-sky: 205 70% 26%;
+  --th-bg: 240 30% 7%;
+  --th-surface: 240 25% 11%;
+  --th-surface-2: 240 22% 15%;
+  --th-text: 230 30% 95%;
+  --th-muted: 230 14% 72%;
+  --th-border: 235 12% 48%;
+  --th-rule: 240 18% 20%;
+  --th-accent: 255 100% 78%;
+  --th-accent-text: 250 50% 10%;
+  --th-ring: 255 100% 78%;
+  --th-select-bg: 255 35% 24%;
+  --th-chart-1: 255 100% 78%;
+  --th-chart-2: 175 55% 45%;
+  --th-danger: 0 85% 70%;
+  --th-success: 150 55% 55%;
+  --th-warning: 38 95% 62%;
+  --th-pane-chrome: hsl(240 25% 10% / .78);
+  --th-pane-card: hsl(240 25% 11% / .9);
+  --th-btn-primary-bg: linear-gradient(135deg, hsl(258 100% 80%), hsl(205 95% 74%));
+  --th-btn-secondary-border: 1px solid hsl(255 60% 70% / .3);
+  --th-shadow: 0 10px 30px hsl(0 0% 0% / .35);
+  --th-shadow-lg: 0 24px 60px hsl(0 0% 0% / .55);
+  --th-nav-active-bg: hsl(255 40% 22%);
+  --th-nav-active-text: hsl(255 100% 86%);
+  --th-seg-bg: hsl(240 22% 14%);
+  --th-row-selected: hsl(255 100% 78% / .12);
+  --th-scrim: hsl(240 40% 3% / .6);
+}
+/* The field: one fixed layer behind the shell. Quiet in the centre column, light pools at the edges. */
+:root[data-tw-theme='aurora'] body::before {
+  content: ''; position: fixed; inset: -15%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 50% at 4% 8%, hsl(var(--au-teal) / .9), transparent 72%),
+    radial-gradient(46% 54% at 96% 4%, hsl(var(--au-violet) / .9), transparent 72%),
+    radial-gradient(50% 50% at 90% 94%, hsl(var(--au-rose) / .85), transparent 72%),
+    radial-gradient(44% 48% at 2% 98%, hsl(var(--au-sky) / .85), transparent 72%);
+  animation: tw-aurora-drift 90s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes tw-aurora-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  100% { transform: translate3d(3%, -2%, 0) rotate(3deg) scale(1.06); }
+}
+:root[data-tw-theme='aurora'][data-tw-motion='paused'] body::before,
+:root[data-tw-theme='aurora'][data-tw-hidden] body::before { animation-play-state: paused; }
+:root[data-tw-theme='aurora'][data-tw-lite] body::before { animation: none; }
+@media (prefers-reduced-motion: reduce) { :root[data-tw-theme='aurora'] body::before { animation: none; } }
+:root[data-tw-theme='aurora'] .page-head .eyebrow { color: hsl(var(--th-text)); font-weight: 550; }
+:root[data-tw-theme='aurora'] .topbar, :root[data-tw-theme='aurora'] .sidebar { border-color: hsl(255 60% 60% / .12); }
+:root[data-tw-theme='aurora'] .nav a[aria-current='page'] { box-shadow: inset 3px 0 0 hsl(var(--th-accent)); }
+:root[data-tw-theme='aurora'] .kpi .figure { color: hsl(var(--th-text)); }
+:root[data-tw-theme='aurora'] .kpi:first-child .figure { background: linear-gradient(120deg, hsl(258 72% 48%), hsl(205 85% 36%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-tw-theme='aurora'].dark .kpi:first-child .figure { background: linear-gradient(120deg, hsl(258 100% 82%), hsl(175 70% 66%)); -webkit-background-clip: text; background-clip: text; }
+:root[data-tw-theme='aurora'] .brand-mark { background: var(--th-btn-primary-bg); }
+:root[data-tw-theme='aurora'] .pager-buttons .btn[aria-current='page'] { border: 0; }
+/* The app brightens a hovered primary button with a filter. A filter drops sub-pixel text rendering, so hover is the shadow alone. */
+:root[data-tw-theme='aurora'] .btn-primary:hover:not(:disabled) { filter: none; }
+@media (forced-colors: active) {
+  :root[data-tw-theme='aurora'] body::before { display: none; }
+  :root[data-tw-theme='aurora'] .kpi:first-child .figure { color: CanvasText; background: none; }
+}

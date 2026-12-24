@@ -81,6 +81,7 @@ Load this at the **primitives** and **implement** steps. These are the patterns 
 - Keyboard-first apps (behaviour lives in the separate `keyboard-first` skill; a theme only styles it and never adds key handlers): a slim "keys on this page" strip; header buttons show their key as a chip (`[data-key-chip]::after { content: attr(data-key-chip) }`); the main submit shows its key (e.g. Ctrl+Enter). Hidden where there is no keyboard.
 
 ## 9. Motion (restrained, satisfying)
+- Each theme opens its overlays its own way: `motion-signatures.md`. Ready-made interactions (busy button, undo toast, hold to delete, sheet, palette, gliding tabs): the `motion` skill's kit.
 - UI transitions 150–240ms; entrances = fade + small rise (4–8px) or `zoom-in-95`; never on scroll.
 - Stagger short lists 40ms apart, mount-only, **capped** (items past ~8 mount settled; appended rows appear immediately).
 - Count-ups use a critically damped spring (no overshoot) that starts from the number on screen, so mid-count updates redirect smoothly. Screen readers get the final value once.

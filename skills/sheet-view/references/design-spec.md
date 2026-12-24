@@ -118,7 +118,7 @@ Ctrl is Cmd on a Mac.
 | Shift+F10, Menu key | Row menu, or tab menu |
 | F2 on a tab | Rename |
 | Left/Right in the toolbar, tabs or palette | Move between buttons |
-| Esc | Close a menu or panel, focus goes back where it was |
+| Esc | Clear the moving edge of the copied range. Close a menu or panel, focus goes back where it was |
 | Esc, then Tab or Shift+Tab | Leave the grid |
 
 **The page's own shortcuts**: keys the sheet uses do not reach the page. Other keys do, with `<sheet-view>` as the target. Tab moves between cells while the grid has focus, so leave the grid with Esc, then Tab or Shift+Tab.
@@ -132,6 +132,8 @@ Roles: `toolbar`, `grid` with `row`, `columnheader`, `rowheader` and `gridcell`,
 The grid, tabs, menus, filters and palette measure the same as in the app, in light and dark. On purpose different:
 
 - AutoSum, fill and freeze buttons are in the toolbar; in MyDocs the workbook view does not show them.
+- A copied range keeps a moving dashed edge until Esc, an edit or the next change, as in Excel (still when reduced motion is set).
+- Each figure in the stats bar (count, sum, average, min, max) is a button that copies it.
 - Esc, then Tab leaves the grid. In MyDocs, Tab never does.
 - The "Ask AON" button is gone: it needs MyDocs' AI.
 - The warning orange is darker in light mode (`#b84c00`, was `#dd5b00`) so that its text passes the 4.5:1 contrast rule.

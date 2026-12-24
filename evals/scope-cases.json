@@ -9,6 +9,7 @@
         "chonkpop",
         "excel",
         "glass",
+        "halo",
         "liquid-metal",
         "neubrutalism",
         "soft-ui"
@@ -22,6 +23,7 @@
         "chonkpop",
         "excel",
         "glass",
+        "halo",
         "liquid-metal",
         "neubrutalism",
         "soft-ui"
@@ -35,6 +37,7 @@
         "chonkpop",
         "excel",
         "glass",
+        "halo",
         "liquid-metal",
         "neubrutalism",
         "soft-ui"
@@ -125,6 +128,7 @@
         "aurora",
         "chonkpop",
         "excel",
+        "halo",
         "liquid-metal",
         "neubrutalism",
         "soft-ui"
@@ -140,6 +144,7 @@
         "aurora",
         "chonkpop",
         "excel",
+        "halo",
         "liquid-metal",
         "neubrutalism"
       ],
@@ -156,6 +161,7 @@
         "chonkpop",
         "excel",
         "glass",
+        "halo",
         "neubrutalism",
         "soft-ui"
       ],
@@ -170,6 +176,7 @@
         "chonkpop",
         "excel",
         "glass",
+        "halo",
         "liquid-metal",
         "neubrutalism",
         "soft-ui"
@@ -272,6 +279,7 @@
         "chonkpop",
         "excel",
         "glass",
+        "halo",
         "liquid-metal",
         "neubrutalism",
         "soft-ui"
@@ -391,6 +399,7 @@
         "chonkpop",
         "excel",
         "glass",
+        "halo",
         "liquid-metal",
         "neubrutalism"
       ],
@@ -503,6 +512,38 @@
       "action": "apply",
       "themes": [
         "excel"
+      ]
+    },
+    {
+      "request": "apply Liquid Glass",
+      "action": "apply",
+      "themes": [
+        "halo"
+      ]
+    },
+    {
+      "request": "ThemeWright: give the app an Apple-style theme",
+      "action": "apply",
+      "themes": [
+        "halo"
+      ]
+    },
+    {
+      "request": "apply Glass to my iOS app",
+      "action": "apply",
+      "themes": [
+        "glass"
+      ]
+    },
+    {
+      "request": "apply Halo and Glass, not Aurora",
+      "action": "apply",
+      "themes": [
+        "halo",
+        "glass"
+      ],
+      "excluded": [
+        "aurora"
       ]
     }
   ]

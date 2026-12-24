@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kilns today, Potters' Yard</title>
+<link rel="stylesheet" href="../../kit/foundation.css">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="../../../motion/kit/details.css">
+<link rel="stylesheet" href="../../../keyboard-first/kit/keys.css">
+<link rel="stylesheet" href="kiln.css">
+<script>
+  (function () {
+    var look = null
+    try { look = localStorage.getItem('kiln.look') } catch (e) {}
+    if (look === 'dark' || (!look && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+  })()
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="yard">
+  <strong>Potters’ Yard</strong>
+  <button class="btn btn-ghost btn-sm" data-key="keys" id="show-keys">Keys</button>
+  <button class="btn btn-ghost btn-sm icon-only" id="look" aria-label="Dark appearance" aria-pressed="false"><span class="d-swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></span></button>
+  <button class="btn btn-primary btn-sm" id="new" data-key="new">Plan a firing</button>
+</header>
+<main id="main" tabindex="-1">
+  <section class="day" aria-labelledby="day-title">
+    <h1 id="day-title">Kilns today</h1>
+    <div class="shelf" id="shelf" data-keys="shelf" role="group" aria-label="Firings by kiln"></div>
+  </section>
+  <section class="firing" id="firing" aria-labelledby="firing-title">
+    <div class="reading">
+      <p class="load" id="load"></p>
+      <h2 id="firing-title"></h2>
+      <p class="opens" id="opens"></p>
+      <div class="acts">
+        <button class="btn btn-primary" id="remind">Tell me when it is cool</button>
+        <button class="btn btn-secondary danger-text" id="stop" data-d-hold="900">Hold to stop the firing</button>
+      </div>
+    </div>
+    <div class="curve">
+      <svg id="curve" viewBox="0 0 640 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="0"></linearGradient></defs><path id="fill"/><path id="line"/></svg>
+      <i class="dot" id="dot" aria-hidden="true"></i>
+      <p class="now" id="now" aria-hidden="true"></p>
+      <input type="range" id="scrub" min="0" step="0.1" aria-label="Time in this firing">
+    </div>
+  </section>
+</main>
+<dialog class="dialog" id="plan" data-d-sheet aria-labelledby="plan-title">
+  <form method="dialog" id="plan-form" data-d-form novalidate>
+    <h2 id="plan-title">Plan a firing</h2>
+    <div class="form-row"><label for="p-what">What goes in</label><input class="field" id="p-what" name="what" required maxlength="40" autocomplete="off" data-message="Say what is in the kiln, such as “Tuesday class mugs”."></div>
+    <div class="form-row"><label for="p-kiln">Kiln</label><select class="field" id="p-kiln" name="kiln"></select></div>
+    <div class="dialog-actions"><button type="button" class="btn btn-secondary" id="plan-cancel">Cancel</button><button class="btn btn-primary">Add to today</button></div>
+  </form>
+</dialog>
+<script type="module" src="kiln.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Excel — implementation spec (v1.0.0)
+# Excel — implementation spec (v1.1.0)
 
 Load this when implementing or improving the Excel theme. `theme.json` is the summary; this file is the build sheet.
 
@@ -57,3 +57,6 @@ Give dark its own values. The full set is in the reference stylesheet.
 
 ## Reference implementation
 `fixture/themes/excel.css` in the ThemeWright repository.
+
+## Overlay motion
+Overlays appear at once. Tokens `--th-enter-dur`, `--th-enter-ease`, `--th-enter-y`, `--th-enter-scale`; every theme leaves in 120ms. All themes side by side: `references/motion-signatures.md`.

@@ -19,7 +19,7 @@ const where = (rule) => [rule.scope, rule.selector].filter(Boolean).join(' / ')
 const chonkpop = () => rules(stylesheet('chonkpop'))
 
 test('every theme stylesheet: nothing that holds text moves', () => {
-  assert.deepEqual(themeIds, ['aurora', 'chonkpop', 'excel', 'glass', 'liquid-metal', 'neubrutalism', 'soft-ui'])
+  assert.deepEqual(themeIds, ['aurora', 'chonkpop', 'excel', 'glass', 'halo', 'liquid-metal', 'neubrutalism', 'soft-ui'])
   for (const id of themeIds) {
     assert.deepEqual(movingRules(stylesheet(id)), [], `${id}.css moves something that may hold text`)
   }
