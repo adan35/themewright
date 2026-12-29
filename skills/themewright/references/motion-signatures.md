@@ -20,6 +20,7 @@ Four tokens carry the signature, so a component is written once:
 | Liquid Metal | 260ms, firm in and out | 6px | 1 | a drawer in a good machine |
 | Neubrutalism | 90ms | 6px | 1 | slapped onto the page |
 | Chonkpop | 300ms spring with bounce | 0 | .96 | pops, once |
+| Chonkpop, dark | 160ms, firm in and out | 4px | 1 | a key coming up |
 | Excel | 0 | 0 | 1 | it is simply there, like a cell editor |
 
 ## Using them

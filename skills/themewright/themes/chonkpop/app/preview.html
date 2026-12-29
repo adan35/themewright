@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-tw-theme="chonkpop" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chonkpop Graphite: every component, every state</title>
+<link rel="stylesheet" href="../../../../studio/kit/foundation.css">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* Page layout, and the states held still so they can be compared. An app needs none of this. */
+  .p-main { max-width: 1160px; margin: 0; padding: 16px; gap: 16px; }
+  .p-two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
+  .p-pad { display: grid; gap: 16px; padding: 16px; }
+  .p-line { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .p-states { display: grid; gap: 16px 12px; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); align-items: end; }
+  .p-states.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); }
+  .p-states > div { display: grid; gap: 6px; justify-items: start; }
+  .p-states small { font-size: 11px; color: hsl(var(--th-muted)); }
+  section[id] { scroll-margin-top: 114px; }
+  .p-still { position: static !important; z-index: auto !important; width: 100%; }
+  :root[data-tw-theme] .btn.is-hover { --cp-sink: var(--cp-half); }
+  :root[data-tw-theme] .btn.is-down { --cp-sink: var(--cp-lift); }
+  :root[data-tw-theme] .btn-ghost.is-hover, .is-wash, .cp-feed tbody tr.is-wash { background: var(--cp-hover); }
+  :root[data-tw-theme] .btn-ghost.is-down { --cp-sink: 0px; background: var(--cp-active); }
+  .is-focus, input.is-focus + .switch-track { outline: 2px solid hsl(var(--th-ring)); outline-offset: 2px; }
+  :root[data-tw-theme] .btn.is-focus { outline-offset: 3px; }
+  :root[data-tw-theme] .field.is-focus { outline-offset: 0; }
+  @media (max-width: 480px) { .p-hide { display: none; } }
+</style>
+<script>try { if (localStorage.getItem('preview.look') === 'light') document.documentElement.classList.remove('dark') } catch {}</script>
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v5M12 17.5v.01"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-look" viewBox="0 0 24 24"><path d="M20 14A8 8 0 1110 4a7 7 0 0010 10z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="cp-app">
+  <nav class="cp-rail" aria-label="Main" id="rail">
+    <span class="brand-mark" aria-hidden="true">D</span>
+    <a href="#frame"><span class="cp-tile"><svg aria-hidden="true"><use href="#i-home"/></svg></span>Home</a>
+    <a href="#buttons" aria-current="page"><span class="cp-tile"><svg aria-hidden="true"><use href="#i-list"/></svg></span>Parcels</a>
+    <a href="#data"><span class="cp-tile"><svg aria-hidden="true"><use href="#i-bars"/></svg></span>Reports</a>
+    <a href="#messages"><span class="cp-tile"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="cp-dot"></span></span>Alerts<span class="sr-only">, new</span></a>
+  </nav>
+  <nav class="cp-side" aria-label="Components" id="side">
+    <header>Depot</header>
+    <ul>
+      <li class="cp-head">Controls</li>
+      <li><a href="#buttons" aria-current="true">Buttons</a></li>
+      <li><a href="#fields">Fields</a></li>
+      <li><a href="#choices">Checkbox, radio, switch</a></li>
+      <li><a href="#tabs">Tabs, tags, pills</a></li>
+    </ul>
+    <ul>
+      <li class="cp-head">Content</li>
+      <li><a href="#panels">Settings, menu, tooltip</a></li>
+      <li><a href="#data">Feed and charts</a></li>
+      <li><a href="#code">Code and timeline</a></li>
+      <li><a href="#messages">Messages and loading</a></li>
+    </ul>
+  </nav>
+  <div>
+    <div class="cp-heads" id="frame">
+      <header class="cp-bar">
+        <button class="btn btn-ghost btn-sm icon-only cp-menu-toggle" id="open-nav" aria-label="Open navigation"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <span>Component preview</span>
+        <div class="cp-end">
+          <button class="btn btn-ghost btn-sm icon-only cp-tile" aria-label="Alerts, new"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="cp-dot"></span></button>
+          <button class="btn btn-secondary btn-sm" id="look"><svg aria-hidden="true"><use href="#i-look"/></svg><span></span></button>
+        </div>
+      </header>
+      <div class="cp-bar"><nav class="cp-crumbs" aria-label="Breadcrumb"><ol><li><a href="#frame">Depot</a></li><li><a href="#buttons">Parcels</a></li><li aria-current="page">PX-204</li></ol></nav></div>
+    </div>
+    <main id="main" class="p-main" tabindex="-1">
+      <h1>Every component, every state</h1>
+
+      <section class="cp-panel" id="buttons" aria-labelledby="h-buttons">
+        <header><h2 id="h-buttons">Buttons</h2><span class="cp-note">Raised = press it</span></header>
+        <div class="p-pad" id="button-states"></div>
+        <div class="cp-row"><div class="p-line">
+          <div class="cp-group" role="group" aria-label="Page"><button class="btn btn-secondary">Previous</button><button class="btn btn-secondary">Next</button></div>
+          <div class="cp-group" role="group" aria-label="Assign"><button class="btn btn-primary">Assign</button><button class="btn btn-primary icon-only" aria-label="More ways to assign"><svg aria-hidden="true"><use href="#i-down"/></svg></button></div>
+          <button class="btn btn-secondary cp-md">32px</button>
+          <button class="btn btn-secondary btn-sm">28px</button>
+          <button class="btn btn-secondary icon-only" aria-label="Search"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+        </div></div>
+      </section>
+
+      <section class="cp-panel" id="fields" aria-labelledby="h-fields">
+        <header><h2 id="h-fields">Fields</h2><span class="cp-note">Sunken = type in it</span></header>
+        <div class="p-pad">
+          <div class="p-states wide">
+            <div><label for="f1">Default</label><input class="field" id="f1" placeholder="Parcel name"></div>
+            <div><label for="f2">Focus</label><input class="field is-focus" id="f2" value="Blue lamp"></div>
+            <div><label for="f3">Error</label><input class="field" id="f3" value="12,,4" aria-invalid="true" aria-describedby="f3m"><p class="help" id="f3m">Enter a weight like 12.4.</p></div>
+            <div><label for="f4">Disabled</label><input class="field" id="f4" value="Set by the depot" disabled></div>
+            <div><label for="f5">Saved</label><span class="cp-search" style="width:100%"><input class="field" id="f5" value="Gate 4"><svg class="cp-saved" role="img" aria-label="Saved"><use href="#i-check"/></svg></span></div>
+            <div><label for="f6">Select</label><select class="field" id="f6"><option>Next day</option><option>Two days</option></select></div>
+            <div><label for="f7">Search</label><span class="cp-search" style="width:100%"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="field" id="f7" type="search" placeholder="Search parcels" value="lamp"><button class="cp-clear" type="button" aria-label="Clear search"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span></div>
+            <div><label for="f8">Loading</label><select class="field" id="f8" disabled aria-busy="true"><option>Loading depots…</option></select></div>
+          </div>
+          <div><label for="f9">Text area</label><textarea class="field" id="f9" rows="3">Leave it with the neighbour at number 9.</textarea></div>
+          <div class="cp-tokens" role="group" aria-label="Active filters">
+            <span class="cp-token"><span>status is</span><b>late</b><button aria-label="Remove filter: status is late"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span>
+            <span class="cp-token"><span>depot is</span><b>north</b><button aria-label="Remove filter: depot is north"><svg aria-hidden="true"><use href="#i-x"/></svg></button></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="cp-panel" id="choices" aria-labelledby="h-choices">
+        <header><h2 id="h-choices">Checkbox, radio, switch</h2></header>
+        <div class="p-pad"><div class="p-states">
+          <div><small>Default</small><label class="choice"><input type="checkbox"> Fragile</label></div>
+          <div><small>Checked</small><label class="choice"><input type="checkbox" checked> Fragile</label></div>
+          <div><small>Mixed</small><label class="choice"><input type="checkbox" id="mixed"> Fragile</label></div>
+          <div><small>Focus</small><label class="choice"><input type="checkbox" class="is-focus"> Fragile</label></div>
+          <div><small>Disabled</small><label class="choice"><input type="checkbox" checked disabled> Fragile</label></div>
+          <div><small>Radio</small><label class="choice"><input type="radio" name="r"> Van</label></div>
+          <div><small>Chosen</small><label class="choice"><input type="radio" name="r" checked> Bike</label></div>
+          <div><small>Disabled</small><label class="choice"><input type="radio" name="r" disabled> Boat</label></div>
+          <div><small>Off</small><label class="switch"><input type="checkbox" role="switch"> <span class="switch-track" aria-hidden="true"></span> Alerts</label></div>
+          <div><small>On</small><label class="switch"><input type="checkbox" role="switch" checked> <span class="switch-track" aria-hidden="true"></span> Alerts</label></div>
+          <div><small>Focus</small><label class="switch"><input type="checkbox" role="switch" checked class="is-focus"> <span class="switch-track" aria-hidden="true"></span> Alerts</label></div>
+          <div><small>Disabled</small><label class="switch"><input type="checkbox" role="switch" disabled> <span class="switch-track" aria-hidden="true"></span> Alerts</label></div>
+        </div></div>
+      </section>
+
+      <section class="cp-panel" id="tabs" aria-labelledby="h-tabs">
+        <header><h2 id="h-tabs">Tabs, tags, pills</h2></header>
+        <div class="p-pad">
+          <div class="tabs" role="tablist" aria-label="Parcels">
+            <button class="tab" id="tab-open" role="tab" aria-selected="true" aria-controls="tab-panel">Open<span class="cp-count">12</span></button>
+            <button class="tab is-wash" id="tab-hovered" role="tab" aria-selected="false" aria-controls="tab-panel" tabindex="-1">Hovered</button>
+            <button class="tab" id="tab-late" role="tab" aria-selected="false" aria-controls="tab-panel" tabindex="-1">Late<span class="cp-count">3</span></button>
+          </div>
+          <p id="tab-panel" role="tabpanel" aria-labelledby="tab-open" class="muted">Open: 12 parcels are on their way.</p>
+          <div class="p-line">
+            <div class="seg" role="group" aria-label="Period"><button class="seg-item" aria-pressed="false">Day</button><button class="seg-item" aria-pressed="true">Week</button><button class="seg-item" aria-pressed="false">Month</button></div>
+            <span class="cp-tag">neutral</span><span class="cp-tag accent">in depot</span><span class="cp-tag danger">Undeliverable</span>
+            <span class="badge paid">Delivered</span><span class="badge due">Late</span><span class="badge overdue">Lost</span>
+            <button class="cp-pill" aria-label="Assigned to Noor. Change"><span class="cp-avatar" aria-hidden="true">N</span>Noor<svg aria-hidden="true"><use href="#i-down"/></svg></button>
+            <button class="cp-pill" aria-label="Assign someone"><span class="cp-avatar empty" aria-hidden="true"></span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+            <span class="cp-chip"><span>route</span><span>north/4b</span></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="p-two" id="panels">
+        <section class="cp-panel" aria-labelledby="h-set">
+          <header><h2 id="h-set">Settings</h2></header>
+          <div class="cp-row"><label for="s1"><span class="cp-name">Depot name</span><span class="cp-note">Shown on every label.</span></label><input class="field" id="s1" value="North"></div>
+          <div class="cp-row"><span id="s2l"><span class="cp-name">Weekend delivery</span><span class="cp-note">Saturday and Sunday, until noon.</span></span><label class="switch"><input type="checkbox" role="switch" checked aria-labelledby="s2l"><span class="switch-track" aria-hidden="true"></span></label></div>
+          <div class="cp-row"><span><span class="cp-name">Close the depot</span><span class="cp-note">Parcels move to the nearest one.</span></span><button class="btn btn-danger" id="open-modal">Close depot</button></div>
+        </section>
+        <section class="cp-panel" aria-labelledby="h-menu">
+          <header><h2 id="h-menu">Menu and tooltip</h2></header>
+          <div class="p-pad">
+            <div class="cp-anchor">
+              <button class="btn btn-secondary" id="menu-button" aria-haspopup="menu" aria-expanded="false" aria-controls="sort-menu">Sort: <span>Newest</span><svg aria-hidden="true"><use href="#i-down"/></svg></button>
+              <ul class="menu" id="sort-menu" role="menu" aria-label="Sort by" hidden>
+                <li role="none"><button class="cp-option" role="menuitemradio" aria-checked="true" tabindex="-1"><svg aria-hidden="true"><use href="#i-check"/></svg><span><span>Newest</span><span class="cp-note">Last scanned first</span></span></button></li>
+                <li role="none"><button class="cp-option" role="menuitemradio" aria-checked="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-check"/></svg><span><span>Heaviest</span><span class="cp-note">For loading the van</span></span></button></li>
+                <li role="none"><button class="cp-option" role="menuitemradio" aria-checked="false" tabindex="-1"><svg aria-hidden="true"><use href="#i-check"/></svg><span><span>Late</span></span></button></li>
+              </ul>
+            </div>
+            <div class="menu p-still" aria-hidden="true">
+              <div class="p-line" style="padding:8px 10px;gap:8px;flex-wrap:nowrap"><svg style="width:16px;height:16px;color:hsl(var(--cp-link))"><use href="#i-check"/></svg><span>Selected<span class="cp-note">With a description</span></span></div>
+              <div class="is-wash" style="padding:8px 10px 8px 34px;border-radius:6px">Hovered</div>
+            </div>
+            <div><div class="cp-tip" role="note"><div><span>Scanned</span><b>4,120</b></div><div><span>Late</span><span class="cp-tag">38</span></div></div></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="cp-panel" id="data" aria-labelledby="h-feed">
+        <header><h2 id="h-feed">Feed</h2><a class="cp-link" style="padding:4px 0;font-size:12px" href="#data">See all parcels</a></header>
+        <div class="cp-feed" tabindex="0" role="region" aria-label="Parcels, scrolls sideways"><table>
+          <colgroup><col style="width:40px"><col><col style="width:110px"><col style="width:84px"><col style="width:104px"></colgroup>
+          <thead><tr><th scope="col" class="check"><label class="hit"><input type="checkbox" aria-label="Select all"></label></th><th scope="col">Parcel</th><th scope="col">Last scan</th><th scope="col" class="num">Weight</th><th scope="col">Driver</th></tr></thead>
+          <tbody id="feed"></tbody>
+        </table></div>
+      </section>
+
+      <div class="p-two">
+        <section class="cp-panel" aria-labelledby="h-chart"><header><h2 id="h-chart">Scans per hour</h2><span class="cp-note">Busiest: 11:00</span></header><div class="p-pad"><div><ul class="cp-bars" id="bars" data-max="max 420" aria-hidden="true"></ul><div class="cp-axis" aria-hidden="true"><span>06:00</span><span>12:00</span><span>18:00</span></div></div></div></section>
+        <section class="cp-panel" aria-labelledby="h-dist"><header><h2 id="h-dist">Share by vehicle</h2></header><div class="p-pad"><dl class="cp-dist"><dt>Van</dt><dd><meter min="0" max="100" value="64" aria-label="Van"></meter></dd><dd>64%</dd><dt>Bike</dt><dd><meter min="0" max="100" value="29" aria-label="Bike"></meter></dd><dd>29%</dd><dt>On foot</dt><dd><meter min="0" max="100" value="7" aria-label="On foot"></meter></dd><dd>7%</dd></dl></div></section>
+      </div>
+
+      <div class="p-two" id="code">
+        <section class="cp-panel" aria-labelledby="h-code"><header><h2 id="h-code">Code and stack trace</h2></header><div class="p-pad">
+          <div class="cp-code">
+            <header><b>TypeError</b><span class="muted">weight is not a number</span></header>
+            <details open><summary><span class="cp-mono">scan.js</span><span class="muted">in readLabel at line 42</span><span class="cp-tag accent">in-app</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><pre tabindex="0" aria-label="scan.js, lines 41 to 43"><span><i>41</i>const label = read(tray)</span><span class="hit-line"><i>42</i>total += label.weight.toFixed(1)</span><span><i>43</i>return total</span></pre></details>
+            <details><summary><span class="cp-mono">queue.js</span><span class="muted">in next at line 9</span><svg aria-hidden="true"><use href="#i-down"/></svg></summary><pre><span><i>9</i>handler(event)</span></pre></details>
+          </div>
+          <dl class="cp-kv"><div><dt>depot</dt><dd>north</dd></div><div><dt>label</dt><dd><a class="cp-link" href="#code">PX-204</a></dd></div><div><dt>scanner</dt><dd>handheld 7, firmware 3.1.0</dd></div></dl>
+        </div></section>
+        <section class="cp-panel" aria-labelledby="h-time"><header><h2 id="h-time">Timeline</h2></header><div class="p-pad"><ol class="cp-timeline">
+          <li><span class="cp-node success"><svg role="img" aria-label="Done"><use href="#i-check"/></svg></span><div>Delivered<span class="cp-note">Signed by the neighbour</span></div><time>14:20</time></li>
+          <li><span class="cp-node danger"><svg role="img" aria-label="Problem"><use href="#i-x"/></svg></span><div>Nobody home<span class="cp-note">Second try the same day</span></div><time>11:05</time></li>
+          <li><span class="cp-node"><svg aria-hidden="true"><use href="#i-box"/></svg></span><div>Left the depot</div><time>08:30</time></li>
+        </ol></div></section>
+      </div>
+
+      <section class="cp-panel" id="messages" aria-labelledby="h-msg">
+        <header><h2 id="h-msg">Messages</h2><button class="btn btn-secondary btn-sm" id="show-toast">Show a toast</button></header>
+        <div class="p-pad p-two">
+          <div class="cp-alert"><svg aria-hidden="true"><use href="#i-info"/></svg><div>New routes start on Monday.</div></div>
+          <div class="cp-alert success"><svg aria-hidden="true"><use href="#i-check"/></svg><div>All vans are back.</div></div>
+          <div class="cp-alert warning"><svg aria-hidden="true"><use href="#i-warn"/></svg><div>Two scanners need charging.</div></div>
+          <div class="cp-alert danger"><svg aria-hidden="true"><use href="#i-warn"/></svg><div>The label printer is offline.<span class="cp-note">Check its cable, then try again.</span></div><button class="btn btn-secondary btn-sm">Try again</button></div>
+        </div>
+      </section>
+      <div class="p-two">
+        <section class="cp-panel" aria-labelledby="h-empty"><header><h2 id="h-empty">Empty</h2></header><div class="cp-empty"><svg aria-hidden="true"><use href="#i-box"/></svg><b>No late parcels</b><p class="muted">Parcels that miss their day show up here.</p><button class="btn btn-secondary btn-sm">See all parcels</button></div></section>
+        <section class="cp-panel" aria-labelledby="h-load"><header><h2 id="h-load">Loading</h2></header><div class="p-pad" aria-busy="true"><span class="sr-only">Loading</span><div class="skeleton w80"></div><div class="skeleton w60"></div><div class="skeleton w70"></div></div>
+          <div class="cp-row"><nav class="pager" aria-label="Pages" style="margin:0"><span class="p-hide">1–25 of 80</span><div class="pager-buttons"><button class="btn btn-secondary btn-sm" disabled>Back</button><button class="btn btn-secondary btn-sm" aria-current="page">1</button><button class="btn btn-secondary btn-sm">2</button><button class="btn btn-secondary btn-sm">3</button></div></nav></div></section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="cp-drawer" id="nav-drawer" aria-label="Navigation"></dialog>
+<dialog class="dialog" id="modal" aria-labelledby="modal-title"><form method="dialog">
+  <h2 id="modal-title">Close the North depot?</h2>
+  <p class="muted">Its 12 open parcels move to the East depot today.</p>
+  <div class="dialog-actions"><button class="btn btn-secondary">Keep it open</button><button class="btn btn-danger" value="ok">Close depot</button></div>
+</form></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)]
+const root = document.documentElement
+
+// Sample content
+const kinds = [['Secondary', 'btn-secondary'], ['Primary', 'btn-primary'], ['Danger', 'btn-danger'], ['Ghost', 'btn-ghost']]
+const states = [['Default', ''], ['Hover', 'is-hover'], ['Pressed', 'is-down'], ['Focus', 'is-focus'], ['Disabled', '', 'disabled'], ['Loading', '', 'aria-busy="true"']]
+$('#button-states').innerHTML = kinds.map(([name, kind]) => `<div class="p-states">${states.map(([s, c, a = '']) => `<div><small>${s}</small><button class="btn ${kind} ${c}" ${a}>${name}</button></div>`).join('')}</div>`).join('')
+const parcels = [['Blue lamp, two bulbs', '', 'Label scanned twice', 'PX-204', 'north/4b', '3 min ago', '1.2', 'Noor', true], ['Garden chair', 'danger', 'Box arrived open; the driver took a photo and left it at the desk', 'PX-198', 'east/2', '1 h ago', '7.5', 'Sam', true, 'selected'], ['Sheet music', 'quiet', 'Waiting for the evening van', 'PX-187', 'north/1', 'Yesterday', '0.3', '', false, 'hover']]
+$('#feed').innerHTML = parcels.map(([title, level, message, id, route, when, kg, who, unread, state]) => `<tr aria-selected="${state === 'selected'}" class="${state === 'hover' ? 'is-wash' : ''}"><td><label class="hit"><input type="checkbox" aria-label="Select ${id}" ${state === 'selected' ? 'checked' : ''}></label></td><td><div class="cp-clip">${unread ? '<span class="cp-dot"></span><span class="sr-only">New.</span>' : ''}<a class="cp-title" href="#data">${title}</a></div><div class="cp-clip"><span class="cp-level ${level}"></span><span class="muted"><span class="sr-only">${{ danger: 'Problem', quiet: 'Note' }[level] ?? 'Warning'}: </span>${message}</span></div><ul class="cp-meta"><li>${id}</li><li>${route}</li><li>handheld</li></ul></td><td><span class="cp-date" title="29 December 2026">${when}</span></td><td class="num">${kg} kg</td><td><button class="cp-pill" aria-label="${who ? `Driver of ${id}: ${who}. Change` : `Choose a driver for ${id}`}"><span class="cp-avatar ${who ? '' : 'empty'}" aria-hidden="true">${who[0] ?? ''}</span>${who}<svg aria-hidden="true"><use href="#i-down"/></svg></button></td></tr>`).join('')
+$('#bars').innerHTML = [12, 30, 44, 61, 78, 96, 100, 82, 70, 74, 66, 58, 41, 35, 22, 9].map((h, i) => `<li class="${i === 6 ? 'mark' : ''}" style="height:${h}%"></li>`).join('')
+$('#mixed').indeterminate = true
+
+// Behaviour
+const name = () => { $('#look span').textContent = root.classList.contains('dark') ? 'Light' : 'Dark' }
+$('#look').onclick = () => { const dark = root.classList.toggle('dark'); try { localStorage.setItem('preview.look', dark ? 'dark' : 'light') } catch {} name() }
+name()
+$$('.cp-clear').forEach((b) => (b.onclick = () => { const i = $('input', b.parentElement); i.value = ''; i.focus() }))
+$$('.cp-token button').forEach((b) => (b.onclick = () => { const next = b.parentElement.nextElementSibling ?? b.parentElement.previousElementSibling; b.parentElement.remove(); (next ? $('button', next) : $('#f7')).focus() }))
+$$('.seg').forEach((s) => (s.onclick = (e) => e.target.matches('.seg-item') && $$('.seg-item', s).forEach((b) => b.setAttribute('aria-pressed', b === e.target))))
+$('#feed').onchange = (e) => e.target.closest('tr').setAttribute('aria-selected', e.target.checked)
+const step = (list, e) => { const i = list.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key]; if (to === undefined) return null; e.preventDefault(); const el = list.at(to % list.length); el.focus(); return el }
+const tabs = $$('[role=tab]')
+const choose = (t) => { tabs.forEach((x) => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1 }); $('#tab-panel').setAttribute('aria-labelledby', t.id); $('#tab-panel').textContent = `${t.firstChild.textContent}: this panel belongs to the chosen tab.` }
+tabs.forEach((t) => { t.onclick = () => choose(t); t.onkeydown = (e) => { const to = step(tabs, e); if (to) choose(to) } })
+const button = $('#menu-button'), menu = $('#sort-menu'), options = $$('.cp-option', menu)
+const openMenu = (open, back) => { menu.hidden = !open; button.setAttribute('aria-expanded', open); if (open) (options.find((o) => o.ariaChecked === 'true') ?? options[0]).focus(); else if (back) button.focus() }
+button.onclick = () => openMenu(menu.hidden)
+menu.onkeydown = (e) => { if (e.key === 'Escape') openMenu(false, true); else if (e.key === 'Tab') openMenu(false); else step(options, e) }
+options.forEach((o) => (o.onclick = () => { options.forEach((x) => x.setAttribute('aria-checked', x === o)); $('span', button).textContent = $('span span', o).textContent; openMenu(false, true) }))
+document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !e.target.closest('.cp-anchor')) openMenu(false) })
+$('#open-modal').onclick = () => $('#modal').showModal()
+const drawer = $('#nav-drawer')
+$('#open-nav').onclick = () => { drawer.replaceChildren(...['#rail', '#side'].map((s) => { const n = $(s).cloneNode(true); n.removeAttribute('id'); return n })); $('header', drawer).insertAdjacentHTML('beforeend', '<button class="btn btn-ghost btn-sm icon-only" aria-label="Close navigation"><svg aria-hidden="true"><use href="#i-x"/></svg></button>'); drawer.showModal() }
+drawer.onclick = (e) => { if (e.target === drawer || e.target.closest('a, button')) drawer.close() }
+$('#show-toast').onclick = () => { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = '<svg class="t-icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Route saved</strong><span class="muted">Drivers see it at once.</span></div>'; $('#toasts').append(t); setTimeout(() => t.remove(), 6000) }
+</script>
+</body>
+</html>

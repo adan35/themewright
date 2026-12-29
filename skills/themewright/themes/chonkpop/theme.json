@@ -2,9 +2,9 @@
   "contract": 1,
   "id": "chonkpop",
   "name": "Chonkpop",
-  "version": "1.4.0",
+  "version": "2.0.0",
   "aliases": ["chonk-pop", "chonk", "pop-brutalism", "playful-brutalism", "sentry-style", "bouncy-brutalism"],
-  "intent": "Loud, playful and springy: neo-brutalist frames and hard shadows, but with pill buttons that sink into their shadow like keys, hot-pink actions, blurple highlights, chunky poster headings and an overshooting spring. Studied from sentry.io and the source of Sentry's component library (Dec 2026); it reproduces the feel, never the brand.",
+  "intent": "Loud, playful and springy: neo-brutalist frames and hard shadows, but with pill buttons that sink into their shadow like keys, hot-pink actions, blurple highlights, chunky poster headings and an overshooting spring. Studied from sentry.io and the source of Sentry's component library (Dec 2026); it reproduces the feel, never the brand. Dark is a look of its own, Graphite: a dense tool in warm greys whose buttons are keys on a 2px lip.",
   "characteristics": [
     "Grey paper canvas (#EFEFEF) with true-black 3-4px frames and solid black offset shadows",
     "Hot pink for the one primary action, blurple for selection, links and focus, yellow as the second action",
@@ -14,23 +14,24 @@
     "Spring with overshoot (cubic-bezier(.34,1.7,.5,1)) on the button face, the switch knob and how dialogs and menus open"
   ],
   "tokens": {
-    "palette": "Paper 0 0% 94% canvas, ink 0 0% 10% text, black 0 0% 0% frames and shadows, pink 321 100% 65% primary, blurple 252 100% 65% selection/links/focus, yellow 45 99% 49% second action, lime 80 82% 51% success fill; semantic red 352 78% 44%, green 95 75% 24%, amber 30 95% 34%. Dark: deep purple 259 35% 11% canvas, violet 262 30% 16% surface, lilac-white 260 25% 90% frames, blurple shadows.",
+    "palette": "Paper 0 0% 94% canvas, ink 0 0% 10% text, black 0 0% 0% frames and shadows, pink 321 100% 65% primary, blurple 252 100% 65% selection/links/focus, yellow 45 99% 49% second action, lime 80 82% 51% success fill; semantic red 352 78% 44%, green 95 75% 24%, amber 30 95% 34%. Dark (Graphite): warm greys #232125 page, #2D2B30 panel, #38363B overlay, #131215 for every edge and lip, violet #7553FF for the action, #ABA8F8 for links and what is selected, #9A94F1 focus ring.",
     "semantic": "bg, surface, surface-2, text, muted, border (black frames), rule (quiet), accent (pink), accent-text (ink), select-bg (blurple), select-text (white), ring (blurple), danger, success, warning; all opaque",
-    "surfaces": "Canvas < card (3px black frame + 6px offset shadow) < floating (3px frame + 8px shadow). Tables sit inside one framed card with 1px rules and no inner shadows."
+    "surfaces": "Canvas < card (3px black frame + 6px offset shadow) < floating (3px frame + 8px shadow). Tables sit inside one framed card with 1px rules and no inner shadows. Dark: page < panel < overlay, each lighter than the last; 1px dark edges; only what can be pressed or floats has a lip."
   },
   "typography": {
     "display": "Chunky poster face (Bowlby One class, 400) UPPERCASE with line-height 0.9 for page titles, KPI numbers and dialog titles only",
     "body": "Rubik class rounded geometric sans, 14px compact / 16px comfortable, 1.5 line-height; buttons and labels 700 UPPERCASE with 0.05em tracking",
+    "dark": "No poster face and no big titles: Rubik 500 at 20px for the page, 16px for a dialog, 12px UPPERCASE for card heads, 14px/1.4 body; Roboto Mono 12px for IDs and code",
     "numerals": "Tabular figures in tables, totals and charts; money right-aligned; mono (IBM Plex Mono class) for IDs and code"
   },
   "geometry": {
-    "radius": "999px buttons, chips and segment groups; 12px fields; 16px cards; 24px dialogs",
-    "border": "3px black on buttons, fields, cards, dialogs, menus; 1px rule inside tables and lists",
-    "controlHeights": "36px compact desktop, 40px default, 44px touch",
-    "elevation": "Solid offset shadows 3px (small controls), 4px (buttons), 6px (cards), 8px (dialogs, menus); x = y, no blur, always bottom-right"
+    "radius": "999px buttons, chips and segment groups; 12px fields; 16px cards; 24px dialogs. Dark: 8px 36px controls; 6px cards, menus, tabs, smaller buttons; 5px switch; 4px checkbox and badge",
+    "border": "3px black on buttons, fields, cards, dialogs, menus; 1px rule inside tables and lists. Dark: 1px, darker than the surface; controls you fill in add a hairline inside it (260 3.7% 52.7%) for 3:1",
+    "controlHeights": "36px compact desktop, 40px default, 44px touch. Dark: 36 / 32 / 28px on desktop",
+    "elevation": "Solid offset shadows 3px (small controls), 4px (buttons), 6px (cards), 8px (dialogs, menus); x = y, no blur, always bottom-right. Dark: straight down, 2px, on buttons, menus, tooltips, toasts and dialogs only"
   },
   "components": {
-    "buttons": "Pill. Primary = pink fill, ink label, 3px black frame, 4px shadow; secondary = yellow fill; tertiary = surface fill; ghost = no frame, no shadow, grey wash on hover. Hover sinks the face 2px, press 4px, by top/left with the shadow shortening by the same amount; open, on and disabled buttons stay down.",
+    "buttons": "Pill. Primary = pink fill, ink label, 3px black frame, 4px shadow; secondary = yellow fill; tertiary = surface fill; ghost = no frame, no shadow, grey wash on hover. Hover sinks the face 2px, press 4px, by top/left with the shadow shortening by the same amount; open, on and disabled buttons stay down. Dark: 8px corners, a 2px lip below; hover raises the face 1px in the same colour, press takes it down onto the page; a disabled key keeps its lip.",
     "inputs": "Surface fill, 3px black frame, 12px radius, a 3px inset shadow along the top edge (sunken); focus adds a 3px blurple outline outside the frame; errors swap frame to danger plus icon and message.",
     "tables": "One framed card around the scroller, 1px rules, UPPERCASE 11px 700 headings on surface-2 with a 3px black bottom rule; selected row = blurple tint with a check; hover = light grey wash.",
     "charts": "Flat fills with 2px black outlines: blurple first series, pink second, then yellow, lime, orange; black axis; tooltip = small framed card with 4px shadow.",
@@ -47,16 +48,16 @@
     "combined": "Every combination of selected, hover and pressed keeps 4.5:1: a toggle that is on stays blurple under its white label and darkens while held; the ghost press wash skips it"
   },
   "appearance": {
-    "strategy": "Style is independent of light/dark: [data-tw-theme=chonkpop] sets the style, the app's dark class picks Paper or Deep Purple.",
+    "strategy": "Style is independent of light/dark: [data-tw-theme=chonkpop] sets the style, the app's dark class picks Paper or Graphite. This theme is the exception to one rule: its two appearances share the gestures (keys, wells, solid depth) but not the shapes, sizes or display type.",
     "light": "Grey paper canvas, black frames and black offset shadows, pink and blurple accents",
-    "dark": "Deep purple canvas, lilac-white frames, blurple offset shadows so depth still reads; pink primary keeps ink label; focus ring turns yellow"
+    "dark": "Graphite: warm grey panels, near-black 1px edges, 2px lips, square switches; violet only for the action, the selection, focus and links; no pink, no yellow buttons, no poster type"
   },
   "motion": {
-    "default": "The spring cubic-bezier(.34,1.7,.5,1) at 300ms drives the button face (top/left and box-shadow together), the switch knob, and how menus and dialogs open (scale .96 to 1); colours change in 150ms ease. Overlays pop from 96% on the 300ms spring",
+    "default": "The spring cubic-bezier(.34,1.7,.5,1) at 300ms drives the button face (top/left and box-shadow together), the switch knob, and how menus and dialogs open (scale .96 to 1); colours change in 150ms ease. Overlays pop from 96% on the 300ms spring. Dark: keys 120ms cubic-bezier(.8,-.4,.5,1), switch 350ms, overlays rise 4px in 160ms",
     "reduced": "No springs: buttons still go down, instantly; the knob and overlays appear in place"
   },
   "accessibility": {
-    "contrast": "Ink on paper 15:1; ink on pink 7:1; ink on yellow 10:1; white on blurple 4.9:1; pink and blurple are never used as text colour on paper",
+    "contrast": "Ink on paper 15:1; ink on pink 7:1; ink on yellow 10:1; white on blurple 4.9:1; pink and blurple are never used as text colour on paper. Dark: secondary text 6.6:1 on a panel, links 6.5:1, white on violet 4.7:1, focus ring 5.3:1, field hairline 3.7:1",
     "fallbacks": "Pure CSS, no blur or gradients; display face falls back to Rubik 900 / Impact with the same uppercase setting",
     "forcedColors": "Frames map to CanvasText, shadows dropped, focus uses Highlight outline"
   },
@@ -74,23 +75,25 @@
     "Using Sentry's name, logo, mascots, illustrations or copy",
     "A press that only removes the shadow: the face has to go down into it",
     "Pink on stat cards, switches or the current page: pink is the action, blurple is the selection",
-    "Naming the fonts without loading them: titles fall back to Impact or Arial"
+    "Naming the fonts without loading them: titles fall back to Impact or Arial",
+    "Dark: light or coloured frames, coloured shadows, purple surfaces, pill switches, a button that changes colour on hover, violet as decoration",
+    "Dark: #7553FF as text or focus ring (2.96:1 on a panel), or #939097 for words that matter (4.45:1)"
   ],
   "acceptance": [
     "Exactly one pink primary action is identifiable within one second on every screen",
-    "All shadows point bottom-right, solid, using only the defined offsets",
-    "Hover sinks a button 2px and press 4px while its shadow stays where it is, and transform stays none",
+    "All shadows are solid and use only the defined offsets: bottom-right in light, straight down in dark",
+    "In light, hover sinks a button 2px and press 4px; in dark, hover raises it 1px and press takes it down 2px. The shadow or lip stays where it is, and transform stays none",
     "Tables read calmly: one frame, 1px rules, blurple selected row with a check",
     "Focus visible on every control in light and dark",
-    "Dark appearance keeps frames and blurple shadows readable on deep purple",
-    "Bowlby One and Rubik are loaded, not only named"
+    "In dark, every edge is darker than the surface it frames, and fields, checkboxes and switches still have a 3:1 outline",
+    "Bowlby One and Rubik (light), Rubik and Roboto Mono (dark) are loaded, not only named"
   ],
   "evals": [
     "Dashboard at 1440px: one pink action, blurple selection, calm table, chunky page title",
     "Form at 360px: full-width fields, 44px targets, error under the field",
-    "Dialog in dark: frame and blurple shadow visible against deep purple",
-    "Toggle that is on, hovered and held down, in light and dark: blurple stays under a white label at 4.5:1 or better"
+    "Dialog in dark: overlay grey, 1px dark edge and lip, one violet or red action, ring round the face and its lip",
+    "Toggle that is on, hovered and held down, in light and dark: the label keeps 4.5:1 or better"
   ],
-  "references": ["marketing/README.md", "marketing/tokens.css", "marketing/lively.js", "marketing/starter.html", "marketing/motion.md", "marketing/components.md", "marketing/typography-icons.md"],
+  "references": ["app/components.md", "app/components.css", "app/preview.html", "marketing/README.md", "marketing/tokens.css", "marketing/lively.js", "marketing/starter.html", "marketing/motion.md", "marketing/components.md", "marketing/typography-icons.md"],
   "spec": "spec.md"
 }

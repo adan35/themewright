@@ -225,12 +225,36 @@ await test('Neubrutalism and Chonkpop: hover and press, in normal and reduced mo
   }
 })
 
+await test('Chonkpop dark: a key rises 1px under the pointer, goes down 2px when pressed, and its lip stays put', async () => {
+  const read = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return { x: r.x, y: r.y, lip: r.bottom + parseFloat(s.boxShadow.match(/(-?[\d.]+)px/g)[1]), transform: s.transform, hover: el.matches(':hover') } }
+  for (const density of ['comfortable', 'compact']) {
+    const { ctx, p } = await page({}, { content: `localStorage.setItem('themewright.theme', 'chonkpop'); localStorage.setItem('fixture.appearance', 'dark'); localStorage.setItem('fixture.density', '${density}')` })
+    await p.goto(url, { waitUntil: 'networkidle' })
+    const b = await p.$('#open-drawer'), box = await b.boundingBox()
+    const rest = await b.evaluate(read)
+    // The bottom pixel of the face: it rises away from the pointer there, and hover must hold.
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height - 0.5)
+    await p.waitForTimeout(250)
+    const hovered = await b.evaluate(read)
+    await p.mouse.down()
+    await p.waitForTimeout(250)
+    const pressed = await b.evaluate(read)
+    await p.mouse.up()
+    for (const [state, s, sink] of [['hovered', hovered, -1], ['pressed', pressed, 2]]) {
+      assert.deepEqual([s.x - rest.x, s.y - rest.y, s.lip - rest.lip, s.transform, s.hover], [0, sink, 0, 'none', true], `${density}, ${state}`)
+    }
+    await ctx.close()
+  }
+})
+
 await test('Chonkpop: its fonts are loaded, not only named', async () => {
-  const { ctx, p } = await page({}, () => localStorage.setItem('themewright.theme', 'chonkpop'))
-  await p.goto(url, { waitUntil: 'networkidle' })
-  const loaded = await p.evaluate(() => document.fonts.ready.then(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')).sort()))
-  assert.deepEqual(loaded, ['Bowlby One', 'Rubik'])
-  await ctx.close()
+  for (const [appearance, fonts] of [['light', ['Bowlby One', 'Rubik']], ['dark', ['Roboto Mono', 'Rubik']]]) {
+    const { ctx, p } = await page({}, { content: `localStorage.setItem('themewright.theme', 'chonkpop'); localStorage.setItem('fixture.appearance', '${appearance}')` })
+    await p.goto(url, { waitUntil: 'networkidle' })
+    const loaded = await p.evaluate(() => document.fonts.ready.then(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')).sort()))
+    assert.deepEqual(loaded, fonts)
+    await ctx.close()
+  }
 })
 
 // The pressed toggle the review caught: Chonkpop laid its grey press wash under the white label of a toggle that was on (1.7:1).

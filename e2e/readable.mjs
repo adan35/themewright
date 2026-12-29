@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Every text of every demo, in all themes, light and dark, at rest and with its controls selected, hovered, pressed and
 // focused, must be readable against the pixels that are really behind it.
-// Usage: node e2e/readable.mjs [--themes halo,glass] [--only gallery,fixture,kiln,marketing,sheet]
+// Usage: node e2e/readable.mjs [--themes halo,glass] [--only gallery,fixture,kiln,marketing,app,sheet]
 import { createServer } from 'node:http'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, extname, dirname } from 'node:path'
@@ -112,6 +112,12 @@ for (const dark of [false, true]) for (const viewport of [PHONE, DESK]) {
   })
 }
 for (const viewport of [PHONE, DESK]) visit('marketing', 'chonkpop', false, viewport, '/skills/themewright/themes/chonkpop/marketing/starter.html', {}, async (p, see) => states(p, see, 'page'))
+for (const dark of [false, true]) for (const viewport of [PHONE, DESK]) visit('app', 'chonkpop', dark, viewport, '/skills/themewright/themes/chonkpop/app/preview.html', { 'preview.look': dark ? 'dark' : 'light' }, async (p, see) => {
+  await states(p, see, 'page')
+  await p.click('#menu-button'); await see('menu')
+  await p.keyboard.press('Escape')
+  await p.click('#open-modal'); await wait(p, 400); await see('dialog', { fullPage: false })
+})
 
 const bad = new Map()
 let looks = 0, texts = 0, broken = 0
