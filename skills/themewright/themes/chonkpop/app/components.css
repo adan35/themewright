@@ -110,6 +110,8 @@ textarea.field { height: auto; min-height: 72px; padding-block: 8px; line-height
 
 /* ---- Feed: two-line rows */
 .cp-feed { overflow-x: auto; }
+/* The panel clips what sticks out, so the ring goes inside. */
+:is(.cp-feed, .cp-code pre):focus-visible { outline-offset: -2px; }
 .cp-feed table { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: fixed; }
 .cp-feed th { position: relative; height: 40px; padding: 0 12px; color: hsl(var(--th-muted)); font: 500 12px/1 var(--th-font-body); text-align: left; }
 .cp-feed th:nth-child(n + 3)::before { content: ''; position: absolute; left: 0; top: 13px; width: 1px; height: 14px; background: var(--cp-faint); }
@@ -154,12 +156,13 @@ textarea.field { height: auto; min-height: 72px; padding-block: 8px; line-height
 .cp-crumbs a { display: inline-block; padding: 4px 0; color: hsl(var(--th-muted)); text-decoration: none; }
 .cp-crumbs a:hover { color: hsl(var(--th-text)); text-decoration: underline; }
 .cp-menu-toggle { display: none !important; }
+.cp-drawer { margin: 0; padding: 0; width: min(300px, calc(100vw - 48px)); max-width: none; height: 100vh; height: 100dvh; max-height: none; border: 0; background: hsl(var(--th-surface)); }
+.cp-drawer[open] { display: grid; grid-template-columns: 74px minmax(0, 1fr); }
+.cp-drawer > .btn { position: absolute; right: 8px; top: 8px; z-index: 1; }
 @media (max-width: 1023px) {
   .cp-app { grid-template-columns: minmax(0, 1fr); }
   .cp-app > :is(.cp-rail, .cp-side) { display: none; }
   .cp-menu-toggle { display: inline-flex !important; }
-  .cp-drawer { margin: 0; padding: 0; width: min(300px, calc(100vw - 48px)); max-width: none; height: 100vh; height: 100dvh; max-height: none; border: 0; background: hsl(var(--th-surface)); }
-  .cp-drawer[open] { display: grid; grid-template-columns: 74px minmax(0, 1fr); }
 }
 
 /* ---- Data: bars, shares, keys and values */
@@ -229,5 +232,6 @@ textarea.field { height: auto; min-height: 72px; padding-block: 8px; line-height
 @media (forced-colors: active) {
   .cp-dot, .cp-level, .cp-bars li { forced-color-adjust: none; background: CanvasText; }
   .cp-bars li.mark { background: Highlight; }
+  .cp-code pre > .hit-line { outline: 1px solid Highlight; outline-offset: -1px; }
   :is(.cp-side, .cp-rail) a[aria-current], .cp-feed tr[aria-selected='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
 }

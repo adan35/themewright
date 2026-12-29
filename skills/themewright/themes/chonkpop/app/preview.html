@@ -142,11 +142,11 @@
         <header><h2 id="h-tabs">Tabs, tags, pills</h2></header>
         <div class="p-pad">
           <div class="tabs" role="tablist" aria-label="Parcels">
-            <button class="tab" role="tab" aria-selected="true" aria-controls="tab-panel">Open<span class="cp-count">12</span></button>
-            <button class="tab is-wash" role="tab" aria-selected="false" aria-controls="tab-panel" tabindex="-1">Hovered</button>
-            <button class="tab" role="tab" aria-selected="false" aria-controls="tab-panel" tabindex="-1">Late<span class="cp-count">3</span></button>
+            <button class="tab" id="tab-open" role="tab" aria-selected="true" aria-controls="tab-panel">Open<span class="cp-count">12</span></button>
+            <button class="tab is-wash" id="tab-hovered" role="tab" aria-selected="false" aria-controls="tab-panel" tabindex="-1">Hovered</button>
+            <button class="tab" id="tab-late" role="tab" aria-selected="false" aria-controls="tab-panel" tabindex="-1">Late<span class="cp-count">3</span></button>
           </div>
-          <p id="tab-panel" role="tabpanel" class="muted">Open: 12 parcels are on their way.</p>
+          <p id="tab-panel" role="tabpanel" aria-labelledby="tab-open" class="muted">Open: 12 parcels are on their way.</p>
           <div class="p-line">
             <div class="seg" role="group" aria-label="Period"><button class="seg-item" aria-pressed="false">Day</button><button class="seg-item" aria-pressed="true">Week</button><button class="seg-item" aria-pressed="false">Month</button></div>
             <span class="cp-tag">neutral</span><span class="cp-tag accent">in depot</span><span class="cp-tag danger">Undeliverable</span>
@@ -250,7 +250,7 @@ const kinds = [['Secondary', 'btn-secondary'], ['Primary', 'btn-primary'], ['Dan
 const states = [['Default', ''], ['Hover', 'is-hover'], ['Pressed', 'is-down'], ['Focus', 'is-focus'], ['Disabled', '', 'disabled'], ['Loading', '', 'aria-busy="true"']]
 $('#button-states').innerHTML = kinds.map(([name, kind]) => `<div class="p-states">${states.map(([s, c, a = '']) => `<div><small>${s}</small><button class="btn ${kind} ${c}" ${a}>${name}</button></div>`).join('')}</div>`).join('')
 const parcels = [['Blue lamp, two bulbs', '', 'Label scanned twice', 'PX-204', 'north/4b', '3 min ago', '1.2', 'Noor', true], ['Garden chair', 'danger', 'Box arrived open; the driver took a photo and left it at the desk', 'PX-198', 'east/2', '1 h ago', '7.5', 'Sam', true, 'selected'], ['Sheet music', 'quiet', 'Waiting for the evening van', 'PX-187', 'north/1', 'Yesterday', '0.3', '', false, 'hover']]
-$('#feed').innerHTML = parcels.map(([title, level, message, id, route, when, kg, who, unread, state]) => `<tr aria-selected="${state === 'selected'}" class="${state === 'hover' ? 'is-wash' : ''}"><td><label class="hit"><input type="checkbox" aria-label="Select ${id}" ${state === 'selected' ? 'checked' : ''}></label></td><td><div class="cp-clip">${unread ? '<span class="cp-dot"></span><span class="sr-only">New.</span>' : ''}<a class="cp-title" href="#data">${title}</a></div><div class="cp-clip"><span class="cp-level ${level}"></span><span class="muted">${message}</span></div><ul class="cp-meta"><li>${id}</li><li>${route}</li><li>handheld</li></ul></td><td><span class="cp-date" title="29 December 2026">${when}</span></td><td class="num">${kg} kg</td><td><button class="cp-pill" aria-label="${who ? `Driver of ${id}: ${who}. Change` : `Choose a driver for ${id}`}"><span class="cp-avatar ${who ? '' : 'empty'}" aria-hidden="true">${who[0] ?? ''}</span>${who}<svg aria-hidden="true"><use href="#i-down"/></svg></button></td></tr>`).join('')
+$('#feed').innerHTML = parcels.map(([title, level, message, id, route, when, kg, who, unread, state]) => `<tr aria-selected="${state === 'selected'}" class="${state === 'hover' ? 'is-wash' : ''}"><td><label class="hit"><input type="checkbox" aria-label="Select ${id}" ${state === 'selected' ? 'checked' : ''}></label></td><td><div class="cp-clip">${unread ? '<span class="cp-dot"></span><span class="sr-only">New.</span>' : ''}<a class="cp-title" href="#data">${title}</a></div><div class="cp-clip"><span class="cp-level ${level}"></span><span class="muted"><span class="sr-only">${{ danger: 'Problem', quiet: 'Note' }[level] ?? 'Warning'}: </span>${message}</span></div><ul class="cp-meta"><li>${id}</li><li>${route}</li><li>handheld</li></ul></td><td><span class="cp-date" title="29 December 2026">${when}</span></td><td class="num">${kg} kg</td><td><button class="cp-pill" aria-label="${who ? `Driver of ${id}: ${who}. Change` : `Choose a driver for ${id}`}"><span class="cp-avatar ${who ? '' : 'empty'}" aria-hidden="true">${who[0] ?? ''}</span>${who}<svg aria-hidden="true"><use href="#i-down"/></svg></button></td></tr>`).join('')
 $('#bars').innerHTML = [12, 30, 44, 61, 78, 96, 100, 82, 70, 74, 66, 58, 41, 35, 22, 9].map((h, i) => `<li class="${i === 6 ? 'mark' : ''}" style="height:${h}%"></li>`).join('')
 $('#mixed').indeterminate = true
 
@@ -264,7 +264,7 @@ $$('.seg').forEach((s) => (s.onclick = (e) => e.target.matches('.seg-item') && $
 $('#feed').onchange = (e) => e.target.closest('tr').setAttribute('aria-selected', e.target.checked)
 const step = (list, e) => { const i = list.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: -1 }[e.key]; if (to === undefined) return null; e.preventDefault(); const el = list.at(to % list.length); el.focus(); return el }
 const tabs = $$('[role=tab]')
-const choose = (t) => { tabs.forEach((x) => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1 }); $('#tab-panel').textContent = `${t.firstChild.textContent}: this panel belongs to the chosen tab.` }
+const choose = (t) => { tabs.forEach((x) => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1 }); $('#tab-panel').setAttribute('aria-labelledby', t.id); $('#tab-panel').textContent = `${t.firstChild.textContent}: this panel belongs to the chosen tab.` }
 tabs.forEach((t) => { t.onclick = () => choose(t); t.onkeydown = (e) => { const to = step(tabs, e); if (to) choose(to) } })
 const button = $('#menu-button'), menu = $('#sort-menu'), options = $$('.cp-option', menu)
 const openMenu = (open, back) => { menu.hidden = !open; button.setAttribute('aria-expanded', open); if (open) (options.find((o) => o.ariaChecked === 'true') ?? options[0]).focus(); else if (back) button.focus() }
@@ -274,8 +274,8 @@ options.forEach((o) => (o.onclick = () => { options.forEach((x) => x.setAttribut
 document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !e.target.closest('.cp-anchor')) openMenu(false) })
 $('#open-modal').onclick = () => $('#modal').showModal()
 const drawer = $('#nav-drawer')
-$('#open-nav').onclick = () => { drawer.replaceChildren(...['#rail', '#side'].map((s) => { const n = $(s).cloneNode(true); n.removeAttribute('id'); return n })); drawer.showModal() }
-drawer.onclick = (e) => { if (e.target === drawer || e.target.closest('a')) drawer.close() }
+$('#open-nav').onclick = () => { drawer.replaceChildren(...['#rail', '#side'].map((s) => { const n = $(s).cloneNode(true); n.removeAttribute('id'); return n })); drawer.insertAdjacentHTML('beforeend', '<button class="btn btn-ghost btn-sm icon-only" aria-label="Close navigation"><svg aria-hidden="true"><use href="#i-x"/></svg></button>'); drawer.showModal() }
+drawer.onclick = (e) => { if (e.target === drawer || e.target.closest('a, button')) drawer.close() }
 $('#show-toast').onclick = () => { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = '<svg class="t-icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Route saved</strong><span class="muted">Drivers see it at once.</span></div>'; $('#toasts').append(t); setTimeout(() => t.remove(), 6000) }
 </script>
 </body>

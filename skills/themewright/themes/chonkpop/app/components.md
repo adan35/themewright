@@ -6,7 +6,7 @@ Load `theme.css`, then `components.css`. The plain controls (`.btn`, `.field`, `
 
 | Need | Class | Notes |
 |---|---|---|
-| Danger or 32px button | `.btn.btn-danger`, `.btn.cp-md` | One red button per dialog. Busy: `aria-busy="true"` draws the spinner; block the second click yourself |
+| Danger or 32px button | `.btn.btn-danger`, `.btn.cp-md` | `.cp-md` is for dark; light keeps 40px. One red button per dialog. Busy: `aria-busy="true"` draws the spinner; block the second click yourself |
 | Joined or split button | `.cp-group` | `role="group"` with a label. Each segment presses alone |
 | Search, saved tick | `.cp-search`, `.cp-clear`, `.cp-saved` | `.cp-clear` hides while the field is empty; it needs a placeholder |
 | Filter in a search | `.cp-token` | Key, value, remove button. After removing one, move focus to the next |
@@ -14,8 +14,8 @@ Load `theme.css`, then `components.css`. The plain controls (`.btn`, `.field`, `
 | Menu with a choice | `.menu .cp-option` | `menuitemradio` and `aria-checked` draw the tick |
 | Tooltip | `.cp-tip` | Rows of label and value |
 | Tag, count, chip, assignee | `.cp-tag`, `.cp-count`, `.cp-chip`, `.cp-pill` | |
-| Feed | `.cp-feed` | 84px rows, scrolls sideways on phones: give the wrapper `tabindex="0"` and a label |
-| App frame | `.cp-app`, `.cp-rail`, `.cp-side`, `.cp-bar` | Under 1024px the navigation moves into a `<dialog class="cp-drawer">` |
+| Feed | `.cp-feed` | Say the level in words beside `.cp-level`: the bar alone is only a colour. 84px rows, scrolls sideways on phones: give the wrapper `tabindex="0"` and a label |
+| App frame | `.cp-app`, `.cp-rail`, `.cp-side`, `.cp-bar` | Under 1024px the navigation moves into a `<dialog class="cp-drawer">` with a close button |
 | Bars, shares | `.cp-bars`, `.cp-dist` | Bars are grey; `.mark` is for the one that means something. Say it in words too |
 | Keys and values | `.cp-kv` | |
 | Code, stack trace | `.cp-code` | Frames are `<details>` |
