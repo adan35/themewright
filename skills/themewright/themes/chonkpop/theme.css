@@ -326,12 +326,12 @@
 :root[data-tw-theme='chonkpop'].dark .kpi:first-child { background: hsl(var(--th-surface)); color: inherit; box-shadow: none; }
 :root[data-tw-theme='chonkpop'].dark .kpi:first-child h2 { color: hsl(var(--th-muted)); }
 :root[data-tw-theme='chonkpop'].dark .kpi:first-child .delta { color: hsl(var(--th-success)); }
-:root[data-tw-theme='chonkpop'].dark table.data th { border-bottom-width: 1px; background: linear-gradient(var(--cp-faint), var(--cp-faint)) 0 50% / 1px 14px no-repeat hsl(var(--th-surface)); color: hsl(var(--th-muted)); font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; }
-:root[data-tw-theme='chonkpop'].dark table.data th:first-child { background-image: none; }
+:root[data-tw-theme='chonkpop'].dark table.data th { border-bottom-width: 1px; background: hsl(var(--th-surface)); color: hsl(var(--th-muted)); font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+:root[data-tw-theme='chonkpop'].dark table.data th + th::before { content: ''; position: absolute; left: 0; top: calc(50% - 7px); width: 1px; height: 14px; background: var(--cp-faint); }
 :root[data-tw-theme='chonkpop'].dark table.data tbody tr:hover:not([aria-selected='true']) { background: var(--cp-hover); }
 :root[data-tw-theme='chonkpop'].dark[data-density='compact'] table.data tbody tr[aria-selected='true'] td { background: hsl(var(--cp-tint)); color: hsl(var(--th-text)); }
 :root[data-tw-theme='chonkpop'].dark .badge { height: 20px; padding: 0 6px; border: 0; border-radius: 4px; background: var(--cp-hover); color: hsl(var(--th-muted)); font-size: 12px; }
-:root[data-tw-theme='chonkpop'].dark table.data tr[aria-selected='true'] .badge { background: hsl(var(--th-surface)); }
+:root[data-tw-theme='chonkpop'].dark table.data tbody tr:is(:hover, [aria-selected='true']) .badge { background: hsl(var(--th-surface)); }
 :root[data-tw-theme='chonkpop'].dark .badge.paid { color: hsl(var(--th-success)); }
 :root[data-tw-theme='chonkpop'].dark .badge.due { color: hsl(var(--th-warning)); }
 :root[data-tw-theme='chonkpop'].dark .badge.overdue { color: hsl(var(--th-danger)); }
