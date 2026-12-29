@@ -1,9 +1,11 @@
-/* Chonkpop (ThemeWright spec v1.3.0). Paper / Deep Purple. Pill controls, 3px black frames,
+/* Chonkpop (ThemeWright spec v2.0.0). Paper / Graphite. Paper: pill controls, 3px black frames,
    solid offset shadows, pink action, blurple selection. A button is a key: hover sinks it halfway
-   into its shadow, press all the way; the shadow stays where it is. */
-/* The two faces are the theme. Without them titles fall back to whatever the system has (OFL, see fonts/OFL.txt). */
+   into its shadow, press all the way; the shadow stays where it is.
+   Graphite (.dark) has shapes of its own: see the end of this file. */
+/* Bowlby One and Rubik are the light theme, Rubik and Roboto Mono the dark one. Without them titles fall back to whatever the system has (OFL, see fonts/OFL.txt). */
 @font-face { font-family: 'Bowlby One'; src: url('../fonts/bowlby-one.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Rubik'; src: url('../fonts/rubik.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Roboto Mono'; src: url('../fonts/roboto-mono.woff2') format('woff2'); font-weight: 100 700; font-display: swap; }
 :root[data-tw-theme='chonkpop'] {
   --cp-ink: 0 0% 0%;
   --cp-shadow: 0 0% 0%;
@@ -16,6 +18,9 @@
   --cp-lift: 4px; /* how tall a button stands */
   --cp-half: 2px; /* how far hover sinks it */
   --cp-spring: cubic-bezier(.34, 1.7, .5, 1);
+  --cp-knob-ease: var(--cp-spring);
+  --cp-key: 300ms; /* how long a press takes */
+  --cp-knob: 300ms;
   --th-bg: 0 0% 94%;
   --th-surface: 0 0% 100%;
   --th-surface-2: 0 0% 90%;
@@ -75,29 +80,78 @@
   --th-enter-scale: .96;
 }
 :root[data-tw-theme='chonkpop'].dark {
-  --cp-ink: 260 25% 90%;
-  --cp-shadow: 252 100% 65%;
-  --cp-blurple: 252 100% 70%;
-  --cp-yellow: 45 99% 52%;
-  --cp-well: 259 40% 7%;
-  --th-bg: 259 35% 11%;
-  --th-surface: 262 30% 16%;
-  --th-surface-2: 262 26% 22%;
-  --th-text: 0 0% 96%;
-  --th-muted: 260 15% 74%;
-  --th-border: 260 25% 90%;
-  --th-rule: 262 20% 28%;
-  --th-accent: 321 100% 68%;
-  --th-select: 252 100% 65%;
-  --th-select-bg: 252 100% 65%;
-  --th-danger: 352 90% 70%;
-  --th-success: 80 82% 55%;
-  --th-warning: 45 99% 55%;
-  --th-ring: 45 99% 55%;
-  --th-chart-1: 252 100% 70%;
-  --th-chart-2: 321 100% 68%;
-  --th-row-selected: hsl(252 100% 70% / .22);
-  --th-scrim: hsl(259 40% 4% / .7);
+  --cp-ink: 260 7.7% 7.6%; /* every edge and every lip */
+  --cp-edge: var(--cp-ink); /* a violet control swaps it for the next one */
+  --cp-violet-edge: 255 83.9% 12.2%;
+  --cp-shadow: var(--cp-ink);
+  --cp-outline: 260 3.7% 52.7%; /* the hairline that draws a field or a switch: 3:1 on panels and overlays */
+  --cp-blurple: 251.9 100% 66.3%;
+  --cp-tint: 254.8 47.9% 31.6%; /* selected: rgba(88, 40, 240, .37) on a panel, flattened */
+  --cp-blurple-deep: 254 51% 26%; /* ... while it is held */
+  --cp-link: 242.2 85.1% 81.6%;
+  --cp-link-hover: 241.8 94.4% 86.1%;
+  --cp-hover: rgba(231, 219, 255, .082);
+  --cp-active: rgba(237, 228, 255, .11);
+  --cp-faint: rgba(239, 228, 255, .19);
+  --cp-sunken: rgba(5, 0, 20, .2);
+  --cp-lift: 2px;
+  --cp-half: -1px; /* hover lifts the key */
+  --cp-key: 120ms;
+  --cp-knob: 350ms;
+  --cp-spring: cubic-bezier(.8, -.4, .5, 1);
+  --cp-knob-ease: cubic-bezier(.3, 1.35, .5, 1);
+  --cp-mono: 'Roboto Mono', Menlo, Monaco, Consolas, monospace;
+  --th-bg: 270 5.7% 13.7%;
+  --th-surface: 264 5.5% 17.8%;
+  --th-surface-2: 264 4.4% 22.2%;
+  --th-text: 270 4% 90.2%;
+  --th-muted: 276 3.3% 70.4%;
+  --th-border: var(--cp-ink);
+  --th-rule: var(--cp-ink);
+  --th-accent: 251.9 100% 66.3%;
+  --th-accent-text: 0 0% 100%;
+  --th-select: 251.9 100% 66.3%;
+  --th-select-bg: 251.9 100% 66.3%;
+  --th-danger: 4 85.5% 75.7%;
+  --th-success: 131.2 53.3% 58.8%;
+  --th-warning: 28.9 100% 61%;
+  --th-ring: 243.9 76.9% 76.3%; /* the accent itself is 2.96:1 on a panel */
+  --th-chart-1: 265.7 7.4% 81.4%;
+  --th-chart-2: 260 3.6% 49.2%;
+
+  --th-pane-chrome: hsl(var(--th-surface));
+  --th-pane-float: hsl(var(--th-surface-2));
+  --th-card-border: 1px solid hsl(var(--cp-ink));
+  --th-float-border: 1px solid hsl(var(--cp-ink));
+  --th-field-bg: var(--cp-sunken);
+  --th-field-border: 1px solid hsl(var(--cp-ink));
+  --th-field-shadow: inset 0 1px 0 hsl(var(--cp-ink)), inset 0 2px 0 hsl(var(--cp-outline)), inset 0 0 0 1px hsl(var(--cp-outline));
+  --th-btn-border: 1px solid hsl(var(--cp-ink));
+  --th-btn-secondary-bg: hsl(var(--th-surface));
+  --th-btn-secondary-border: 1px solid hsl(var(--cp-ink));
+  --th-btn-shadow: 0 2px 0 hsl(var(--cp-ink));
+  --th-btn-shadow-hover: 0 3px 0 hsl(var(--cp-ink));
+  --th-shadow-sm: none;
+  --th-shadow: none;
+  --th-shadow-lg: 0 2px 0 hsl(var(--cp-ink));
+  --th-nav-active-bg: hsl(var(--cp-tint));
+  --th-nav-active-text: hsl(var(--cp-link));
+  --th-nav-active-border: 1px solid rgba(96, 72, 208, .79);
+  --th-seg-active-bg: hsl(var(--cp-tint));
+  --th-seg-active-text: hsl(var(--cp-link));
+  --th-row-selected: hsl(var(--cp-tint));
+  --th-scrim: rgba(19, 18, 21, .7);
+  --th-radius-sm: 6px;
+  --th-radius: 8px;
+  --th-radius-lg: 6px;
+  --th-radius-xl: 6px;
+  --th-font-display: var(--th-font-body);
+  --th-font-body: 'Rubik', 'Avenir Next', 'Helvetica Neue', sans-serif;
+  --th-display-weight: 500;
+  --th-enter-dur: 160ms;
+  --th-enter-ease: cubic-bezier(.72, 0, .16, 1);
+  --th-enter-y: 4px;
+  --th-enter-scale: 1;
 }
 
 /* Type: poster face for titles and figures only; uppercase UI labels */
@@ -114,7 +168,7 @@
    layer, so it stays sharp. The ::before keeps the pointer on the button after the face has moved from under it. */
 :root[data-tw-theme='chonkpop'] .btn {
   --cp-sink: 0px; position: relative; top: var(--cp-sink); left: var(--cp-sink);
-  transition: top 300ms var(--cp-spring), left 300ms var(--cp-spring), box-shadow 300ms var(--cp-spring), background-color var(--th-dur) var(--th-ease), color var(--th-dur) var(--th-ease);
+  transition: top var(--cp-key) var(--cp-spring), left var(--cp-key) var(--cp-spring), box-shadow var(--cp-key) var(--cp-spring), background-color var(--th-dur) var(--th-ease), color var(--th-dur) var(--th-ease);
 }
 :root[data-tw-theme='chonkpop'] .btn:not(.btn-ghost) { box-shadow: calc(var(--cp-lift) - var(--cp-sink)) calc(var(--cp-lift) - var(--cp-sink)) 0 hsl(var(--cp-shadow)); }
 :root[data-tw-theme='chonkpop'] .btn:not(.btn-ghost, :disabled):hover { --cp-sink: var(--cp-half); }
@@ -142,7 +196,6 @@
 :root[data-tw-theme='chonkpop'] table.data th { border-bottom: 3px solid hsl(var(--cp-ink)); color: hsl(var(--th-text)); text-transform: uppercase; letter-spacing: .05em; font-size: 11.5px; font-weight: 700; }
 /* The lead figure sits on sentry.io's deep purple. Not pink: pink is the one action. */
 :root[data-tw-theme='chonkpop'] .kpi:first-child { background: hsl(259 35% 11%); color: hsl(0 0% 100%); box-shadow: var(--th-shadow-lg); }
-:root[data-tw-theme='chonkpop'].dark .kpi:first-child { background: hsl(264 53% 22%); }
 :root[data-tw-theme='chonkpop'] .kpi:first-child h2, :root[data-tw-theme='chonkpop'] .kpi:first-child .delta { color: inherit; }
 :root[data-tw-theme='chonkpop'] .state.empty { border-style: dashed; box-shadow: none; }
 :root[data-tw-theme='chonkpop'] .state.error { border-color: hsl(var(--th-danger)); box-shadow: 6px 6px 0 hsl(var(--th-danger)); }
@@ -166,7 +219,7 @@
 :root[data-tw-theme='chonkpop'] .switch-track { border: 3px solid hsl(var(--cp-ink)); width: 44px; height: 26px; }
 /* The knob is a raised key in a sunken track, and says its state with a mark: cross for off, tick for on. */
 :root[data-tw-theme='chonkpop'] .switch-track { background: hsl(var(--th-surface-2)); box-shadow: inset 0 3px 0 hsl(var(--cp-well)); }
-:root[data-tw-theme='chonkpop'] .switch-track::after { width: 26px; height: 26px; top: -3px; left: -3px; border: 3px solid hsl(var(--cp-ink)); background: hsl(0 0% 100%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23555' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: none; transition: translate 300ms var(--cp-spring); }
+:root[data-tw-theme='chonkpop'] .switch-track::after { width: 26px; height: 26px; top: -3px; left: -3px; border: 3px solid hsl(var(--cp-ink)); background: hsl(0 0% 100%) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23555' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5l7 7M11.5 4.5l-7 7'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: none; transition: translate var(--cp-knob) var(--cp-knob-ease); }
 :root[data-tw-theme='chonkpop'] .switch input:checked + .switch-track { background: hsl(var(--th-select-bg)); border-color: hsl(var(--cp-ink)); box-shadow: inset 0 3px 0 hsl(var(--cp-blurple-deep)); }
 :root[data-tw-theme='chonkpop'] .switch input:checked + .switch-track::after { translate: 18px 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23724eff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.3 6 11.7 13 4.3'/%3E%3C/svg%3E"); }
 /* Checkbox and radio: 20px, framed, sunken; on = blurple with a white mark. */
@@ -200,6 +253,108 @@
 :root[data-tw-theme='chonkpop'] .menu button:not(.danger-text):is(:hover, :focus-visible) { background: hsl(var(--th-select-bg)); color: hsl(var(--th-select-text)) !important; }
 :root[data-tw-theme='chonkpop'] .dialog h2 { font: 400 24px/1 var(--th-font-display); letter-spacing: 0; }
 :root[data-tw-theme='chonkpop'] .field:hover { border-color: hsl(var(--cp-ink)); }
+
+/* Graphite: the dark appearance. Not the light theme with its colours turned round, but a dense tool of its own: warm
+   greys, 1px edges darker than what they frame, and a 2px solid lip under what you can press. Raised = press it, sunken =
+   type in it, flat = read it. Violet is for the action, the selection, focus and links; all else is neutral. */
+:root[data-tw-theme='chonkpop'].dark body { line-height: 1.4; scrollbar-color: hsl(var(--cp-outline)) transparent; }
+:root[data-tw-theme='chonkpop'].dark :focus-visible { outline-width: 2px; }
+:root[data-tw-theme='chonkpop'].dark h1 { font-size: 20px; line-height: 1.3; text-transform: none; }
+:root[data-tw-theme='chonkpop'].dark h2 { font: 500 12px/1.4 var(--th-font-body); color: hsl(var(--th-muted)); }
+:root[data-tw-theme='chonkpop'].dark .kpi .figure { font-size: 20px; line-height: 1.3; }
+:root[data-tw-theme='chonkpop'].dark :is(.btn, .seg-item, .badge) { font-weight: 500; text-transform: none; letter-spacing: 0; }
+:root[data-tw-theme='chonkpop'].dark :is(code, kbd, pre, .inv) { font-family: var(--cp-mono); font-size: 12px; }
+@media (min-width: 769px) and (pointer: fine) {
+  :root[data-tw-theme='chonkpop'].dark:not([data-density='compact']) { --th-control-h: 36px; --th-control-h-sm: 28px; }
+  :root[data-tw-theme='chonkpop'].dark:not([data-density='compact']) .topbar { height: 49px; }
+  :root[data-tw-theme='chonkpop'].dark:not([data-density='compact']) :is(.nav a, .tab) { height: 32px; }
+  :root[data-tw-theme='chonkpop'].dark:not([data-density='compact']) .seg-item { height: 26px; }
+}
+
+/* Keys. They rise 1px under the pointer and go all the way down when pressed; the lip stays on the page. */
+:root[data-tw-theme='chonkpop'].dark[data-density='compact'] { --cp-lift: 2px; --cp-half: -1px; }
+:root[data-tw-theme='chonkpop'].dark .btn { left: 0; }
+:root[data-tw-theme='chonkpop'].dark .btn-sm { border-radius: 6px; }
+:root[data-tw-theme='chonkpop'].dark .btn:not(.btn-ghost) { border-color: hsl(var(--cp-edge)); box-shadow: 0 calc(var(--cp-lift) - var(--cp-sink)) 0 hsl(var(--cp-edge)); }
+:root[data-tw-theme='chonkpop'].dark .btn:not(.btn-ghost, :disabled):is(:hover, :active)::before { inset: calc(-1px - var(--cp-sink)) -1px calc(-1px - var(--cp-lift) + var(--cp-sink)); }
+:root[data-tw-theme='chonkpop'].dark .btn:disabled { --cp-sink: 0px; }
+/* 3px out: the ring goes round the face and the lip. */
+:root[data-tw-theme='chonkpop'].dark .btn:not(.btn-ghost):focus-visible { outline-offset: 3px; }
+:root[data-tw-theme='chonkpop'].dark .btn-primary { --cp-edge: var(--cp-violet-edge); }
+:root[data-tw-theme='chonkpop'].dark :is(.btn-secondary, .btn-secondary:hover, .btn-secondary.danger-text) { background: hsl(var(--th-surface)); color: hsl(var(--th-text)); }
+:root[data-tw-theme='chonkpop'].dark .btn-ghost:hover:not(:disabled) { background: var(--cp-hover); }
+:root[data-tw-theme='chonkpop'].dark .btn-ghost:active:not(:disabled, [aria-pressed='true'], [aria-selected='true']) { background: var(--cp-active); }
+:root[data-tw-theme='chonkpop'].dark .btn:is([aria-pressed='true'], [aria-selected='true']):is(*, :hover:not(:disabled)) { background-color: hsl(var(--cp-tint)); color: hsl(var(--cp-link)); }
+:root[data-tw-theme='chonkpop'].dark :is(.btn, .seg-item):is([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']):active:not(:disabled) { transform: none; background-color: hsl(var(--cp-blurple-deep)); }
+:root[data-tw-theme='chonkpop'].dark .pager-buttons { gap: 6px; }
+:root[data-tw-theme='chonkpop'].dark .pager-buttons .btn[aria-current='page'] { background: hsl(var(--cp-tint)); color: hsl(var(--cp-link)); }
+
+/* Wells: fields, checkbox, radio, switch. The dark edge is 1.3:1 on a panel, so a hairline inside it draws the control at 3:1. */
+:root[data-tw-theme='chonkpop'].dark :is(.field, .search input) { border-radius: var(--th-radius); }
+:root[data-tw-theme='chonkpop'].dark :is(.field, .search input):focus-visible { outline-offset: 0; }
+:root[data-tw-theme='chonkpop'].dark .field-sm { border-radius: 6px; }
+:root[data-tw-theme='chonkpop'].dark .field:disabled { opacity: .6; cursor: not-allowed; }
+:root[data-tw-theme='chonkpop'].dark .field[aria-invalid='true'] { border-color: hsl(var(--cp-ink)); box-shadow: inset 0 0 0 1px hsl(var(--th-danger)); }
+:root[data-tw-theme='chonkpop'].dark :is(.choice, .check, td) input:is([type='checkbox'], [type='radio']) { width: 16px; height: 16px; border: 1px solid hsl(var(--cp-ink)); border-radius: 4px; background-color: var(--cp-sunken); background-size: 12px; box-shadow: inset 0 0 0 1px hsl(var(--cp-outline)); }
+:root[data-tw-theme='chonkpop'].dark :is(.choice, .check, td) input[type='radio'] { width: 24px; height: 24px; border-radius: 50%; }
+:root[data-tw-theme='chonkpop'].dark :is(.choice, .check, td) input:is(:checked, :indeterminate) { border-color: hsl(var(--cp-violet-edge)); background-color: hsl(var(--th-accent)); box-shadow: none; }
+:root[data-tw-theme='chonkpop'].dark :is(.choice, .check, td) input[type='radio']:checked { background-image: radial-gradient(circle, hsl(0 0% 100%) 6px, transparent 6.5px); background-size: auto; }
+:root[data-tw-theme='chonkpop'].dark :is(.choice, .check, td) input:disabled { opacity: .6; cursor: not-allowed; }
+:root[data-tw-theme='chonkpop'].dark .switch-track { width: 40px; height: 24px; border: solid hsl(var(--cp-ink)); border-width: 2px 1px 1px; border-radius: 5px; background: var(--cp-sunken); box-shadow: inset 0 0 0 1px hsl(var(--cp-outline)); }
+:root[data-tw-theme='chonkpop'].dark .switch-track::after { width: 24px; height: 24px; top: -3px; left: -1px; border: 1px solid hsl(var(--cp-ink)); border-radius: 5px; background: hsl(var(--th-surface)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23B4B1B6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5l6 6M11 5l-6 6'/%3E%3C/svg%3E") center / 14px no-repeat; box-shadow: inset 0 0 0 1px hsl(var(--cp-outline)); }
+:root[data-tw-theme='chonkpop'].dark .switch input:checked + .switch-track { background: hsl(var(--th-accent)); border-color: hsl(var(--cp-violet-edge)); box-shadow: none; }
+:root[data-tw-theme='chonkpop'].dark .switch input:checked + .switch-track::after { translate: 16px 0; border-color: hsl(var(--cp-violet-edge)); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23BCBAFD' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.3 6.5 11.2 12.5 4.8'/%3E%3C/svg%3E"); }
+:root[data-tw-theme='chonkpop'].dark .switch input:disabled + .switch-track { opacity: .6; cursor: not-allowed; }
+:root[data-tw-theme='chonkpop'].dark .switch input:disabled + .switch-track::after { top: -2px; }
+
+/* Selected: a violet wash and light violet words. A group is one row of keys that share their edges. */
+:root[data-tw-theme='chonkpop'].dark .tabs { border-bottom: 0; }
+:root[data-tw-theme='chonkpop'].dark .tab { margin: 0; padding: 0 12px; border: 0; border-radius: 6px; font-weight: 500; }
+:root[data-tw-theme='chonkpop'].dark .tab:hover { background: var(--cp-hover); }
+:root[data-tw-theme='chonkpop'].dark .tab[aria-selected='true'] { background: hsl(var(--cp-tint)); color: hsl(var(--cp-link)); }
+:root[data-tw-theme='chonkpop'].dark .seg { padding: 0; gap: 0; border: 1px solid hsl(var(--cp-ink)); border-radius: 6px; box-shadow: 0 2px 0 hsl(var(--cp-ink)); }
+:root[data-tw-theme='chonkpop'].dark .seg-item { border-radius: 0; }
+:root[data-tw-theme='chonkpop'].dark .seg-item:first-child { border-radius: 5px 0 0 5px; }
+:root[data-tw-theme='chonkpop'].dark .seg-item:last-child { border-radius: 0 5px 5px 0; }
+:root[data-tw-theme='chonkpop'].dark .seg-item + .seg-item { border-left: 1px solid hsl(var(--cp-ink)); }
+:root[data-tw-theme='chonkpop'].dark .seg-item:hover:not([aria-pressed='true'], [aria-selected='true'], [aria-checked='true']) { background: var(--cp-hover); }
+:root[data-tw-theme='chonkpop'].dark .nav a { border-radius: 6px; }
+:root[data-tw-theme='chonkpop'].dark .nav a:hover:not([aria-current='page']) { background: var(--cp-hover); }
+:root[data-tw-theme='chonkpop'].dark .nav a[aria-current='page'] { font-weight: 500; }
+
+/* Panels and data */
+:root[data-tw-theme='chonkpop'].dark .kpi:first-child { background: hsl(var(--th-surface)); color: inherit; box-shadow: none; }
+:root[data-tw-theme='chonkpop'].dark .kpi:first-child h2 { color: hsl(var(--th-muted)); }
+:root[data-tw-theme='chonkpop'].dark .kpi:first-child .delta { color: hsl(var(--th-success)); }
+:root[data-tw-theme='chonkpop'].dark table.data th { border-bottom-width: 1px; background: linear-gradient(var(--cp-faint), var(--cp-faint)) 0 50% / 1px 14px no-repeat hsl(var(--th-surface)); color: hsl(var(--th-muted)); font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+:root[data-tw-theme='chonkpop'].dark table.data th:first-child { background-image: none; }
+:root[data-tw-theme='chonkpop'].dark table.data tbody tr:hover:not([aria-selected='true']) { background: var(--cp-hover); }
+:root[data-tw-theme='chonkpop'].dark[data-density='compact'] table.data tbody tr[aria-selected='true'] td { background: hsl(var(--cp-tint)); color: hsl(var(--th-text)); }
+:root[data-tw-theme='chonkpop'].dark .badge { height: 20px; padding: 0 6px; border: 0; border-radius: 4px; background: var(--cp-hover); color: hsl(var(--th-muted)); font-size: 12px; }
+:root[data-tw-theme='chonkpop'].dark table.data tr[aria-selected='true'] .badge { background: hsl(var(--th-surface)); }
+:root[data-tw-theme='chonkpop'].dark .badge.paid { color: hsl(var(--th-success)); }
+:root[data-tw-theme='chonkpop'].dark .badge.due { color: hsl(var(--th-warning)); }
+:root[data-tw-theme='chonkpop'].dark .badge.overdue { color: hsl(var(--th-danger)); }
+:root[data-tw-theme='chonkpop'].dark .chart :is(.bar1, .bar2) { stroke: none; }
+:root[data-tw-theme='chonkpop'].dark .chart rect:focus-visible { stroke: hsl(var(--th-ring)); stroke-width: 2; }
+:root[data-tw-theme='chonkpop'].dark .swatch { border: 0; }
+:root[data-tw-theme='chonkpop'].dark .chart-data summary { color: hsl(var(--cp-link)); text-decoration: none; transition: color 200ms linear; }
+:root[data-tw-theme='chonkpop'].dark .chart-data summary:hover { background: none; color: hsl(var(--cp-link-hover)); text-decoration: underline; }
+:root[data-tw-theme='chonkpop'].dark .state.empty { border-style: solid; }
+:root[data-tw-theme='chonkpop'].dark .state.error { border-color: hsl(var(--cp-ink)); box-shadow: none; }
+:root[data-tw-theme='chonkpop'].dark .state.error h2 { color: hsl(var(--th-danger)); }
+:root[data-tw-theme='chonkpop'].dark .skeleton { border-radius: 4px; background: var(--cp-active); animation: none; }
+
+/* Chrome and what floats: a lighter surface with the same edge and lip */
+:root[data-tw-theme='chonkpop'].dark .topbar { border-bottom-width: 1px; }
+:root[data-tw-theme='chonkpop'].dark .sidebar { border-right-width: 1px; }
+:root[data-tw-theme='chonkpop'].dark .brand-mark { border-color: hsl(var(--cp-violet-edge)); border-radius: 6px; box-shadow: 0 2px 0 hsl(var(--cp-violet-edge)); }
+:root[data-tw-theme='chonkpop'].dark :is(.menu, .tooltip, .toast) { border-radius: 6px; box-shadow: var(--th-shadow-lg); }
+:root[data-tw-theme='chonkpop'].dark .menu { padding: 4px; }
+:root[data-tw-theme='chonkpop'].dark .menu button { border-radius: 6px; font-weight: 400; }
+:root[data-tw-theme='chonkpop'].dark .menu button:not(.danger-text):is(:hover, :focus-visible) { background: var(--cp-hover); color: hsl(var(--th-text)) !important; }
+:root[data-tw-theme='chonkpop'].dark .toast .t-icon { width: 20px; height: 20px; padding: 0; border: 0; background: none; color: hsl(var(--th-success)); stroke-width: 2; }
+:root[data-tw-theme='chonkpop'].dark :is(.dialog, .drawer) h2 { font: 500 16px/1.4 var(--th-font-body); color: hsl(var(--th-text)); text-transform: none; letter-spacing: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   :root[data-tw-theme='chonkpop'] { --th-dur: 0ms; }

@@ -18,6 +18,25 @@ const value = (rule, property) => rule.declarations[property]
 const where = (rule) => [rule.scope, rule.selector].filter(Boolean).join(' / ')
 const chonkpop = () => rules(stylesheet('chonkpop'))
 
+const LIGHT = ":root[data-tw-theme='chonkpop']"
+const DARK = ":root[data-tw-theme='chonkpop'].dark"
+const block = (selector) => chonkpop().find((rule) => rule.selector === selector).declarations
+// A token the dark block does not set (the label colour) is inherited from the light block, as in the cascade.
+const token = (declarations, name) => {
+  const v = declarations[name] ?? block(LIGHT)[name]
+  const ref = /var\((--[\w-]+)\)/.exec(v)
+  return ref ? token(declarations, ref[1]) : v
+}
+const rgb = (hsl) => {
+  const [h, s, l] = hsl.replace(/%/g, '').trim().split(/\s+/).map(Number)
+  const c = (1 - Math.abs((l / 100) * 2 - 1)) * (s / 100)
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
+  const m = l / 100 - c / 2
+  return [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(h / 60) % 6].map((v) => (v + m) * 255)
+}
+const lum = ([r, g, b]) => [r, g, b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
+const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05)
+
 test('every theme stylesheet: nothing that holds text moves', () => {
   assert.deepEqual(themeIds, ['aurora', 'chonkpop', 'excel', 'glass', 'halo', 'liquid-metal', 'neubrutalism', 'soft-ui'])
   for (const id of themeIds) {
@@ -74,29 +93,31 @@ test('chonkpop: a toggle that is on stays readable while it is hovered and held 
   }
 
   // And that fill still carries the white label at 4.5:1 in light and dark.
-  const LIGHT = ":root[data-tw-theme='chonkpop']"
-  const DARK = ":root[data-tw-theme='chonkpop'].dark"
-  const block = (selector) => all.find((rule) => rule.selector === selector).declarations
-  // A token the dark block does not set (the label colour) is inherited from the light block, as in the cascade.
-  const token = (declarations, name) => {
-    const v = declarations[name] ?? block(LIGHT)[name]
-    const ref = /var\((--[\w-]+)\)/.exec(v)
-    return ref ? token(declarations, ref[1]) : v
-  }
-  const rgb = (hsl) => {
-    const [h, s, l] = hsl.replace(/%/g, '').trim().split(/\s+/).map(Number)
-    const c = (1 - Math.abs((l / 100) * 2 - 1)) * (s / 100)
-    const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
-    const m = l / 100 - c / 2
-    return [[c, x, 0], [x, c, 0], [0, c, x], [0, x, c], [x, 0, c], [c, 0, x]][Math.floor(h / 60) % 6].map((v) => (v + m) * 255)
-  }
-  const lum = ([r, g, b]) => [r, g, b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
-  const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05)
   for (const [appearance, selector] of [['light', LIGHT], ['dark', DARK]]) {
     const declarations = block(selector)
     for (const fill of ['--th-select-bg', '--cp-blurple-deep']) {
       const contrast = ratio(rgb(token(declarations, '--th-select-text')), rgb(token(declarations, fill)))
       assert.ok(contrast >= 4.5, `${appearance}: white on ${fill} is ${contrast.toFixed(2)}:1`)
     }
+  }
+})
+
+test('chonkpop app components: nothing that holds text moves', () => {
+  assert.deepEqual(movingRules(readFileSync(new URL('../skills/themewright/themes/chonkpop/app/components.css', import.meta.url), 'utf8')), [])
+})
+
+test('chonkpop dark: words keep 4.5:1, control outlines and the focus ring 3:1', () => {
+  const dark = (name) => rgb(token(block(DARK), name))
+  const pairs = [
+    [4.5, ['--th-text', '--th-muted', '--cp-link', '--th-danger', '--th-success', '--th-warning'], ['--th-bg', '--th-surface', '--th-surface-2']],
+    [4.5, ['--th-text', '--th-muted', '--cp-link', '--cp-link-hover'], ['--cp-tint']],
+    [4.5, ['--cp-link'], ['--cp-blurple-deep']],
+    [4.5, ['--th-accent-text'], ['--th-accent']],
+    [3, ['--cp-outline', '--th-ring', '--th-chart-1'], ['--th-bg', '--th-surface', '--th-surface-2']],
+    [3, ['--th-chart-2'], ['--th-surface']],
+  ]
+  for (const [need, words, grounds] of pairs) for (const word of words) for (const ground of grounds) {
+    const contrast = ratio(dark(word), dark(ground))
+    assert.ok(contrast >= need, `${word} on ${ground} is ${contrast.toFixed(2)}:1, needs ${need}`)
   }
 })

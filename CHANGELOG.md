@@ -5,6 +5,12 @@ ThemeWright follows [Semantic Versioning](https://semver.org). Each theme also c
 Format: [Keep a Changelog](https://keepachangelog.com). Add entries under **Unreleased** in every PR.
 
 ## [Unreleased]
+### Changed
+- **Chonkpop 2.0.0: a new dark appearance, Graphite.** It replaces Deep Purple (white frames, blurple shadows). Warm grey panels, 1px edges darker than the surface, buttons as keys on a 2px lip that rise 1px under the pointer, sunken fields, square switches, and violet only for the action, the selection, focus and links. No poster type, pink or yellow. **It restyles existing projects that use Chonkpop in dark;** light is unchanged.
+### Added
+- Chonkpop app components (`themes/chonkpop/app/`): settings panel, feed, split button, filter token, app frame with an icon rail, stack trace, timeline and more in `components.css`; `preview.html` shows each in every state, `components.md` when to use which.
+- Roboto Mono, for IDs and code in Graphite.
+- Tests: contrast of Graphite's token pairs, the key press in dark, and the preview page in `e2e:readable`.
 
 ## [0.7.0] - 2026-12-23
 ### Added
