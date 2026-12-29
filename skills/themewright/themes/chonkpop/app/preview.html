@@ -274,7 +274,7 @@ options.forEach((o) => (o.onclick = () => { options.forEach((x) => x.setAttribut
 document.addEventListener('pointerdown', (e) => { if (!menu.hidden && !e.target.closest('.cp-anchor')) openMenu(false) })
 $('#open-modal').onclick = () => $('#modal').showModal()
 const drawer = $('#nav-drawer')
-$('#open-nav').onclick = () => { drawer.replaceChildren(...['#rail', '#side'].map((s) => { const n = $(s).cloneNode(true); n.removeAttribute('id'); return n })); drawer.insertAdjacentHTML('beforeend', '<button class="btn btn-ghost btn-sm icon-only" aria-label="Close navigation"><svg aria-hidden="true"><use href="#i-x"/></svg></button>'); drawer.showModal() }
+$('#open-nav').onclick = () => { drawer.replaceChildren(...['#rail', '#side'].map((s) => { const n = $(s).cloneNode(true); n.removeAttribute('id'); return n })); $('header', drawer).insertAdjacentHTML('beforeend', '<button class="btn btn-ghost btn-sm icon-only" aria-label="Close navigation"><svg aria-hidden="true"><use href="#i-x"/></svg></button>'); drawer.showModal() }
 drawer.onclick = (e) => { if (e.target === drawer || e.target.closest('a, button')) drawer.close() }
 $('#show-toast').onclick = () => { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = '<svg class="t-icon" aria-hidden="true"><use href="#i-check"/></svg><div><strong>Route saved</strong><span class="muted">Drivers see it at once.</span></div>'; $('#toasts').append(t); setTimeout(() => t.remove(), 6000) }
 </script>
